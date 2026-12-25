@@ -1,0 +1,16 @@
+M5 _hi 0 tris 265078 lf 0 [] rf 0 [] lr 0 [] rr 0 []
+stock _hi 0 tris 138743 lf 0  rf 0  lr 0  rr 0 
+stock points on plate_r 0
+stock points on plate_f 0
+stock points on mirrorglass_l 409
+stock points on wiper_arm_lf 441
+stock points on interior 15664
+stock points on brake 114
+stock points on seat_base_lf 1274
+stock points on mirror 242
+M5 _mid 0 tris 118784 lf 0 [] rf 0 [] lr 0 [] rr 0 []
+M5 _mid 1 tris 27827 lf 0 [] rf 0 [] lr 0 [] rr 0 []
+stock _mid 0 tris 81706 lf 0  rf 0  lr 0  rr 0 
+stock _mid 1 tris 21961 lf 0  rf 0  lr 0  rr 0 
+M5 far 0 tris 5475 lf 0  rf 0  lr 0  rr 0 
+stock far 0 tris 2227 lf 14  rf 14  lr 10  rr 9 

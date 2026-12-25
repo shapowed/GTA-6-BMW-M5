@@ -1,0 +1,102 @@
+# Puts the car into the VODKA folder. Game files are only read, never changed.
+# The tables that belong to the game are not in this download: they are read from your own game and only our changes are added.
+param([string]$Vodka,[string]$Game,[switch]$Remove,[switch]$Quiet,[switch]$Test)
+$ErrorActionPreference='Stop'
+$here=$PSScriptRoot; $files=Join-Path (Split-Path $here) 'files'
+$car=Get-Content (Join-Path $here 'car.json') -Raw | ConvertFrom-Json
+function Stop-Here($t){Write-Host ''; Write-Host "STOPPED: $t" -ForegroundColor Red; exit 1}
+trap {Write-Host ''; Write-Host "STOPPED: $_" -ForegroundColor Red; exit 1}
+function Get-Sha($p){if(Test-Path -LiteralPath $p -PathType Leaf){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower()}else{''}}
+function Get-BytesSha([byte[]]$b){$s=[Security.Cryptography.SHA256]::Create(); ([BitConverter]::ToString($s.ComputeHash($b)) -replace '-','').ToLower()}
+function Select-Folder($t){if($Quiet){return ''}; Add-Type -AssemblyName System.Windows.Forms; $d=New-Object Windows.Forms.FolderBrowserDialog; $d.Description=$t; if($d.ShowDialog() -eq 'OK'){$d.SelectedPath}else{''}}
+
+# 1. the VODKA folder
+if(-not $Vodka){
+  $found=@('VODKA-Continued','VODKA' | ForEach-Object {Join-Path $env:LOCALAPPDATA $_} | Where-Object {Test-Path (Join-Path $_ 'mods')})
+  if($found.Count -eq 1){$Vodka=$found[0]}
+  elseif($found.Count -gt 1 -and -not $Quiet){
+    Write-Host 'Which one do you play with?'; for($i=0;$i -lt $found.Count;$i++){Write-Host "  $($i+1). $($found[$i])"}
+    $n=Read-Host 'Type the number'; if($n -match '^\d+$' -and [int]$n -ge 1 -and [int]$n -le $found.Count){$Vodka=$found[[int]$n-1]}
+  } else {$Vodka=Select-Folder 'Choose your VODKA folder (the one with "mods" in it)'}
+}
+if(-not $Vodka -or -not (Test-Path (Join-Path $Vodka 'mods'))){Stop-Here 'No VODKA folder with "mods" in it was chosen.'}
+$Vodka=(Resolve-Path -LiteralPath $Vodka).Path
+Write-Host "VODKA folder: $Vodka"
+if(-not $Test -and (Get-Process | Where-Object {$_.ProcessName -match '^(vodka|larp|game_scarlett_master)'})){Stop-Here 'Close the game and the launcher first, then run this again.'}
+
+$store=Join-Path $Vodka "car-backups\$($car.id)"; $list=Join-Path $store 'installed.json'
+$otherHere=$car.other.folder -and (Test-Path (Join-Path $Vodka $car.other.folder))
+$shared=@($car.other.shared)
+
+if($Remove){
+  if(-not (Test-Path $list)){Stop-Here "$($car.name) was not installed with this installer here."}
+  foreach($x in (Get-Content $list -Raw | ConvertFrom-Json)){
+    $t=Join-Path $Vodka $x.file; $b=Join-Path $store "before\$($x.file)"
+    if((Get-Sha $t) -ne $x.sha -and (Test-Path $t)){Write-Host "left alone, it was changed since: $($x.file)"; continue}
+    if(Test-Path $b){New-Item -ItemType Directory -Force (Split-Path $t) | Out-Null; Move-Item -LiteralPath $b $t -Force}
+    elseif($otherHere -and $shared -contains $x.file){}   # the other BMW still needs it
+    elseif(Test-Path $t){Remove-Item -LiteralPath $t}
+    $d=Split-Path $t; while($d.Length -gt $Vodka.Length+5 -and (Test-Path $d) -and -not (Get-ChildItem $d -Force)){Remove-Item $d; $d=Split-Path $d}
+  }
+  Remove-Item $list; Write-Host "$($car.name) is removed." -ForegroundColor Green; exit 0
+}
+
+# 2. what has to be there
+if(-not (Test-Path (Join-Path $Vodka 'vise_core.dll'))){Stop-Here 'VISE is not installed in that folder. Get it from https://github.com/letilav0/VISE and run this again.'}
+$names=@($car.files | Where-Object {$_.file -like 'mods/stream/*'} | ForEach-Object {Split-Path $_.file -Leaf})+@($car.tables | Where-Object {$_.file -like 'mods/stream/*'} | ForEach-Object {Split-Path $_.file -Leaf})
+$own=(Join-Path $Vodka $car.folder)
+$clash=@(Get-ChildItem (Join-Path $Vodka 'mods\stream') -Recurse -File -ErrorAction SilentlyContinue | Where-Object {$names -contains $_.Name -and -not $_.FullName.StartsWith($own+'\')})
+if($clash){Stop-Here ("Another mod already replaces the same car. Take it out first:`n  "+(($clash | ForEach-Object {$_.FullName}) -join "`n  "))}
+
+# 3. the game folder (only read)
+$isGame={param($p) $p -and (Test-Path (Join-Path $p 'packs.rpf')) -and (Test-Path (Join-Path $p 'levels.rpf'))}
+if($Game -and -not (& $isGame $Game)){$Game=Join-Path $Game 'game'}
+if(-not $Game){
+  $try=@($env:VISE_GAME_DIR); foreach($d in (Get-PSDrive -PSProvider FileSystem).Root){foreach($s in 'Games\Grand Theft Auto VI','Grand Theft Auto VI','XboxGames\Grand Theft Auto VI','GTA VI','Games\GTA VI','GTA6','Games\GTA6'){$try+="$d$s\game";$try+="$d$s\Content";$try+="$d$s"}}
+  $Game=$try | Where-Object {& $isGame $_} | Select-Object -First 1
+  if(-not $Game){$Game=Select-Folder 'Choose your GTA VI game folder (the one with packs.rpf and levels.rpf in it)'; if($Game -and -not (& $isGame $Game)){$Game=Join-Path $Game 'game'}}
+}
+if(-not (& $isGame $Game)){Stop-Here 'The GTA VI folder with packs.rpf and levels.rpf in it was not found.'}
+Write-Host "Game folder:  $Game (only read, nothing in it is changed)"
+
+# 4. build the tables from the game
+$tmp=Join-Path ([IO.Path]::GetTempPath()) ("car-"+[guid]::NewGuid().ToString('N')); New-Item -ItemType Directory $tmp | Out-Null
+try{
+  $todo=@()
+  foreach($x in $car.files){
+    $p=Join-Path $files $x.file; if((Get-Sha $p) -ne $x.sha){Stop-Here "A file of this download is missing or damaged: $($x.file). Download it again."}
+    $todo+=[pscustomobject]@{file=$x.file;from=$p;sha=$x.sha}
+  }
+  foreach($t in $car.tables){
+    $ms=New-Object IO.MemoryStream; $f=[IO.File]::Open((Join-Path $Game $t.archive),'Open','Read','ReadWrite')
+    try{ foreach($p in $t.parts){
+      $b=New-Object byte[] ([int]$p[1]); [void]$f.Seek([long]$p[0],'Begin'); $n=0; while($n -lt $b.Length){$r=$f.Read($b,$n,$b.Length-$n); if($r -le 0){break}; $n+=$r}
+      if($p[2]){try{$z=New-Object IO.Compression.DeflateStream((New-Object IO.MemoryStream($b,2,($b.Length-2))),[IO.Compression.CompressionMode]::Decompress); $z.CopyTo($ms); $z.Dispose()}catch{$ms.SetLength(0);break}}else{$ms.Write($b,0,$b.Length)}
+    }} finally{$f.Dispose()}
+    $d=$ms.ToArray(); $ok=$d.Length -eq $t.size
+    # every place we change must still hold what the game put there
+    if($ok){foreach($c in $t.changes){$new=[Convert]::FromBase64String($c[2]); $old=New-Object byte[] $new.Length; [Array]::Copy($d,[int]$c[0],$old,0,$new.Length); if(-not (Get-BytesSha $old).StartsWith($c[1])){$ok=$false;break}; [Array]::Copy($new,0,$d,[int]$c[0],$new.Length)}}
+    if(-not $ok){if($t.needed){Stop-Here "Your game is another version than this mod was made for ($($car.gameVersion)). Nothing was changed."}; Write-Host "Note: $($t.without)" -ForegroundColor Yellow; continue}
+    $p=Join-Path $tmp ([IO.Path]::GetRandomFileName()); [IO.File]::WriteAllBytes($p,$d); $todo+=[pscustomobject]@{file=$t.file;from=$p;sha=(Get-BytesSha $d)}
+  }
+  # 5. copy, keeping whatever was there
+  $done=@()
+  foreach($x in $todo){
+    $t=Join-Path $Vodka $x.file; $was=Get-Sha $t
+    if($was -ne $x.sha){
+      if($was -and $otherHere -and -not $car.other.replace -and $shared -contains $x.file){continue}   # the M5's version already covers this car
+      $b=Join-Path $store "before\$($x.file)"; if($was -and -not (Test-Path $list) -and -not (Test-Path $b)){New-Item -ItemType Directory -Force (Split-Path $b) | Out-Null; Copy-Item -LiteralPath $t $b}
+      New-Item -ItemType Directory -Force (Split-Path $t) | Out-Null; Copy-Item -LiteralPath $x.from "$t.new" -Force; if((Get-Sha "$t.new") -ne $x.sha){Stop-Here "Copying failed: $($x.file)"}; Move-Item -LiteralPath "$t.new" $t -Force
+    }
+    $done+=[pscustomobject]@{file=$x.file;sha=$x.sha}
+  }
+  New-Item -ItemType Directory -Force $store | Out-Null; ConvertTo-Json @($done) | Set-Content $list -Encoding ASCII
+} finally{Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue}
+
+# 6. VODKA Continued must be told where the game is, or VISE leaves the logos and wheel caps out
+$start=Join-Path $Vodka 'Start with mods.cmd'
+if((Test-Path (Join-Path $Vodka 'vodka-continued-launcher.exe'))){
+  if(-not (Test-Path $start)){"@echo off`r`nset `"VISE_GAME_DIR=$Game`"`r`ncd /d `"%~dp0`"`r`nstart `"`" `"%~dp0vodka-continued-launcher.exe`"" | Set-Content $start -Encoding Default}
+  Write-Host ''; Write-Host "IMPORTANT: from now on start the game with `"Start with mods.cmd`" in $Vodka" -ForegroundColor Yellow
+}
+Write-Host ''; Write-Host "Done. The $($car.donor) in your game is now the $($car.name)." -ForegroundColor Green

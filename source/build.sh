@@ -1,0 +1,2 @@
+cd "$(dirname "$0")"; mkdir -p out; /c/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe -nologo -platform:x64 -optimize -main:LckCarMaker.Conv -r:System.Drawing.dll -r:System.Web.Extensions.dll -r:System.IO.Compression.dll -r:System.IO.Compression.FileSystem.dll '-out:converter\Conv.exe' 'converter\*.cs' 2>&1 | grep error && exit 1
+Y=$(find source/unpacked -name "2019M5_hi.yft"); ./converter/Conv.exe "$(cygpath -w $PWD/$Y)" --raw stock out jugular vehicles_cars_sport "$@" > out/build.log 2>&1; grep -vE "^(MAP|SURFACE)\|" out/build.log | cut -c1-230

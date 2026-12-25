@@ -1,0 +1,30 @@
+own checksum 3dd158f2 computed 29e78b7d length ok True
+Jugular light groups that are not the original ones: none
+brakelight_m       112 points mid [-0.0, -1.4040000438690186, 0.925000011920929] size [0.3330000042915344, 0.004000000189989805, 0.013000000268220901] worst distance to the lamp 0.047
+bootlight_m        keeps its place [0.0, -1.9270000457763672, 0.6570000052452087]
+reversinglight_r     1 points mid [0.42, -2.405, 0.446] size [0.0, 0.0, 0.0] worst distance to the lamp 0.007
+reversinglight_l     1 points mid [-0.42, -2.405, 0.446] size [0.0, 0.0, 0.0] worst distance to the lamp 0.007
+brakelight_r         7 points mid [0.6499999761581421, -2.2990000247955322, 0.4410000145435333] size [0.13500000536441803, 0.10700000077486038, 0.03799999877810478] worst distance to the lamp 0.008
+taillight_l        176 points mid [-0.6639999747276306, -2.2750000953674316, 0.4449999928474426] size [0.20200000703334808, 0.25200000405311584, 0.11699999868869781] worst distance to the lamp 0.012
+indicator_rf        46 points mid [0.6449999809265137, 2.0179998874664307, 0.30399999022483826] size [0.28999999165534973, 0.257999986410141, 0.04100000113248825] worst distance to the lamp 0.020
+headlight_r          1 points mid [0.714, 1.923, 0.256] size [0.0, 0.0, 0.0] worst distance to the lamp 0.010
+headlight_hi_r       1 points mid [0.587, 2.01, 0.245] size [0.0, 0.0, 0.0] worst distance to the lamp 0.010
+drlight_rf          56 points mid [0.6179999709129333, 2.055000066757202, 0.24799999594688416] size [0.31700000166893005, 0.17900000512599945, 0.10199999809265137] worst distance to the lamp 0.011
+indicator_rm        33 points mid [0.9660000205039978, 0.46000000834465027, 0.6269999742507935] size [0.14399999380111694, 0.15299999713897705, 0.013000000268220901] worst distance to the lamp 0.009
+indicator_lm        33 points mid [-0.9670000076293945, 0.45899999141693115, 0.6269999742507935] size [0.14100000262260437, 0.1509999930858612, 0.014000000432133675] worst distance to the lamp 0.010
+brakelight_m1        3 points mid [-0.4490000009536743, -2.4179999828338623, 0.4099999964237213] size [0.13099999725818634, 0.014999999664723873, 0.026000000536441803] worst distance to the lamp 0.010
+taillight_m1        49 points mid [-0.44699999690055847, -2.4189999103546143, 0.40799999237060547] size [0.19300000369548798, 0.03099999949336052, 0.057999998331069946] worst distance to the lamp 0.013
+taillight_m2        49 points mid [0.44600000977516174, -2.4210000038146973, 0.40799999237060547] size [0.19099999964237213, 0.032999999821186066, 0.05700000002980232] worst distance to the lamp 0.012
+platelight1          1 points mid [0.131, -2.434, 0.474] size [0.0, 0.0, 0.0] worst distance to the lamp 0.011
+interiorlight      keeps its place [-0.0, 0.19200000166893005, 0.9010000228881836]
+indicator_rr         1 points mid [0.648, -2.312, 0.51] size [0.0, 0.0, 0.0] worst distance to the lamp 0.006
+indicator_lr         1 points mid [-0.649, -2.312, 0.51] size [0.0, 0.0, 0.0] worst distance to the lamp 0.006
+drlight_lf          56 points mid [-0.6200000047683716, 2.055999994277954, 0.24699999392032623] size [0.3140000104904175, 0.1809999942779541, 0.10100000351667404] worst distance to the lamp 0.011
+headlight_hi_l       1 points mid [-0.588, 2.01, 0.245] size [0.0, 0.0, 0.0] worst distance to the lamp 0.010
+headlight_l          1 points mid [-0.714, 1.923, 0.256] size [0.0, 0.0, 0.0] worst distance to the lamp 0.010
+indicator_lf        46 points mid [-0.6460000276565552, 2.0179998874664307, 0.3050000071525574] size [0.28700000047683716, 0.2549999952316284, 0.04100000113248825] worst distance to the lamp 0.021
+taillight_r        176 points mid [0.6629999876022339, -2.2730000019073486, 0.4449999928474426] size [0.20200000703334808, 0.25200000405311584, 0.11699999868869781] worst distance to the lamp 0.012
+brakelight_l         7 points mid [-0.6499999761581421, -2.2990000247955322, 0.44200000166893005] size [0.13600000739097595, 0.10700000077486038, 0.039000000804662704] worst distance to the lamp 0.008
+brakelight_m2        3 points mid [0.44699999690055847, -2.4170000553131104, 0.4099999964237213] size [0.12999999523162842, 0.01600000075995922, 0.02500000037252903] worst distance to the lamp 0.009
+platelight           1 points mid [-0.132, -2.434, 0.474] size [0.0, 0.0, 0.0] worst distance to the lamp 0.011
+bytes changed 7996 outside the Jugular lights 0 checksum ok True

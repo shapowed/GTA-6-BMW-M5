@@ -1,0 +1,51 @@
+// Room for the wheels: what the body has inside the space a tyre needs (turned to either side in front) is pushed out of it.
+using System; using System.Linq; using System.Collections.Generic;
+namespace LckCarMaker {
+ static class Room {
+  const float Half = 0.155f; static readonly float[] Around = { 0.363f, 0.363f };
+  static bool In(float x, float y, float z, float[] o, bool front) {
+   x -= o[0]; y -= o[1]; z -= o[2]; float R = Around[front ? 0 : 1], all = x * x + y * y + z * z; if (all > (R + Half) * (R + Half)) return false;
+   for (int a = front ? -36 : 0; a <= (front ? 36 : 0); a += 6) { double t = a * Math.PI / 180; float u = (float)(x * Math.Cos(t) + y * Math.Sin(t)); if (Math.Abs(u) < Half && all - u * u < R * R) return true; } return false; }
+  const float Round = 0.388f, Wall = 0.36f, Edge = 0.092f;
+  // how far out the M5's fender stands round the arch, every 10 degrees from -30 to 200 (checks/archedge.py); the shell stays 14 mm behind it
+  static readonly float[] Fender = { .070f, .080f, .091f, .097f, .103f, .107f, .111f, .114f, .116f, .118f, .119f, .120f, .121f, .121f, .121f, .121f, .119f, .116f, .110f, .100f, .088f, .074f, .056f, .044f };
+  // the fender lip stands a little further from the wheel at both ends of the arch
+  static float RoundAt(double a) { double g = a * 180 / Math.PI; return Round + (float)(g < -14 ? (-14 - g) * 0.0012 : g > 182 ? (g - 182) * 0.0015 : 0); }
+  static float EdgeAt(double a) { double g = Math.Max(0, Math.Min(Fender.Length - 1.001, (a * 180 / Math.PI + 30) / 10)); int i = (int)g; return Math.Min(Edge, Fender[i] + (Fender[i + 1] - Fender[i]) * (float)(g - i) - (i > 19 ? 0f : i < 2 ? 0.005f : 0.014f)); }
+  static bool InShell(float x, float y, float z, float[] o) { float dx = (o[0] < 0 ? 1 : -1) * (x - o[0]); y -= o[1]; z -= o[2]; return dx > -0.18f && dx < Wall + 0.004f && y * y + z * z < (Round + 0.004f) * (Round + 0.004f); }
+  /// The inner half of the shell, where only the suspension belongs.
+  static bool Bay(float x, float y, float z, float[] o) { return (o[0] < 0 ? 1 : -1) * (x - o[0]) > -0.06f && InShell(x, y, z, o); }
+  /// The shell around a front wheel: a drum over it and a wall on the inside, each with a back side.
+  static Piece Shell(float[] o, Mat m) {
+   const int A = 28, X = 5; double from = -27 * Math.PI / 180, to = 201 * Math.PI / 180; if (o[0] == 0) to = Math.PI - from; float s = o[0] < 0 ? 1 : -1; var P = new List<float>(); var N = new List<float>(); var T = new List<int>();
+   Action<float, double, float, float[]> pt = (dx, a, r, n) => { P.Add(o[0] + s * dx); P.Add(o[1] + r * (float)Math.Cos(a)); P.Add(o[2] + r * (float)Math.Sin(a)); N.AddRange(n); };
+   Action<int, int, int, int> quad = (a, b, c, d) => { foreach (int[] t in new[] { new[] { a, b, c }, new[] { a, c, d } }) { float[] u = new float[3], v = new float[3]; for (int k = 0; k < 3; k++) { u[k] = P[3 * t[1] + k] - P[3 * t[0] + k]; v[k] = P[3 * t[2] + k] - P[3 * t[0] + k]; } float[] f = V3.Cross(u, v); if (V3.Len(f) < 1e-9f) continue; if (f[0] * N[3 * t[0]] + f[1] * N[3 * t[0] + 1] + f[2] * N[3 * t[0] + 2] < 0) { int q = t[1]; t[1] = t[2]; t[2] = q; } T.AddRange(t); } };
+   for (int back = 0; back < 2; back++) { float g = back * 0.003f, sign = back == 0 ? 1 : -1; int at = P.Count / 3; for (int i = 0; i <= A; i++) for (int j = 0; j <= X; j++) { double a = from + (to - from) * i / A; pt(-EdgeAt(a) + (Wall + g + EdgeAt(a)) * j / X, a, RoundAt(a) + g, new[] { 0f, -sign * (float)Math.Cos(a), -sign * (float)Math.Sin(a) }); }
+    for (int i = 0; i < A; i++) for (int j = 0; j < X; j++) { int q = at + i * (X + 1) + j; quad(q, q + 1, q + X + 2, q + X + 1); }
+    at = P.Count / 3; for (int i = 0; i <= A; i++) for (int j = 0; j <= 3; j++) { double a = from + (to - from) * i / A; pt(Wall + g, a, (RoundAt(a) + g) * j / 3, new[] { -s * sign, 0f, 0f }); } for (int i = 0; i < A; i++) for (int j = 0; j < 3; j++) { int q = at + i * 4 + j; quad(q, q + 1, q + 5, q + 4); }
+    // the wall goes straight across at the bottom
+    at = P.Count / 3; float n0 = -s * sign; pt(Wall + g, 0, 0, new[] { n0, 0f, 0f }); pt(Wall + g, from, RoundAt(from) + g, new[] { n0, 0f, 0f }); pt(Wall + g, to, RoundAt(to) + g, new[] { n0, 0f, 0f }); quad(at, at + 1, at + 2, at + 2); }
+   return new Piece { Part = "chassis", M = m, P = P.ToArray(), N = N.ToArray(), UV = new float[P.Count / 3 * 2], T = T.ToArray() }; }
+  public static List<Piece> Clear(List<Piece> ps, float[][] w, Action<string> log) {
+   int moved = 0; float far = 0; var by = new SortedDictionary<string, int>();
+   // in front a smooth black shell with an inner wall, as the Ferrari pack has; the car's lining and underbody go where the turned tyre needs the room
+   int gone = 0; var left = new List<Piece>(); foreach (Piece p in ps) { if (p.M.Role == Role.Glass || p.M.Role == Role.Paint || p.M.Role == Role.Lamp || !(p.Part == "chassis" || p.Part == "bodyshell" || p.Part.StartsWith("wing_") || p.Part.StartsWith("bumper_"))) { left.Add(p); continue; } bool any = false, lining = p.M.Role == Role.Solid && p.M.Code == 9;
+     if (!lining) { bool near = false; for (int i = 0; i < p.P.Length && !near; i += 3) for (int k = 0; k < 2; k++) if (Bay(p.P[i], p.P[i + 1], p.P[i + 2], w[k])) near = true; if (!near) { left.Add(p); continue; } }
+     for (int pass = 0; pass < 6; pass++) { bool s0 = Split(p, w[0]), s1 = Split(p, w[1]); if (!s0 && !s1) break; }
+     var T = new List<int>(); for (int t = 0; t < p.T.Length; t += 3) { int i = 3 * p.T[t], j = 3 * p.T[t + 1], h = 3 * p.T[t + 2]; bool cut = false; for (int k = 0; k < 2 && !cut; k++) for (int m = 0; m < 7 && !cut; m++) { float a = m == 0 ? 1 : m == 3 ? 1f / 3 : m == 4 || m == 6 ? .5f : 0, b = m == 1 ? 1 : m == 3 ? 1f / 3 : m == 4 || m == 5 ? .5f : 0, c = 1 - a - b; float x = a * p.P[i] + b * p.P[j] + c * p.P[h], y = a * p.P[i + 1] + b * p.P[j + 1] + c * p.P[h + 1], z = a * p.P[i + 2] + b * p.P[j + 2] + c * p.P[h + 2]; cut = lining ? In(x, y, z, w[k], true) || InShell(x, y, z, w[k]) : Bay(x, y, z, w[k]); } if (cut) { gone++; any = true; } else { T.Add(p.T[t]); T.Add(p.T[t + 1]); T.Add(p.T[t + 2]); } }
+     if (!any) { left.Add(p); continue; } Piece q = V3.Pick(p, T); if (q != null) left.Add(q); } Mat black = ps.First(p => p.M.Role == Role.Solid && p.M.Code == 9 && !p.M.Inside && p.M.Dif != null && p.M.Dif.Name.ToLowerInvariant() == "bw00a").M; for (int k = 0; k < 2; k++) left.Add(Shell(w[k], black)); ps = left;
+   log("front wheel room: " + gone + " triangles of lining and underbody left out");
+   foreach (Piece p in ps) { if (p.M.Role == Role.Glass) continue; for (int k = 0; k < 4; k++) { float[] o = w[k]; bool front = k < 2; float side = o[0] < 0 ? -1 : 1;
+     bool hit = false; for (int t = 0; t < p.T.Length && !hit; t += 3) for (int m = 0; m < 7 && !hit; m++) { float a = m < 3 ? (m == 0 ? 1 : 0) : m == 3 ? 1f / 3 : m == 4 ? .5f : m == 5 ? 0 : .5f, b = m < 3 ? (m == 1 ? 1 : 0) : m == 3 ? 1f / 3 : m == 4 ? .5f : m == 5 ? .5f : 0, c = 1 - a - b; int i = 3 * p.T[t], j = 3 * p.T[t + 1], h = 3 * p.T[t + 2]; hit = In(a * p.P[i] + b * p.P[j] + c * p.P[h], a * p.P[i + 1] + b * p.P[j + 1] + c * p.P[h + 1], a * p.P[i + 2] + b * p.P[j + 2] + c * p.P[h + 2], o, front); }
+     if (!hit) continue; for (int pass = 0; pass < 5; pass++) if (!Split(p, o)) break;
+     int n = 0; for (int i = 0; i < p.P.Length; i += 3) { if (!In(p.P[i], p.P[i + 1], p.P[i + 2], o, front)) continue; float dy = p.P[i + 1] - o[1], dz = p.P[i + 2] - o[2], l = (float)Math.Sqrt(dy * dy + dz * dz); if (l < 1e-3f) { dz = l = 1; dy = 0; } dy /= l; dz /= l; bool outer = (p.P[i] - o[0]) * side > 0.05f; int s; for (s = 1; s < 140; s++) { float g = s * 0.003f; if (!In(p.P[i], p.P[i + 1] + dy * g, p.P[i + 2] + dz * g, o, front)) { p.P[i + 1] += dy * g; p.P[i + 2] += dz * g; break; } if (!outer && !In(p.P[i] - side * g, p.P[i + 1], p.P[i + 2], o, front)) { p.P[i] -= side * g; break; } } far = Math.Max(far, s * 0.003f); n++; }
+     moved += n; string name = p.M.Dif == null ? p.M.Name : p.M.Dif.Name; int q; by.TryGetValue(name, out q); by[name] = q + n; } }
+   log("wheel room: " + moved + " points moved, at most " + (far * 100).ToString("0.0") + " cm (" + string.Join(", ", by.Select(x => x.Key + " " + x.Value).ToArray()) + ")"); return ps; }
+  /// Halves the long edges around the wheel, the same way in all triangles that share one.
+  static bool Split(Piece p, float[] o) {
+   var mid = new Dictionary<long, int>(Slim.mix); var P = new List<float>(p.P); var N = new List<float>(p.N); var U = p.UV == null ? null : new List<float>(p.UV); var T = new List<int>(); bool any = false;
+   Func<int, int, int> cut = (a, b) => { long k = a < b ? (long)a << 32 | (uint)b : (long)b << 32 | (uint)a; int m; if (mid.TryGetValue(k, out m)) return m; float x = p.P[3 * a] - p.P[3 * b], y = p.P[3 * a + 1] - p.P[3 * b + 1], z = p.P[3 * a + 2] - p.P[3 * b + 2], l = (float)Math.Sqrt(x * x + y * y + z * z), cx = (p.P[3 * a] + p.P[3 * b]) / 2 - o[0], cy = (p.P[3 * a + 1] + p.P[3 * b + 1]) / 2 - o[1], cz = (p.P[3 * a + 2] + p.P[3 * b + 2]) / 2 - o[2]; m = -1; if (l > 0.05f && Math.Sqrt(cx * cx + cy * cy + cz * cz) < 0.5f + l / 2) { m = P.Count / 3; for (int i = 0; i < 3; i++) P.Add((p.P[3 * a + i] + p.P[3 * b + i]) / 2); float[] n = { p.N[3 * a] + p.N[3 * b], p.N[3 * a + 1] + p.N[3 * b + 1], p.N[3 * a + 2] + p.N[3 * b + 2] }; float nl = Math.Max(1e-6f, V3.Len(n)); for (int i = 0; i < 3; i++) N.Add(n[i] / nl); if (U != null) for (int i = 0; i < 2; i++) U.Add((p.UV[2 * a + i] + p.UV[2 * b + i]) / 2); any = true; } mid[k] = m; return m; };
+   for (int t = 0; t < p.T.Length; t += 3) { int a = p.T[t], b = p.T[t + 1], c = p.T[t + 2], x = cut(a, b), y = cut(b, c), z = cut(c, a); int n = (x < 0 ? 0 : 1) + (y < 0 ? 0 : 1) + (z < 0 ? 0 : 1);
+    if (n == 0) T.AddRange(new[] { a, b, c }); else if (n == 3) T.AddRange(new[] { a, x, z, x, b, y, z, y, c, x, y, z });
+    else { while (n == 1 ? x < 0 : z >= 0) { int q = a; a = b; b = c; c = q; q = x; x = y; y = z; z = q; } if (n == 1) T.AddRange(new[] { a, x, c, x, b, c }); else T.AddRange(new[] { a, x, c, x, y, c, x, b, y }); } }
+   if (!any) return false; p.P = P.ToArray(); p.N = N.ToArray(); if (U != null) p.UV = U.ToArray(); p.T = T.ToArray(); return true; } } }

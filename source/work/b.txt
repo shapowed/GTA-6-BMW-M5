@@ -1,0 +1,698 @@
+  117 pictures found
+note: pictures from GTA V itself that are not in the mod: vehicle_generic_smallspecmap, black, script_rt_dials_gen_taxi (those parts get a plain colour)
+  part bodyshell | m5c_sign_1 | vehicle_paint3 | Paint | tris 3620 | -0.91 -2.34 -0.45 0.91 1.12 0.79
+  part boot | m5c_sign_1 | vehicle_paint3 | Paint | tris 2142 | -0.65 -2.43 0.01 0.65 -1.86 0.47
+  part wing_lf | m5c_sign_1 | vehicle_paint3 | Paint | tris 882 | -0.93 0.70 -0.36 -0.74 2.00 0.35
+  part wing_rf | m5c_sign_1 | vehicle_paint3 | Paint | tris 882 | 0.74 0.70 -0.36 0.93 2.00 0.35
+  part bonnet | m5c_sign_1 | vehicle_paint3 | Paint | tris 441 | -0.80 0.83 0.07 0.00 2.29 0.36
+  part bonnet | m5c_sign_1 | vehicle_paint3 | Paint | tris 1121 | -0.74 0.83 0.07 0.80 2.29 0.36
+  part bumper_f | m5c_sign_1 | vehicle_paint3 | Paint | tris 3602 | -0.92 1.74 -0.47 0.92 2.35 0.02
+  part bumper_r | m5c_sign_1 | vehicle_paint3 | Paint | tris 2160 | -0.91 -2.49 -0.39 0.91 -1.57 0.18
+  part door_dside_f | m5c_sign_1 | vehicle_paint3 | Paint | tris 957 | -0.91 -0.30 -0.35 -0.81 0.84 0.35
+  part door_pside_f | m5c_sign_1 | vehicle_paint3 | Paint | tris 81 | 0.90 -0.17 0.21 0.91 0.01 0.24
+  part door_pside_f | m5c_sign_1 | vehicle_paint3 | Paint | tris 875 | 0.81 -0.30 -0.35 0.91 0.84 0.35
+  part door_dside_r | m5c_sign_1 | vehicle_paint3 | Paint | tris 869 | -0.91 -1.35 -0.33 -0.77 -0.24 0.39
+  part door_pside_r | m5c_sign_1 | vehicle_paint3 | Paint | tris 869 | 0.77 -1.35 -0.33 0.91 -0.24 0.39
+  part bodyshell | ?vehicle_generic_smallspecmap | vehicle_paint1 | Paint | tris 4736 | -0.90 -2.40 -0.35 0.90 1.90 0.76
+  part boot | ?vehicle_generic_smallspecmap | vehicle_paint1 | Paint | tris 198 | -0.65 -2.41 0.01 0.65 -1.86 0.47
+  part bonnet | ?vehicle_generic_smallspecmap | vehicle_paint1 | Paint | tris 1095 | -0.80 0.83 0.07 0.80 2.29 0.36
+  part bonnet | ?vehicle_generic_smallspecmap | vehicle_paint1 | Paint | tris 1725 | -0.73 0.85 0.09 0.73 1.19 0.28
+  part door_dside_f | ?vehicle_generic_smallspecmap | vehicle_paint1 | Paint | tris 551 | -0.90 -0.30 -0.35 -0.76 0.85 0.35
+  part door_pside_f | ?vehicle_generic_smallspecmap | vehicle_paint1 | Paint | tris 552 | 0.76 -0.30 -0.35 0.90 0.85 0.35
+  part door_dside_r | ?vehicle_generic_smallspecmap | vehicle_paint1 | Paint | tris 527 | -0.90 -1.35 -0.33 -0.74 -0.24 0.39
+  part door_pside_r | ?vehicle_generic_smallspecmap | vehicle_paint1 | Paint | tris 527 | 0.74 -1.35 -0.33 0.90 -0.24 0.39
+  part chassis | carbon | vehicle_mesh | Solid | tris 1071 | -0.68 -0.08 -0.04 0.67 0.56 0.29
+  part door_dside_f | carbon | vehicle_mesh | Solid | tris 196 | -0.71 -0.14 0.24 -0.69 0.53 0.32
+  part door_pside_f | carbon | vehicle_mesh | Solid | tris 196 | 0.69 -0.14 0.24 0.71 0.53 0.32
+  part door_dside_r | carbon | vehicle_mesh | Solid | tris 196 | -0.70 -1.06 0.27 -0.69 -0.43 0.34
+  part door_pside_r | carbon | vehicle_mesh | Solid | tris 196 | 0.69 -1.06 0.27 0.70 -0.43 0.34
+  part bonnet | carbon | vehicle_mesh | Solid | tris 100 | -0.76 0.92 0.08 0.76 2.18 0.32
+  part bodyshell | carbon | vehicle_mesh | Solid | tris 76 | -0.17 1.22 0.25 0.17 1.58 0.30
+  part bodyshell | carbon | vehicle_mesh | Solid | tris 476 | -0.58 -1.28 0.70 0.58 0.24 0.83
+  part bodyshell | bottom | vehicle_mesh | Solid | tris 3436 | -0.91 -2.40 -0.49 0.91 2.24 0.18
+  part bodyshell | bottom | vehicle_mesh | Solid | tris 593 | -0.83 1.79 -0.47 0.83 2.24 0.10
+  part bumper_f | bottom | vehicle_mesh | Solid | tris 118 | -0.83 1.79 -0.47 0.83 2.24 -0.42
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 336 | -0.78 -1.23 0.28 0.78 0.87 0.80
+  part chassis | bw00a | vehicle_detail2 | Solid | tris 537 | -0.66 0.44 0.03 0.66 0.91 0.34
+  part bodyshell | bw00a | vehicle_detail2 | Solid | tris 242 | -0.71 -1.36 0.14 0.73 0.94 0.53
+  part bodyshell | bw00a | vehicle_detail2 | Solid | tris 1304 | -0.56 -0.95 -0.14 0.15 0.63 0.29
+  part boot | bw00a | vehicle_detail2 | Solid | tris 5993 | -0.13 -2.37 0.16 0.13 -2.36 0.18
+  part boot | bw00a | vehicle_detail2 | Solid | tris 1079 | 0.12 -2.37 0.16 0.13 -2.36 0.18
+  part wing_lf | bw00a | vehicle_detail2 | Solid | tris 42 | -0.91 1.12 -0.36 -0.49 1.80 0.13
+  part wing_rf | bw00a | vehicle_detail2 | Solid | tris 42 | 0.49 1.12 -0.36 0.91 1.80 0.13
+  part bumper_r | bw00a | vehicle_detail2 | Solid | tris 248 | -0.75 -2.48 -0.34 0.75 -2.15 -0.09
+  part bodyshell | bw00a | vehicle_detail2 | Solid | tris 39 | -0.74 0.88 0.18 0.76 1.36 0.31
+  part steeringwheel | bw00a | vehicle_detail2 | Solid | tris 756 | -0.52 0.31 0.18 -0.24 0.40 0.29
+  part door_dside_f | bw00a | vehicle_detail2 | Solid | tris 143 | -0.82 -0.21 0.11 -0.70 0.59 0.47
+  part door_pside_f | bw00a | vehicle_detail2 | Solid | tris 144 | 0.70 -0.21 0.11 0.82 0.59 0.47
+  part door_dside_r | bw00a | vehicle_detail2 | Solid | tris 14 | -0.82 -1.09 0.13 -0.77 -1.07 0.15
+  part door_pside_r | bw00a | vehicle_detail2 | Solid | tris 14 | 0.77 -1.09 0.13 0.82 -1.07 0.15
+  part chassis | bw00a | vehicle_detail2 | Solid | tris 5900 | -0.71 -0.86 -0.37 0.71 0.99 0.75
+  part chassis | bw00a | vehicle_detail2 | Solid | tris 640 | -0.66 -0.39 -0.02 0.68 0.56 0.70
+  part bodyshell | bw00a | vehicle_detail2 | Solid | tris 5935 | -0.81 -1.42 -0.30 0.81 1.06 0.79
+  part bodyshell | bw00a | vehicle_detail2 | Solid | tris 1063 | -0.68 -1.62 0.10 0.74 0.28 0.73
+  part bodyshell | bw00a | vehicle_detail2 | Solid | tris 1286 | -0.67 -1.04 -0.38 0.67 0.28 0.02
+  part boot | bw00a | vehicle_detail2 | Solid | tris 208 | -0.60 -2.14 0.24 0.59 -1.79 0.43
+  part wing_lf | bw00a | vehicle_detail2 | Solid | tris 1820 | -0.93 0.70 -0.36 -0.49 2.00 0.35
+  part wing_rf | bw00a | vehicle_detail2 | Solid | tris 1824 | 0.49 0.70 -0.36 0.93 2.00 0.35
+  part bumper_f | bw00a | vehicle_detail2 | Solid | tris 651 | -0.92 1.74 -0.47 0.00 2.35 0.02
+  part bumper_f | bw00a | vehicle_detail2 | Solid | tris 2951 | -0.92 1.74 -0.47 0.92 2.35 0.02
+  part bumper_r | bw00a | vehicle_detail2 | Solid | tris 796 | -0.80 -2.36 -0.46 0.80 -1.71 -0.31
+  part bodyshell | bw00a | vehicle_detail2 | Solid | tris 184 | -0.58 -2.24 -0.03 0.58 -1.72 0.38
+  part door_dside_f | bw00a | vehicle_detail2 | Solid | tris 2312 | -0.85 -0.41 -0.32 -0.56 0.76 0.75
+  part door_pside_f | bw00a | vehicle_detail2 | Solid | tris 725 | 0.56 -0.34 -0.29 0.83 0.74 0.71
+  part door_pside_f | bw00a | vehicle_detail2 | Solid | tris 1586 | 0.56 -0.41 -0.32 0.85 0.76 0.75
+  part door_dside_r | bw00a | vehicle_detail2 | Solid | tris 2184 | -0.86 -1.41 -0.29 -0.55 -0.27 0.75
+  part door_pside_r | bw00a | vehicle_detail2 | Solid | tris 2158 | 0.55 -1.41 -0.29 0.86 -0.27 0.75
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 3200 | -0.81 -1.10 -0.30 0.81 0.53 0.25
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 398 | -0.59 -1.02 -0.06 0.59 -0.34 0.43
+  part wing_lf | ?black | vehicle_mesh | Solid | tris 185 | -0.89 1.11 0.12 -0.89 1.14 0.13
+  part wing_lf | ?black | vehicle_mesh | Solid | tris 479 | -0.89 1.11 0.12 -0.89 1.15 0.13
+  part wing_rf | ?black | vehicle_mesh | Solid | tris 668 | 0.89 1.11 0.12 0.90 1.15 0.13
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 827 | -0.37 2.27 0.03 -0.33 2.28 0.04
+  part door_dside_f | ?black | vehicle_mesh | Solid | tris 38 | -1.03 0.43 0.34 -0.86 0.49 0.46
+  part door_pside_f | ?black | vehicle_mesh | Solid | tris 38 | 0.86 0.43 0.34 1.03 0.49 0.46
+  part chassis | ?black | vehicle_mesh | Solid | tris 20 | -0.13 0.22 0.55 0.13 0.22 0.62
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 327 | -0.03 1.50 0.26 0.00 1.52 0.27
+  part chassis | bw033b2 | vehicle_mesh | Solid | tris 4256 | -0.65 -0.41 -0.09 0.59 0.55 0.40
+  part bodyshell | bw033b2 | vehicle_mesh | Solid | tris 88 | -0.55 -1.62 0.46 0.55 -1.42 0.48
+  part bodyshell | bw033b2 | vehicle_mesh | Solid | tris 580 | -0.57 0.42 0.23 -0.20 0.59 0.34
+  part bonnet | bw033b2 | vehicle_mesh | Solid | tris 294 | -0.67 0.92 0.00 0.67 2.01 0.13
+  part bodyshell | bw033b2 | vehicle_mesh | Solid | tris 288 | -0.30 1.52 0.03 0.29 2.17 0.23
+  part door_dside_f | bw033b2 | vehicle_mesh | Solid | tris 85 | -0.73 0.08 -0.05 -0.72 0.53 0.06
+  part door_dside_f | bw033b2 | vehicle_mesh | Solid | tris 70 | -0.72 0.08 -0.01 -0.69 0.43 0.26
+  part door_pside_f | bw033b2 | vehicle_mesh | Solid | tris 156 | 0.69 0.28 -0.06 0.73 0.63 0.26
+  part door_dside_r | bw033b2 | vehicle_mesh | Solid | tris 147 | -0.72 -0.68 0.04 -0.69 -0.39 0.30
+  part door_pside_r | bw033b2 | vehicle_mesh | Solid | tris 147 | 0.69 -0.68 0.04 0.72 -0.39 0.30
+  part chassis | red_b | vehicle_mesh | Solid | tris 186 | -0.09 0.17 0.00 -0.06 0.20 0.01
+  part bodyshell | red_b | vehicle_mesh | Solid | tris 70 | -0.04 0.19 0.02 0.00 0.23 0.09
+  part steeringwheel | red_b | vehicle_mesh | Solid | tris 278 | -0.48 0.35 0.28 -0.28 0.37 0.30
+  part chassis | ?black | vehicle_mesh | Solid | tris 4685 | -0.69 -0.41 -0.08 0.69 0.56 0.27
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 144 | -0.44 -0.34 0.06 0.44 0.24 0.43
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 204 | -0.04 1.50 0.26 0.04 1.53 0.27
+  part door_dside_f | ?black | vehicle_mesh | Solid | tris 92 | -0.72 -0.14 0.18 -0.69 0.67 0.31
+  part door_dside_f | ?black | vehicle_mesh | Solid | tris 880 | -0.72 -0.15 -0.10 -0.68 0.67 0.31
+  part door_pside_f | ?black | vehicle_mesh | Solid | tris 972 | 0.68 -0.15 -0.10 0.72 0.67 0.31
+  part door_dside_r | ?black | vehicle_mesh | Solid | tris 248 | -0.71 -1.06 0.10 -0.69 -0.39 0.32
+  part door_pside_r | ?black | vehicle_mesh | Solid | tris 248 | 0.69 -1.06 0.10 0.71 -0.39 0.32
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 392 | -0.75 -1.98 -0.12 0.75 2.12 0.72
+  part boot | ?black | vehicle_mesh | Solid | tris 700 | -0.63 -2.41 0.39 0.63 -2.28 0.43
+  part bonnet | ?black | vehicle_mesh | Solid | tris 924 | -0.68 1.01 0.11 0.68 1.11 0.23
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 3332 | -0.79 2.03 -0.42 0.79 2.31 0.10
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 1972 | -0.25 2.23 -0.09 0.40 2.30 0.07
+  part bumper_r | ?black | vehicle_mesh | Solid | tris 3075 | -0.72 -2.50 -0.34 0.72 -2.11 -0.09
+  part bumper_r | ?black | vehicle_mesh | Solid | tris 887 | -0.62 -2.44 -0.33 0.62 -2.31 -0.25
+  part hub_lf | ?black | vehicle_mesh | Solid | tris 418 | -0.83 1.30 -0.49 -0.70 1.41 -0.19
+  part hub_rf | ?black | vehicle_mesh | Solid | tris 418 | 0.70 1.30 -0.49 0.83 1.41 -0.19
+  part hub_lr | ?black | vehicle_mesh | Solid | tris 226 | -0.79 -1.58 -0.32 -0.79 -1.55 -0.28
+  part hub_rr | ?black | vehicle_mesh | Solid | tris 226 | 0.79 -1.58 -0.32 0.79 -1.55 -0.28
+  part door_dside_f | ?black | vehicle_mesh | Solid | tris 1687 | -1.04 -0.31 0.31 -0.70 0.70 0.47
+  part door_pside_f | ?black | vehicle_mesh | Solid | tris 737 | 0.70 0.41 0.31 1.04 0.59 0.47
+  part door_pside_f | ?black | vehicle_mesh | Solid | tris 940 | 0.74 0.41 0.32 1.04 0.69 0.47
+  part door_dside_r | ?black | vehicle_mesh | Solid | tris 40 | -0.77 -1.37 0.39 -0.63 -1.00 0.67
+  part door_pside_r | ?black | vehicle_mesh | Solid | tris 40 | 0.63 -1.37 0.39 0.77 -1.00 0.67
+  part boot | ?black | vehicle_mesh | Solid | tris 1605 | -0.65 -2.42 0.23 0.65 -1.85 0.47
+  part wing_lf | ?black | vehicle_mesh | Solid | tris 386 | -0.90 0.94 0.06 -0.85 1.23 0.17
+  part wing_rf | ?black | vehicle_mesh | Solid | tris 386 | 0.85 0.94 0.06 0.90 1.23 0.17
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 104 | -0.37 2.25 0.03 -0.31 2.28 0.04
+  part chassis | ?black | vehicle_mesh | Solid | tris 2668 | -0.67 -0.85 -0.09 0.16 0.48 0.74
+  part boot | ?black | vehicle_mesh | Solid | tris 2 | 0.00 0.00 0.20 0.00 0.00 0.20
+  part bonnet | ?black | vehicle_mesh | Solid | tris 936 | -0.68 0.91 0.01 0.68 1.02 0.24
+  part bonnet | ?black | vehicle_mesh | Solid | tris 142 | 0.67 0.96 0.14 0.68 1.02 0.23
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 38 | 0.40 1.13 0.23 0.64 1.34 0.26
+  part bodyshell | grey | vehicle_mesh | Solid | tris 418 | -0.04 0.19 0.02 0.00 0.24 0.10
+  part steeringwheel | grey | vehicle_mesh | Solid | tris 1553 | -0.53 0.27 0.13 -0.23 0.40 0.32
+  part chassis | bw00a | vehicle_mesh | Solid | tris 146 | -0.05 0.18 0.00 0.00 0.26 0.00
+  part bodyshell | bw00a | vehicle_mesh | Solid | tris 60 | -0.04 0.19 0.00 0.00 0.23 0.01
+  part steeringwheel | bw00a | vehicle_mesh | Solid | tris 1235 | -0.52 0.27 0.13 -0.24 0.34 0.27
+  part chassis | anjian | vehicle_lightsemissive | Lamp | tris 3958 | -0.67 -0.85 -0.09 0.16 0.49 0.74
+  part bodyshell | anjian | vehicle_lightsemissive | Lamp | tris 20 | -0.04 0.19 0.03 0.00 0.24 0.11
+  part steeringwheel | anjian | vehicle_lightsemissive | Lamp | tris 26 | -0.51 0.31 0.19 -0.25 0.38 0.29
+  part door_dside_f | anjian | vehicle_lightsemissive | Lamp | tris 664 | -0.72 0.18 -0.10 -0.68 0.57 0.26
+  part door_pside_f | anjian | vehicle_lightsemissive | Lamp | tris 664 | 0.68 0.18 -0.10 0.72 0.57 0.26
+  part door_dside_r | anjian | vehicle_lightsemissive | Lamp | tris 15 | -0.70 -0.70 0.11 -0.69 -0.68 0.11
+  part door_dside_r | anjian | vehicle_lightsemissive | Lamp | tris 27 | -0.70 -0.70 0.10 -0.69 -0.68 0.11
+  part door_pside_r | anjian | vehicle_lightsemissive | Lamp | tris 42 | 0.69 -0.70 0.10 0.70 -0.68 0.11
+  part chassis | white01 | vehicle_lightsemissive | Lamp | tris 68 | -0.66 -0.39 -0.02 0.66 0.50 0.25
+  part chassis | dash | vehicle_lightsemissive | Lamp | tris 60 | -0.54 0.56 0.22 -0.22 0.59 0.35
+  part chassis | display | vehicle_lightsemissive | Lamp | tris 32 | -0.14 0.51 0.29 0.14 0.55 0.40
+  part chassis | buttons | vehicle_mesh | Solid | tris 34 | -0.42 0.78 -0.26 -0.30 0.84 -0.18
+  part bodyshell | buttons | vehicle_mesh | Solid | tris 12 | -0.81 -0.20 -0.06 -0.76 -0.19 0.07
+  part bodyshell | buttons | vehicle_mesh | Solid | tris 4 | -0.03 0.19 0.08 -0.01 0.19 0.08
+  part steeringwheel | buttons | vehicle_mesh | Solid | tris 34 | -0.39 0.27 0.13 -0.37 0.27 0.14
+  part bodyshell | car_bmw_f90_2017_badge_d | vehicle_mesh | Solid | tris 12 | -0.79 -0.57 -0.29 0.79 0.37 -0.26
+  part bodyshell | car_bmw_f90_2017_badge_d | vehicle_mesh | Solid | tris 32 | -0.16 -0.96 -0.14 0.16 -0.08 -0.07
+  part boot | car_bmw_f90_2017_badge_d | vehicle_mesh | Solid | tris 12 | 0.04 -2.42 0.23 0.06 -2.41 0.25
+  part bumper_f | car_bmw_f90_2017_badge_d | vehicle_mesh | Solid | tris 175 | -0.34 2.28 0.03 -0.31 2.28 0.04
+  part bodyshell | car_bmw_f90_2017_badge_d | vehicle_mesh | Solid | tris 198 | -0.01 1.50 0.26 0.03 1.52 0.27
+  part bodyshell | car_bmw_f90_2017_badge_d | vehicle_badges | Cutout | tris 4 | -0.42 -0.34 0.41 0.42 -0.34 0.43
+  part bumper_r | car_bmw_f90_2017_badge_d | vehicle_badges | Cutout | tris 12 | -0.39 -2.41 -0.34 0.39 -2.32 -0.31
+  part steeringwheel | car_bmw_f90_2017_badge_d | vehicle_badges | Cutout | tris 4 | -0.48 0.35 0.29 -0.28 0.36 0.30
+  part steeringwheel | bmw logo | vehicle_mesh | Solid | tris 160 | -0.40 0.30 0.25 -0.36 0.32 0.29
+  part bodyshell | satin | vehicle_mesh | Solid | tris 510 | -0.80 -0.69 -0.30 0.80 0.54 -0.24
+  part bodyshell | satin | vehicle_mesh | Solid | tris 442 | -0.85 1.84 -0.04 0.85 2.23 0.12
+  part bodyshell | light logo | vehicle_badges | Cutout | tris 18 | -0.83 1.84 0.10 0.83 1.92 0.12
+  part chassis | speakers_s | vehicle_mesh | Solid | tris 604 | -0.14 0.51 0.28 0.14 0.77 0.33
+  part bodyshell | speakers_s | vehicle_mesh | Solid | tris 208 | -0.55 -1.62 0.47 0.55 -1.43 0.48
+  part door_dside_f | speakers_s | vehicle_mesh | Solid | tris 125 | -0.76 0.29 -0.04 -0.70 0.57 0.41
+  part door_pside_f | speakers_s | vehicle_mesh | Solid | tris 125 | 0.70 0.29 -0.04 0.76 0.57 0.41
+  part door_dside_r | speakers_s | vehicle_mesh | Solid | tris 47 | -0.72 -0.54 0.05 -0.72 -0.39 0.16
+  part door_pside_r | speakers_s | vehicle_mesh | Solid | tris 47 | 0.72 -0.54 0.05 0.72 -0.39 0.16
+  part chassis | leather1 | vehicle_detail2 | Solid | tris 3188 | -0.69 0.49 0.27 0.69 0.92 0.42
+  part bodyshell | leather1 | vehicle_detail2 | Solid | tris 2682 | -0.75 -1.95 -0.31 0.67 0.80 0.77
+  part bodyshell | leather1 | vehicle_detail2 | Solid | tris 2052 | -0.53 -1.33 -0.31 0.75 0.80 0.77
+  part bodyshell | leather1 | vehicle_detail2 | Solid | tris 560 | -0.04 0.19 0.01 0.00 0.25 0.11
+  part steeringwheel | leather1 | vehicle_detail2 | Solid | tris 3912 | -0.56 0.26 0.10 -0.20 0.42 0.44
+  part door_dside_f | leather1 | vehicle_detail2 | Solid | tris 33 | -0.77 -0.20 -0.26 -0.71 0.68 0.35
+  part door_dside_f | leather1 | vehicle_detail2 | Solid | tris 791 | -0.78 -0.20 -0.26 -0.67 0.68 0.36
+  part door_pside_f | leather1 | vehicle_detail2 | Solid | tris 824 | 0.67 -0.20 -0.26 0.78 0.68 0.36
+  part door_dside_r | leather1 | vehicle_detail2 | Solid | tris 823 | -0.77 -1.22 -0.24 -0.67 -0.33 0.40
+  part door_pside_r | leather1 | vehicle_detail2 | Solid | tris 823 | 0.67 -1.22 -0.24 0.77 -0.33 0.40
+  part chassis | leather_paintable | vehicle_detail2 | Solid | tris 5194 | -0.71 -0.36 -0.23 0.71 0.84 0.22
+  part bodyshell | leather_paintable | vehicle_detail2 | Solid | tris 24 | -0.68 -0.34 0.13 0.68 -0.30 0.14
+  part bodyshell | leather_paintable | vehicle_detail2 | Solid | tris 598 | -0.65 -0.48 -0.21 0.65 -0.07 0.60
+  part bodyshell | leather_paintable | vehicle_detail2 | Solid | tris 4774 | -0.74 -1.36 -0.36 0.74 0.32 0.60
+  part door_dside_f | leather_paintable | vehicle_detail2 | Solid | tris 230 | -0.77 -0.18 -0.06 -0.70 0.67 0.28
+  part door_dside_f | leather_paintable | vehicle_detail2 | Solid | tris 992 | -0.77 -0.18 -0.06 -0.64 0.67 0.28
+  part door_pside_f | leather_paintable | vehicle_detail2 | Solid | tris 1222 | 0.64 -0.18 -0.06 0.77 0.67 0.28
+  part door_dside_r | leather_paintable | vehicle_detail2 | Solid | tris 1130 | -0.77 -1.14 -0.01 -0.64 -0.34 0.30
+  part door_pside_r | leather_paintable | vehicle_detail2 | Solid | tris 1130 | 0.64 -1.14 -0.01 0.77 -0.34 0.30
+  part bumper_r | car_bmw_f90_2017_light_seta_d | vehicle_vehglass | Glass | tris 42 | -0.75 -2.36 -0.31 0.75 -2.29 -0.10
+  part bodyshell | car_bmw_f90_2017_light_seta_d | vehicle_mesh | Solid | tris 1894 | -0.79 -2.36 0.15 0.79 -2.02 0.33
+  part boot | car_bmw_f90_2017_light_seta_d | vehicle_mesh | Solid | tris 1042 | -0.56 -2.40 0.15 0.56 -2.32 0.28
+  part bodyshell | carpet | vehicle_detail2 | Solid | tris 460 | -0.65 -0.59 -0.36 0.65 0.99 -0.01
+  part boot | carpet | vehicle_detail2 | Solid | tris 74 | -0.58 -2.37 0.05 0.58 -1.99 0.45
+  part bodyshell | carpet | vehicle_detail2 | Solid | tris 232 | -0.44 -2.29 -0.16 0.44 -1.21 -0.12
+  part bodyshell | cinture | vehicle_detail2 | Solid | tris 144 | -0.66 -0.37 -0.29 0.66 -0.19 0.53
+  part bodyshell | cinture | vehicle_detail2 | Solid | tris 408 | -0.61 -1.36 -0.18 0.61 -0.94 0.45
+  part chassis | lightglass_int | vehicle_lightsemissive | Lamp | tris 68 | -0.10 -0.85 0.66 0.10 0.20 0.74
+  part steeringwheel | stitch_steer | vehicle_badges | Cutout | tris 314 | -0.53 0.28 0.13 -0.23 0.39 0.41
+  part bodyshell | leather_perf | vehicle_detail2 | Solid | tris 320 | -0.49 -0.34 -0.20 0.49 0.19 0.38
+  part bodyshell | leather_perf | vehicle_detail2 | Solid | tris 372 | -0.64 -0.37 -0.20 0.64 0.19 0.44
+  part bodyshell | stitches | vehicle_badges | Cutout | tris 752 | -0.70 -1.35 -0.19 0.70 0.32 0.60
+  part chassis | baisefx | vehicle_badges | Cutout | tris 244 | -0.68 0.50 0.28 0.68 0.87 0.42
+  part steeringwheel | baisefx | vehicle_badges | Cutout | tris 6 | -0.38 0.30 0.20 -0.38 0.31 0.21
+  part door_dside_f | baisefx | vehicle_badges | Cutout | tris 53 | -0.73 -0.20 0.29 -0.69 0.59 0.34
+  part door_pside_f | baisefx | vehicle_badges | Cutout | tris 51 | 0.69 -0.20 0.29 0.73 0.59 0.34
+  part door_dside_r | baisefx | vehicle_badges | Cutout | tris 57 | -0.71 -1.18 0.32 -0.69 -0.41 0.37
+  part door_pside_r | baisefx | vehicle_badges | Cutout | tris 57 | 0.69 -1.18 0.32 0.71 -0.41 0.37
+  part chassis | baisefx | vehicle_badges | Cutout | tris 503 | -0.69 -0.33 -0.04 0.69 0.50 0.19
+  part door_dside_f | baisefx | vehicle_badges | Cutout | tris 52 | -0.72 -0.15 -0.06 -0.72 0.63 0.17
+  part door_pside_f | baisefx | vehicle_badges | Cutout | tris 52 | 0.72 -0.15 -0.06 0.72 0.63 0.17
+  part door_dside_r | baisefx | vehicle_badges | Cutout | tris 40 | -0.72 -1.06 0.12 -0.71 -0.36 0.19
+  part door_pside_r | baisefx | vehicle_badges | Cutout | tris 40 | 0.71 -1.06 0.12 0.72 -0.36 0.19
+  part steeringwheel | fxpfx | vehicle_badges | Cutout | tris 168 | -0.45 0.30 0.21 -0.31 0.34 0.32
+  part bodyshell | car_bmw_f90_2017_engine_d2 | vehicle_mesh | Solid | tris 3645 | -0.80 0.85 -0.01 0.80 2.29 0.34
+  part bodyshell | car_bmw_f90_2017_engine_d2 | vehicle_mesh | Solid | tris 1497 | -0.76 0.85 0.04 0.76 2.23 0.34
+  part bodyshell | car_bmw_f90_2017_engine_d | vehicle_badges | Cutout | tris 136 | -0.78 1.13 0.04 0.79 2.18 0.30
+  part boot | nodamage | vehicle_mesh | Solid | tris 498 | -0.04 -2.44 0.29 0.43 -2.40 0.37
+  part wing_lf | nodamage | vehicle_mesh | Solid | tris 18 | -0.89 1.13 0.12 -0.89 1.15 0.13
+  part wing_rf | nodamage | vehicle_mesh | Solid | tris 18 | 0.89 1.11 0.13 0.89 1.12 0.13
+  part bonnet | nodamage | vehicle_mesh | Solid | tris 486 | -0.04 2.18 0.12 0.04 2.25 0.16
+  part boot | bmw logo | vehicle_mesh | Solid | tris 140 | -0.02 -2.44 0.31 0.02 -2.43 0.35
+  part bonnet | bmw logo | vehicle_mesh | Solid | tris 156 | -0.02 2.20 0.13 0.02 2.24 0.16
+  part extra_1 | iphone_x_black_07 | vehicle_vehglass | Glass | tris 532 | 0.02 0.31 0.02 0.10 0.45 0.02
+  part extra_1 | ?black | spec | Solid | tris 1640 | 0.02 0.31 0.01 0.10 0.45 0.02
+  part extra_1 | iphone_x_black_07 | spec | Solid | tris 528 | 0.02 0.31 0.01 0.10 0.45 0.02
+  part extra_1 | bw180a | spec | Solid | tris 96 | 0.02 0.31 0.02 0.10 0.45 0.02
+  part extra_1 | iphone_x_black_07 | spec | Solid | tris 24 | 0.04 0.31 0.02 0.08 0.31 0.02
+  part extra_1 | bw_windowlight3 | vehicle_vehglass_inner | Glass | tris 144 | 0.08 0.43 0.01 0.09 0.45 0.01
+  part extra_2 | stacks_diffuse_no_ao | vehicle_mesh | Solid | tris 704 | -0.73 0.13 -0.15 -0.69 0.33 -0.04
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 2898 | -0.86 1.81 -0.05 0.86 2.24 0.13
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 300 | 0.00 2.24 -0.39 0.45 2.28 -0.32
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 2102 | 0.00 2.23 -0.40 0.45 2.29 -0.25
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 2077 | 0.03 2.02 -0.38 0.79 2.28 -0.20
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 2032 | -0.45 2.02 -0.40 0.79 2.29 -0.22
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 2018 | -0.78 2.02 -0.40 0.00 2.28 -0.20
+  part bumper_f | ?black | vehicle_mesh | Solid | tris 635 | -0.78 2.02 -0.38 -0.51 2.20 -0.20
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 2246 | -0.85 1.82 -0.04 0.85 2.24 0.12
+  part bodyshell | vehicle_generic_mesh2 | vehicle_mesh | Solid | tris 120 | -0.84 1.90 -0.03 0.84 2.23 0.06
+  part bodyshell | carpet | vehicle_detail2 | Solid | tris 3609 | -0.63 -2.31 -0.13 0.65 -1.21 0.40
+  part steeringwheel | ab | vehicle_vehglass | Glass | tris 8 | -0.44 0.30 0.22 -0.32 0.32 0.28
+  part bodyshell | ?black | vehicle_detail2 | Solid | tris 7968 | -0.63 -2.40 -0.14 0.63 -1.18 0.43
+  part bodyshell | ?black | vehicle_detail2 | Solid | tris 7154 | -0.59 -2.40 -0.14 0.63 -1.18 0.42
+  part bodyshell | ?black | vehicle_detail2 | Solid | tris 6192 | -0.58 -2.35 -0.12 0.58 -1.27 0.41
+  part chassis | grey | vehicle_mesh | Solid | tris 10 | -0.42 0.78 -0.26 -0.30 0.83 -0.18
+  part bodyshell | bw00a | vehicle_mesh | Solid | tris 17 | 0.40 1.15 0.24 0.64 1.34 0.26
+  part bodyshell | red_lightpls | vehicle_mesh | Solid | tris 192 | -0.79 -2.36 0.15 0.79 -2.01 0.34
+  part boot | red_lightpls | vehicle_mesh | Solid | tris 126 | -0.57 -2.40 0.14 0.57 -2.35 0.29
+  part chassis | danaizi | vehicle_lightsemissive | Lamp | tris 75 | -0.68 0.51 0.27 0.67 0.55 0.29
+  part door_dside_f | danaizi | vehicle_lightsemissive | Lamp | tris 30 | -0.71 -0.14 0.27 -0.69 0.53 0.32
+  part door_pside_f | danaizi | vehicle_lightsemissive | Lamp | tris 30 | 0.69 -0.14 0.27 0.71 0.53 0.32
+  part door_dside_r | danaizi | vehicle_lightsemissive | Lamp | tris 30 | -0.70 -1.06 0.30 -0.69 -0.43 0.34
+  part door_pside_r | danaizi | vehicle_lightsemissive | Lamp | tris 30 | 0.69 -1.06 0.30 0.70 -0.43 0.34
+  part chassis | dadadajiba | vehicle_lightsemissive | Lamp | tris 28 | 0.18 0.43 0.15 0.68 0.47 0.19
+  part door_dside_f | dadadajiba | vehicle_lightsemissive | Lamp | tris 32 | -0.71 -0.13 0.18 -0.70 0.51 0.27
+  part door_pside_f | dadadajiba | vehicle_lightsemissive | Lamp | tris 32 | 0.70 -0.13 0.18 0.71 0.51 0.27
+  part door_dside_r | dadadajiba | vehicle_lightsemissive | Lamp | tris 28 | -0.71 -1.04 0.23 -0.70 -0.46 0.29
+  part door_pside_r | dadadajiba | vehicle_lightsemissive | Lamp | tris 28 | 0.70 -1.04 0.23 0.71 -0.46 0.29
+  part bodyshell | vehicle_generic_mesh2 | vehicle_lightsemissive | Lamp | tris 250 | -0.79 1.95 -0.02 0.79 2.14 0.08
+  part bodyshell | white02 | vehicle_lightsemissive | Lamp | tris 2600 | -0.78 1.95 -0.02 0.78 2.18 0.08
+  part bodyshell | lights04 | vehicle_lightsemissive | Lamp | tris 1352 | -0.78 2.00 -0.02 0.78 2.19 0.08
+  part indicator_lf | zxd | vehicle_lightsemissive | Lamp | tris 29 | -0.80 1.92 0.06 -0.49 2.19 0.11
+  part indicator_rf | zxd | vehicle_lightsemissive | Lamp | tris 29 | 0.49 1.92 0.06 0.80 2.19 0.11
+  part boot | vehiclelights128 | vehicle_lightsemissive | Lamp | tris 32 | -0.04 -2.43 0.30 0.04 -2.42 0.37
+  part headlight_l | vehiclelights128 | vehicle_lightsemissive | Lamp | tris 140 | -0.75 1.96 0.02 -0.56 2.07 0.08
+  part headlight_r | vehiclelights128 | vehicle_lightsemissive | Lamp | tris 140 | 0.56 1.96 0.02 0.75 2.07 0.08
+  part extralight_2 | ygd | vehicle_lightsemissive | Lamp | tris 139 | -0.76 1.94 -0.01 -0.55 2.06 0.04
+  part extralight_1 | ygd | vehicle_lightsemissive | Lamp | tris 139 | 0.55 1.94 -0.01 0.76 2.06 0.04
+  part boot | wdddd | vehicle_lightsemissive | Lamp | tris 121 | -0.55 -2.39 0.16 -0.34 -2.35 0.22
+  part boot | wdddd | vehicle_lightsemissive | Lamp | tris 121 | 0.34 -2.39 0.16 0.55 -2.35 0.22
+  part taillight_l | wdddd | vehicle_lightsemissive | Lamp | tris 359 | -0.77 -2.36 0.17 -0.55 -2.10 0.28
+  part taillight_r | wdddd | vehicle_lightsemissive | Lamp | tris 359 | 0.55 -2.36 0.17 0.77 -2.10 0.28
+  part brakelight_l | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 76 | -0.74 -2.33 0.19 -0.56 -2.19 0.25
+  part brakelight_r | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 76 | 0.56 -2.33 0.19 0.74 -2.19 0.25
+  part brakelight_m | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 8 | -0.17 -1.36 0.70 0.17 -1.35 0.71
+  part boot | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 13 | -0.56 -2.39 0.24 -0.38 -2.36 0.28
+  part boot | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 13 | 0.38 -2.39 0.24 0.56 -2.36 0.28
+  part indicator_lr | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 87 | -0.73 -2.32 0.26 -0.57 -2.17 0.31
+  part indicator_rr | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 87 | 0.57 -2.32 0.26 0.73 -2.17 0.31
+  part reversinglight_l | revers | vehicle_lightsemissive | Lamp | tris 10 | -0.48 -2.38 0.21 -0.37 -2.35 0.24
+  part reversinglight_r | revers | vehicle_lightsemissive | Lamp | tris 10 | 0.37 -2.38 0.21 0.48 -2.35 0.24
+  part door_dside_f | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 26 | -1.04 0.42 0.40 -0.89 0.58 0.42
+  part door_pside_f | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 26 | 0.89 0.42 0.40 1.04 0.58 0.42
+  part boot | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 10 | -0.17 -2.40 0.25 -0.10 -2.37 0.26
+  part boot | car_bmw_f90_2017_light_seta_d | vehicle_lightsemissive | Lamp | tris 10 | 0.10 -2.40 0.25 0.17 -2.37 0.26
+  part bodyshell | car_bmw_f90_2017_badge_d | vehicle_badges | Cutout | tris 4 | -0.78 -2.10 0.29 0.78 -2.04 0.29
+  part hub_lf | kaq | vehicle_mesh | Solid | tris 2906 | -0.85 1.28 -0.50 -0.68 1.41 -0.13
+  part hub_rf | kaq | vehicle_mesh | Solid | tris 2318 | 0.68 1.28 -0.50 0.85 1.41 -0.13
+  part hub_rf | kaq | vehicle_mesh | Solid | tris 588 | 0.68 1.29 -0.50 0.85 1.41 -0.13
+  part hub_lr | kaq | vehicle_mesh | Solid | tris 4265 | -0.81 -1.64 -0.40 -0.65 -1.49 -0.20
+  part hub_lr | kaq | vehicle_mesh | Solid | tris 2835 | -0.81 -1.64 -0.40 -0.65 -1.49 -0.20
+  part hub_rr | kaq | vehicle_mesh | Solid | tris 2027 | 0.65 -1.64 -0.40 0.81 -1.49 -0.21
+  part hub_rr | kaq | vehicle_mesh | Solid | tris 5073 | 0.65 -1.64 -0.40 0.81 -1.49 -0.20
+  part hub_lf | brakes_badge | vehicle_mesh | Solid | tris 13 | -0.85 1.32 -0.35 -0.85 1.35 -0.29
+  part hub_rf | brakes_badge | vehicle_mesh | Solid | tris 13 | 0.85 1.32 -0.35 0.85 1.35 -0.29
+  part dials | ?script_rt_dials_gen_taxi | vehicle_dash_emissive | Solid | tris 64 | -0.53 0.56 0.23 -0.23 0.59 0.34
+  part bodyshell | tounima | vehicle_badges | Cutout | tris 64 | -0.89 0.06 -0.58 0.89 0.47 -0.58
+  part door_dside_f | wannimane | vehicle_lightsemissive | Lamp | tris 32 | -0.89 0.06 -0.58 -0.78 0.47 -0.58
+  part door_pside_f | wannimane | vehicle_lightsemissive | Lamp | tris 32 | 0.78 0.06 -0.58 0.89 0.47 -0.58
+  part bodyshell | ?black | vehicle_vehglass | Glass | tris 452 | -0.75 -1.98 0.29 0.75 0.98 0.74
+  part door_dside_r | ?black | vehicle_vehglass | Glass | tris 40 | -0.77 -1.37 0.39 -0.63 -1.00 0.67
+  part door_pside_r | ?black | vehicle_vehglass | Glass | tris 40 | 0.63 -1.37 0.39 0.77 -1.00 0.67
+  part door_dside_f | ?black | vehicle_vehglass | Glass | tris 251 | -0.82 -0.41 0.29 -0.60 0.76 0.75
+  part door_pside_f | ?black | vehicle_vehglass | Glass | tris 261 | 0.60 -0.41 0.29 0.82 0.76 0.75
+  part door_dside_r | ?black | vehicle_vehglass | Glass | tris 367 | -0.81 -1.41 0.35 -0.59 -0.30 0.75
+  part door_pside_r | ?black | vehicle_vehglass | Glass | tris 393 | 0.59 -1.41 0.35 0.81 -0.30 0.75
+  part boot | compettition | vehicle_mesh | Solid | tris 28 | 0.38 -2.41 0.29 0.50 -2.39 0.31
+  part bodyshell | ?black | vehicle_mesh | Solid | tris 246 | -0.04 -1.22 0.76 0.04 -1.01 0.84
+  part boot | bw00a | vehicle_mesh | Solid | tris 512 | -0.16 -2.41 0.09 0.15 -2.36 0.24
+  part bumper_f | bw00a | vehicle_mesh | Solid | tris 512 | -0.15 2.33 -0.31 0.16 2.34 -0.15
+  part boot | bw033b2 | vehicle_mesh | Solid | tris 1928 | -0.06 -2.41 0.10 0.07 -2.40 0.11
+  part bumper_f | bw033b2 | vehicle_mesh | Solid | tris 638 | -0.07 2.34 -0.30 -0.03 2.34 -0.28
+  part bumper_f | bw033b2 | vehicle_mesh | Solid | tris 1290 | -0.04 2.34 -0.30 0.06 2.34 -0.28
+  part bodyshell | zxd bl | vehicle_vehglass | Glass | tris 58 | -0.80 1.92 0.06 0.80 2.19 0.11
+  part window_lf | bmwncglogo | vehicle_vehglass_inner | Glass | tris 39 | -0.79 -0.33 0.33 -0.61 0.51 0.72
+  part window_rf | bmwncglogo | vehicle_vehglass_inner | Glass | tris 39 | 0.61 -0.33 0.33 0.79 0.51 0.72
+  part windscreen | bmwncglogo | vehicle_vehglass_inner | Glass | tris 126 | -0.69 0.23 0.36 0.69 0.87 0.70
+  part window_lr | bmwqsglogo | vehicle_vehglass_inner | Glass | tris 64 | -0.78 -1.33 0.37 -0.61 -0.42 0.73
+  part window_rr | bmwqsglogo | vehicle_vehglass_inner | Glass | tris 64 | 0.61 -1.33 0.37 0.78 -0.42 0.73
+  part windscreen_r | bmwqsglogo | vehicle_vehglass_inner | Glass | tris 118 | -0.59 -1.95 0.47 0.59 -1.30 0.72
+  part boot | bw_window2 | vehicle_vehglass | Glass | tris 72 | -0.17 -2.40 0.25 0.17 -2.37 0.26
+  part bodyshell | car_bmw_f90_2017_light_seta_e | vehicle_vehglass | Glass | tris 8 | -0.17 -1.36 0.70 0.17 -1.35 0.71
+  part window_lr | bmwssglogo | vehicle_vehglass | Glass | tris 64 | -0.78 -1.33 0.37 -0.61 -0.42 0.73
+  pane window_lr -0.78 -1.00 0.37 -0.61 -0.42 0.73 area 0.196
+  pane window_quarter_lr -0.77 -1.33 0.39 -0.64 -1.01 0.66 area 0.065
+  part window_rr | bmwssglogo | vehicle_vehglass | Glass | tris 64 | 0.61 -1.33 0.37 0.78 -0.42 0.73
+  pane window_rr 0.61 -1.00 0.37 0.78 -0.42 0.73 area 0.196
+  pane window_quarter_rr 0.64 -1.33 0.39 0.77 -1.01 0.66 area 0.065
+  part windscreen_r | bmwssglogo | vehicle_vehglass | Glass | tris 118 | -0.59 -1.95 0.47 0.59 -1.30 0.72
+  pane windscreen_r area 0.730
+  part window_lf | bmwqsglogo | vehicle_vehglass | Glass | tris 39 | -0.79 -0.33 0.33 -0.61 0.51 0.72
+  pane window_lf area 0.229
+  part window_rf | bmwqsglogo | vehicle_vehglass | Glass | tris 39 | 0.61 -0.33 0.33 0.79 0.51 0.72
+  pane window_rf area 0.229
+  part windscreen | bmwqsglogo | vehicle_vehglass | Glass | tris 126 | -0.69 0.23 0.36 0.69 0.87 0.70
+  pane windscreen area 0.830
+  part headlight_l | bw_window2 | vehicle_vehglass | Glass | tris 279 | -0.86 1.81 -0.05 -0.42 2.24 0.13
+  part headlight_r | bw_window2 | vehicle_vehglass | Glass | tris 279 | 0.42 1.81 -0.05 0.86 2.24 0.13
+  part boot | car_bmw_f90_2017_light_seta_e | vehicle_vehglass | Glass | tris 38 | -0.55 -2.38 0.18 0.55 -2.35 0.25
+  part bodyshell | car_bmw_f90_2017_light_seta_e | vehicle_vehglass | Glass | tris 98 | -0.74 -2.34 0.19 0.74 -2.18 0.26
+  part boot | dcdbl | vehicle_vehglass | Glass | tris 20 | -0.48 -2.40 0.21 0.48 -2.38 0.24
+  part boot | car_bmw_f90_2017_light_seta_e | vehicle_vehglass | Glass | tris 26 | -0.56 -2.40 0.24 0.56 -2.36 0.28
+  part bodyshell | car_bmw_f90_2017_light_seta_e | vehicle_vehglass | Glass | tris 222 | -0.74 -2.36 0.26 0.74 -2.17 0.31
+  part door_dside_f | car_bmw_f90_2017_light_seta_e | vehicle_vehglass | Glass | tris 94 | -1.04 0.42 0.40 -0.89 0.58 0.42
+  part door_pside_f | car_bmw_f90_2017_light_seta_e | vehicle_vehglass | Glass | tris 94 | 0.89 0.42 0.40 1.04 0.58 0.42
+  part boot | bw_window2 | vehicle_vehglass | Glass | tris 364 | -0.57 -2.41 0.14 0.57 -2.35 0.29
+  part bodyshell | bw_window2 | vehicle_vehglass | Glass | tris 818 | -0.79 -2.37 0.15 0.79 -2.01 0.34
+  part boot | ?black | vehicle_mesh | Solid | tris 14 | 0.39 -2.41 0.31 0.42 -2.40 0.33
+  part boot | bmw logo | vehicle_mesh | Solid | tris 89 | -0.01 -2.43 0.35 0.01 -2.43 0.37
+  part boot | bmw logo | vehicle_mesh | Solid | tris 89 | 0.02 -2.43 0.34 0.03 -2.43 0.36
+  part boot | bmw logo | vehicle_mesh | Solid | tris 221 | -0.03 -2.43 0.34 -0.02 -2.43 0.36
+  part boot | ?black | vehicle_mesh | Solid | tris 256 | -0.04 -2.43 0.29 0.04 -2.42 0.37
+  part boot | ?black | vehicle_mesh | Solid | tris 158 | -0.02 -2.44 0.31 0.02 -2.43 0.35
+  part bonnet | bmw logo | vehicle_mesh | Solid | tris 251 | 0.02 2.20 0.15 0.03 2.21 0.16
+  part bonnet | ?black | vehicle_mesh | Solid | tris 384 | -0.04 2.18 0.12 0.04 2.25 0.16
+  part bonnet | bmw logo | vehicle_mesh | Solid | tris 94 | -0.01 2.19 0.16 0.01 2.20 0.16
+  part bonnet | ?black | vehicle_mesh | Solid | tris 170 | -0.02 2.20 0.13 0.02 2.24 0.16
+  part bonnet | bmw logo | vehicle_mesh | Solid | tris 94 | -0.03 2.20 0.15 -0.02 2.21 0.16
+tidy: bonnet underside points lowered 700
+tidy: brakelight 160
+tidy: button signs 5416
+tidy: clear lamp covers 1740
+tidy: coloured glass over the lamps left out 738
+tidy: empty front number plate left out 512
+tidy: hexagon running lights 1352
+tidy: indicator 284
+tidy: inner panes left out (made anew) 450
+tidy: lamp faces on the lid that only look like lamps 46
+tidy: lamp insides 2986
+tidy: lettering on the plate frame made smaller 2892
+tidy: light haze inside left out 148
+tidy: light strips inside as plain trim 195
+tidy: live dials left out (GTA V draws them itself) 64
+tidy: logo projected on the ground left out (lies 15 cm under the road) 128
+tidy: number plate lights 20
+tidy: panes 450
+tidy: phone and money 3668
+tidy: plate frame opened up for the game's plate 354
+tidy: projectors 558
+tidy: reflectors 42
+tidy: screens 92
+tidy: taillight 960
+tidy: white BMW letters on the bonnet 3
+tidy: white BMW letters on the boot 3
+tidy: window edge points put under the glass 282
+tidy: window frames as black trim 1804
+fits: jugular 0.039
+fits: willard 0.128
+fits: sultan 0.144
+fits: schafters 0.175
+fits: chavosxs 0.189
+fits: pmp700 0.192
+game file jugular_hi 9532928 starts 00-00-00-00-00-00-00-00-F0-AD-06-50-00-00-00-00
+game file jugular_mid 8545920 starts 00-00-00-00-00-00-00-00-20-B1-07-50-00-00-00-00
+game file jugular 1003920 starts 00-00-00-00-00-00-00-00-50-13-0B-50-00-00-00-00
+size: 1.001 along, 0.997 across, to sit on the donor's wheels
+inner skin: 32947 bits that touch the paint cut out (21242 splits)
+front wheel room: 16712 triangles of lining and underbody left out
+wheel room: 776 points moved, at most 13.2 cm (bottom 288, bw00a 418, m5c_sign_1 70)
+steering wheel: hub -0.382 0.357 0.459, middle of the rim -0.379 0.297 0.489, joint -0.383 0.344 0.534
+parts that move: bonnet, boot, brakelight_l_glass, brakelight_m_glass, brakelight_r_glass, bumper_f, bumper_r, door_dside_f, door_dside_r, door_pside_f, door_pside_r, drlight_lf_glass, drlight_rf_glass, headlight_hi_l_glass, headl
+building the close-up model...
+IMAGE|_hi|carbon|0|45056|72|256|7|88A6177873C1BE3020694B7BEB52065B7785BDF6FEDB0F6078C86606EC697939
+IMAGE|_hi|spec_97_0|45056|4096|87|4|1|31568CE8A2AE350DABE5C96A08E961A0D73558B7A40325AEA0938E320579C500
+IMAGE|_hi|noglow|49152|4096|91|16|1|04E55E4DD53A61A230536477951B0FB50C8C43DD638DC110B56A72B509693AA5
+IMAGE|_hi|m2_neutral_n|53248|4096|87|4|1|D9284CF5B73FB209EE9A43E064DA2ECC1CBBE07247F53070DF4475E0888CB4AA
+IMAGE|_hi|bottom|57344|700416|72|1024|9|4307689CFAD1881D10F4AA1289B0B9CCB9DE58773BDE1A59F3C3A1CD26710619
+IMAGE|_hi|spec_150_0|757760|4096|87|4|1|C6FC07504FE3F7E6900DDF2DF61BD868648E750CB30FCD0DA085D163D6199E55
+IMAGE|_hi|bottom_n|761856|700416|71|1024|9|7499CE3A5472A5C30A19EF4A30199E408F4AD36C11EAB8BC5B7C86B48098FFD5
+  code 2d: 83 donor points alike, 00-00-00-2D 00-80-80-3F uv 0.003 0.995
+  code 09: 34 donor points alike, 00-00-00-09 00-80-80-3F uv 0.003 0.995
+  code 2d: 83 donor points alike, 00-00-00-2D 00-80-80-3F uv 0.003 0.995
+  code 09: 34 donor points alike, 00-00-00-09 00-80-80-3F uv 0.003 0.995
+IMAGE|_hi|red_b|1462272|4096|72|64|5|A729475D23B76E7F361E311AC68FC1F97E76D07886FB67622BE98F9779C9A862
+IMAGE|_hi|spec_114_0|1466368|4096|87|4|1|D38229FD297B810E9150F8DC1C3739C9C2CD940A4AD44EC0E59D9468FE8F9B6A
+IMAGE|_hi|grey|1470464|4096|72|32|4|186C222C1CD9F570ED5A64A45BAD69CD8D0EEA9844311F4C332924F0DAFF2E53
+IMAGE|_hi|anjian|1474560|5595136|78|2048|10|D5C8DB2D59D25252F4537B9D3EB45638AC1D9CF5DE0661365D66F979546C3E96
+IMAGE|_hi|spec_153_0|7069696|4096|87|4|1|87E3D95600B128AA68229C7E5047DA247CE900D36782E8768D861F3928445644
+IMAGE|_hi|white01|7073792|12288|72|128|6|8475007671B5B60C615D71F3D4F43A303429083DE988BDC8D31B9CFEB31BBA54
+IMAGE|_hi|dash|7086080|2797568|72|2048|10|EF1B51E0FC526F1BA5165AD401EEE285BC5818A74A8A364840D1F4A22ABC9882
+IMAGE|_hi|spec_80_0|9883648|4096|87|4|1|33C1DB9DE775D1556CB86765CD3E9AE27B5CBA4E70AF35E1078C1D67B836F5EF
+IMAGE|_hi|display|9887744|2797568|72|2048|10|B13F93FEB03B87223515A026321C7AA2D09E49430F0CB4C4432E76667B9A7CA9
+IMAGE|_hi|buttons|12685312|2797568|72|2048|10|787F69BF479FEF6861A774246371E6FA4752EF700527B2F5C3CDE32F18C7E73B
+IMAGE|_hi|car_bmw_f90_2017_badge_d|15482880|176128|72|512|8|060B9A0FF90C362F359BA2716ED703FFF97D037CBB6924AF7408948650714F02
+IMAGE|_hi|spec_83_0|15659008|4096|87|4|1|2F553A4869B8CB3129F03CB538C46E42BF4C14B985F55C59DA6801643FD3DE55
+IMAGE|_hi|car_bmw_f90_2017_badge_d|15663104|352256|78|512|8|62B3EDDB1482EAA08AE0F4300D2AE41F6457C48323585805E24719CCDF50BA3A
+IMAGE|_hi|car_bmw_f90_2017_badge_dn|16015360|352256|77|512|8|57068754A3577CE1C626E39139A1C81561AD943440551E4D073A4C5A5A8D5492
+  code 0a: 6 donor points alike, 00-00-00-0A FD-80-80-3F uv 0.003 0.995
+IMAGE|_hi|speakers_s|16367616|1400832|78|1024|9|F83621EB60A69548987BCEE242A8070B5D7FE155720DAAEB3404C732A0821A01
+IMAGE|_hi|speakers_n|17768448|352256|77|512|8|B7CF88C546042023473E00A2A6BA158D5909DBB2AC1A64A94B60CA42DBD131F1
+IMAGE|_hi|leather1|18120704|45056|72|256|7|E9699F330CF5ADBDDD3D6857A0102085C9502B136EECC2361031E030DCE14C92
+IMAGE|_hi|spec_151_0|18165760|4096|87|4|1|3DBB137F1D4C915718220E4EC3097DB894997AE682F4DCDED11ED6558D677BCC
+  code 2e: 16 donor points alike, 00-00-00-2E 00-80-80-3F uv 0.003 0.995
+  code 2e: 16 donor points alike, 00-00-00-2E 00-80-80-3F uv 0.003 0.995
+IMAGE|_hi|car_bmw_f90_2017_light_seta_d|18169856|176128|72|512|8|1AF2D3FB44EBA7E95AB061AF324A33157E92D2C94031DA4FE2A84916281F2A12
+IMAGE|_hi|carpet|18345984|176128|72|512|8|2267AA122AA3D8C577341618B682D4FE5F9997FF63F048F62FC2538C9424D465
+IMAGE|_hi|spec_227_0|18522112|4096|87|4|1|089E8310DE0E3F9F512EAF131105FB3BFE0386B63B569BB7CC735D6AB81CB28C
+IMAGE|_hi|cinture|18526208|45056|72|256|7|DE510190993793467CA7B9D184D5204F9D1944FE030FC6D4A4DF6DD778FCD37F
+IMAGE|_hi|lightglass_int|18571264|45056|72|256|7|37FDB2BA7CD326D92F3B015B29E4537B1FCEBBF12F7018B240255C31BB6E2EF3
+IMAGE|_hi|stitch_steer|18616320|24576|78|128|6|CEEF8604A42D3F1FB34CECA8FC5A383A22E072AB854312147C9C78BF9F4DF549
+IMAGE|_hi|stitch_steer_n|18640896|24576|77|128|6|8621AE0BC096AB1745D779A6785FCF5C1A373454B9417595E1B222D28602BCA1
+IMAGE|_hi|stitches|18665472|352256|78|512|8|C00FF0606E6FA44EA94D32981821A70AFA3ECE5754CD4F1913F54D03D0503675
+IMAGE|_hi|stitches_n|19017728|352256|77|512|8|F2E2BAA5DBB2958917E83C1603265FC0A33C497A6197A99A4CC648F70404434C
+IMAGE|_hi|baisefx|19369984|1400832|78|1024|9|C5FA6827013C634A97FEF077734A748934A89C05B63AD00E529C968404BFFA61
+IMAGE|_hi|baisefx_n|20770816|1400832|77|1024|9|47CCA9174FBE983EE0FE476B6CDC676DA82F4156DB0F7D6EA857E7DC3AD84799
+IMAGE|_hi|fxpfx|22171648|1400832|78|1024|9|988A3A05A7AFA745A87F5C8B4B8588BC5F324C892EA438BBD796D246754B19CE
+IMAGE|_hi|fxpfx_n|23572480|1400832|77|1024|9|D4DFCC0F8B4C984E8E37BB5A3123E2817C78F3508D8F75ABD7AA2CEEAD0FB6A0
+IMAGE|_hi|car_bmw_f90_2017_engine_d2|24973312|2797568|72|2048|10|B2C9C689FCFE8CB75876E2A14B048F60F1DDB519BAC05E140A22791F1AAAEDBC
+IMAGE|_hi|car_bmw_f90_2017_engine_dn|27770880|5595136|77|2048|10|16A687AA381698B6F027628E1F80521DB306235BCFFFB429CC62D2FC3793010D
+IMAGE|_hi|car_bmw_f90_2017_engine_d|33366016|5595136|78|2048|10|2A6F2DA4B19C9701DB49EA29F019AFA84EFCAF765B707A911F91165AE388FB02
+IMAGE|_hi|car_bmw_f90_2017_engine_dnn|38961152|5595136|77|2048|10|6023C23F1276F1CA63640C660FF29F6410BD86EDF64EC35637FCD11833624E9F
+IMAGE|_hi|nodamage|44556288|700416|72|1024|9|88C67900065B6903614D30F40C4D9971B37BF548B5C86EBF4DE5DCF96D73008A
+IMAGE|_hi|iphone_x_black_07|45256704|700416|72|1024|9|26C350127700B79B077C3C54F50D67C994AA7A4AA5921392516B1139B3F53A9E
+IMAGE|_hi|flat_12_12_12|45957120|4096|91|4|1|1F129F800970D206D76C58DAB1D2E4E23965CF06D68F935C85CB3DD50AFA4689
+IMAGE|_hi|bw180a|45961216|4096|91|4|1|FC382F6FC3331917AECF68EEF045A49CA25081F9AF74ACE3A5B569E29E321A0F
+IMAGE|_hi|bw_windowlight3|45965312|24576|78|128|6|42163B0BBA3E2721E072B18FB7351B588DC66AC719D832C17D3EE14592EFA770
+IMAGE|_hi|stacks_diffuse_no_ao|45989888|700416|72|1024|9|260D91D2C10F2292D43B8FAA1FC71D5B93CC74D589EAD61E32B277BEC2C9A478
+IMAGE|_hi|vehicle_generic_mesh2|46690304|4096|72|64|5|ADA36AFCABB327B1DD86D7D906FDDDAB3485672BD01605E634B9EC969802F71F
+IMAGE|_hi|vehicle_generic_mesh2n|46694400|8192|77|64|5|838E1C61D7A75093ADFF213742436842F0F59EB3519020F1F93203B48C4441F6
+  code 2c: 28 donor points alike, 00-00-00-2C 00-80-80-3F uv 0.003 0.995
+IMAGE|_hi|red_lightpls|46702592|12288|72|128|6|503162ECA7F1BC38003F77AE6FC01C767DF4650A6BEC1111DCC43027D22867C0
+  code 2c: 28 donor points alike, 00-00-00-2C 00-80-80-3F uv 0.003 0.995
+IMAGE|_hi|vehiclelights128|46714880|700416|72|1024|9|66346C73D548EA078F3BA07AE6DC50E850A52AFEB3B6B0D8395566EDFD705FC0
+IMAGE|_hi|revers|47415296|45056|72|256|7|DD4BE728EBB884666C5B8CC85A6F076BD3677F2430E787D616B0248D21375ECD
+IMAGE|_hi|compettition|47460352|700416|72|1024|9|0415323929A3B72F713A7D4631683C859C59FFDBBC56A36299CFEE5644CFFA08
+IMAGE|_hi|compettition_n|48160768|1400832|77|1024|9|E552EE6366A76764A65EEE9F6E7ECB0F3F83A8390322498B803FDD996B92E793
+IMAGE|_hi|bmw logo|49561600|700416|72|1024|9|FA59AF4958EFBB629DADF986B065F5729B50AD4A5378CC7099B531B64A16142D
+IMAGE|_hi|bmw logo_nrm|50262016|4096|87|4|1|CE25B1CC2924F37C3A0BCB1DE29DC0DFB7C60537956CF28AE70B178B276D63C8
+IMAGE|_hi|light logo|50266112|1400832|78|1024|9|0CF5BA726233718853636AAB8B188835759AF74F408220D458C2506F08582313
+IMAGE|_hi|light logo_n|51666944|1400832|77|1024|9|4DE194FABBA7ADD1F757A526E03B19BAF9329CB9FA0E39C5D2DB88A842EE102C
+IMAGE|_hi|lights04|53067776|4096|72|64|5|E6479B8604B4ACFD8F7269569B96F39A600C066BD65657A8DE365FE2EBA27829
+IMAGE|_hi|zxd|53071872|4096|72|64|5|65173E7B4016C85806AE4AEE8BA482B475E9079D7E9BC8727CB1B9B64840A277
+IMAGE|_hi|ygd|53075968|45056|72|256|7|CA6089E2EAA8D2339D0B1702E9B2CB615F8277D2E159560F680C7F6440EDD1AC
+IMAGE|_hi|wdddd|53121024|176128|72|512|8|BCBEB76D62477D5E6333235C47B8A991017556A32A63F21709FB60DFC360B964
+  pane window_lr sheet 0: 67-0D-FF-FF FF-FF-00-00 3A-00-00-03 uv 0.427 0.127
+  pane window_lr sheet 1: 67-0D-FF-FF FF-FF-00-01 3A-00-00-03 uv 0.427 0.127
+  pane window_quarter_lr sheet 0: 68-0D-FF-FF FF-FF-00-00 42-00-00-03 uv 0.552 0.142
+  pane window_quarter_lr sheet 1: 68-0D-FF-FF FF-FF-00-01 42-00-00-03 uv 0.552 0.142
+  pane window_rr sheet 0: 6B-0D-FF-FF FF-FF-00-00 3E-00-00-03 uv 0.427 0.127
+  pane window_rr sheet 1: 6B-0D-FF-FF FF-FF-00-01 3E-00-00-03 uv 0.427 0.127
+  pane window_quarter_rr sheet 0: 6C-0D-FF-FF FF-FF-00-00 42-00-00-03 uv 0.552 0.142
+  pane window_quarter_rr sheet 1: 6C-0D-FF-FF FF-FF-00-01 42-00-00-03 uv 0.552 0.142
+  pane windscreen_r sheet 0: 61-0D-FF-FF FF-FF-00-00 34-FE-00-02 uv -384.000 0.003
+  pane windscreen_r sheet 1: 61-0D-FF-FF FF-FF-00-01 34-FE-00-02 uv -384.000 0.003
+  pane window_lf sheet 0: 65-0D-FF-FF FF-FF-00-00 36-00-00-01 uv 0.602 0.128
+  pane window_lf sheet 1: 65-0D-FF-FF FF-FF-00-01 36-00-00-01 uv 0.602 0.128
+  pane window_rf sheet 0: 69-0D-FF-FF FF-FF-00-00 3E-00-00-01 uv 0.602 0.128
+  pane window_rf sheet 1: 69-0D-FF-FF FF-FF-00-01 3E-00-00-01 uv 0.602 0.128
+  pane windscreen sheet 0: 5D-0D-FF-FF FF-FF-00-00 36-FE-FF-00 uv 0.478 0.109
+  pane windscreen sheet 1: 5D-0D-FF-FF FF-FF-00-01 36-FE-FF-00 uv 0.478 0.109
+  lamp headlight_hi_l_glass: 103 points take their light from 61
+  lamp headlight_hi_r_glass: 103 points take their light from 61
+  lamp headlight_l_glass: 122 points take their light from 61
+  lamp headlight_r_glass: 122 points take their light from 61
+  lamp taillight_l_glass: 223 points take their light from 373
+  lamp taillight_m1_glass: 85 points take their light from 114
+  lamp taillight_m2_glass: 85 points take their light from 114
+  lamp taillight_r_glass: 223 points take their light from 325
+  lamp brakelight_l_glass: 66 points take their light from 355
+  lamp brakelight_m_glass: 10 points take their light from 22
+  lamp brakelight_r_glass: 66 points take their light from 355
+  lamp drlight_lf_glass: 412 points take their light from 328
+  lamp drlight_rf_glass: 412 points take their light from 328
+  lamp indicator_lf_glass: 31 points take their light from 45
+  lamp indicator_lm_glass: 28 points take their light from 112
+  lamp indicator_lr_glass: 72 points take their light from 28
+  lamp indicator_rf_glass: 31 points take their light from 45
+  lamp indicator_rm_glass: 28 points take their light from 112
+  lamp indicator_rr_glass: 72 points take their light from 28
+  lamp platelight_glass: 12 points take their light from 35
+  lamp platelight_glass1: 12 points take their light from 35
+  lamp headlightcase_lf_glass: 171 points take their light from 221
+  lamp headlightcase_rf_glass: 171 points take their light from 221
+  lamp headlightcase_lf_glass rear: 336 points take their light from 221
+  lamp headlightcase_rf_glass rear: 336 points take their light from 221
+  239865 points, 63 pictures, 65.3 MB
+building the middle model...
+IMAGE|_mid|carbon|0|45056|72|256|7|88A6177873C1BE3020694B7BEB52065B7785BDF6FEDB0F6078C86606EC697939
+IMAGE|_mid|spec_97_0|45056|4096|87|4|1|31568CE8A2AE350DABE5C96A08E961A0D73558B7A40325AEA0938E320579C500
+IMAGE|_mid|noglow|49152|4096|91|16|1|04E55E4DD53A61A230536477951B0FB50C8C43DD638DC110B56A72B509693AA5
+IMAGE|_mid|m2_neutral_n|53248|4096|87|4|1|D9284CF5B73FB209EE9A43E064DA2ECC1CBBE07247F53070DF4475E0888CB4AA
+IMAGE|_mid|bottom|57344|700416|72|1024|9|4307689CFAD1881D10F4AA1289B0B9CCB9DE58773BDE1A59F3C3A1CD26710619
+IMAGE|_mid|spec_150_0|757760|4096|87|4|1|C6FC07504FE3F7E6900DDF2DF61BD868648E750CB30FCD0DA085D163D6199E55
+IMAGE|_mid|bottom_n|761856|700416|71|1024|9|7499CE3A5472A5C30A19EF4A30199E408F4AD36C11EAB8BC5B7C86B48098FFD5
+  code 2d: 50 donor points alike, 00-00-00-2D 00-80-80-3F uv 0.003 0.995
+  code 09: 18 donor points alike, 00-00-00-09 00-80-80-3F uv 0.003 0.995
+  code 2d: 50 donor points alike, 00-00-00-2D 00-80-80-3F uv 0.003 0.995
+  code 09: 18 donor points alike, 00-00-00-09 00-80-80-3F uv 0.003 0.995
+IMAGE|_mid|red_b|1462272|4096|72|64|5|A729475D23B76E7F361E311AC68FC1F97E76D07886FB67622BE98F9779C9A862
+IMAGE|_mid|spec_114_0|1466368|4096|87|4|1|D38229FD297B810E9150F8DC1C3739C9C2CD940A4AD44EC0E59D9468FE8F9B6A
+IMAGE|_mid|grey|1470464|4096|72|32|4|186C222C1CD9F570ED5A64A45BAD69CD8D0EEA9844311F4C332924F0DAFF2E53
+IMAGE|_mid|anjian|1474560|1400832|78|1024|9|4BB3303E94211492B5EE7DC4D6A12641FADFC9677CB730E45FBA40A0AFF7F7B5
+IMAGE|_mid|spec_153_0|2875392|4096|87|4|1|87E3D95600B128AA68229C7E5047DA247CE900D36782E8768D861F3928445644
+IMAGE|_mid|white01|2879488|12288|72|128|6|8475007671B5B60C615D71F3D4F43A303429083DE988BDC8D31B9CFEB31BBA54
+IMAGE|_mid|dash|2891776|700416|72|1024|9|309186DE246EE7D637D575EDF36B87A9F399936E9EEC6A5B864DF253DDB40172
+IMAGE|_mid|spec_80_0|3592192|4096|87|4|1|33C1DB9DE775D1556CB86765CD3E9AE27B5CBA4E70AF35E1078C1D67B836F5EF
+IMAGE|_mid|display|3596288|700416|72|1024|9|87F70589FA7C777BE8FF67599A4E2FA847A78DEE32C5C5C5ABD28FD063961C88
+IMAGE|_mid|buttons|4296704|700416|72|1024|9|52939C29E4E6A49E879D4144FB057CDE836BBC8C9AF95370820A54FD8608E1AA
+IMAGE|_mid|car_bmw_f90_2017_badge_d|4997120|176128|72|512|8|060B9A0FF90C362F359BA2716ED703FFF97D037CBB6924AF7408948650714F02
+IMAGE|_mid|spec_83_0|5173248|4096|87|4|1|2F553A4869B8CB3129F03CB538C46E42BF4C14B985F55C59DA6801643FD3DE55
+IMAGE|_mid|car_bmw_f90_2017_badge_d|5177344|352256|78|512|8|62B3EDDB1482EAA08AE0F4300D2AE41F6457C48323585805E24719CCDF50BA3A
+IMAGE|_mid|car_bmw_f90_2017_badge_dn|5529600|352256|77|512|8|57068754A3577CE1C626E39139A1C81561AD943440551E4D073A4C5A5A8D5492
+  code 0a: 10 donor points alike, 00-00-00-0A AA-80-80-3F uv 0.003 0.995
+IMAGE|_mid|speakers_s|5881856|1400832|78|1024|9|F83621EB60A69548987BCEE242A8070B5D7FE155720DAAEB3404C732A0821A01
+IMAGE|_mid|speakers_n|7282688|352256|77|512|8|B7CF88C546042023473E00A2A6BA158D5909DBB2AC1A64A94B60CA42DBD131F1
+IMAGE|_mid|leather1|7634944|45056|72|256|7|E9699F330CF5ADBDDD3D6857A0102085C9502B136EECC2361031E030DCE14C92
+IMAGE|_mid|spec_151_0|7680000|4096|87|4|1|3DBB137F1D4C915718220E4EC3097DB894997AE682F4DCDED11ED6558D677BCC
+  code 2e: 12 donor points alike, 00-00-00-2E 00-80-80-3F uv 0.003 0.995
+  code 2e: 12 donor points alike, 00-00-00-2E 00-80-80-3F uv 0.003 0.995
+IMAGE|_mid|car_bmw_f90_2017_light_seta_d|7684096|176128|72|512|8|1AF2D3FB44EBA7E95AB061AF324A33157E92D2C94031DA4FE2A84916281F2A12
+IMAGE|_mid|carpet|7860224|176128|72|512|8|2267AA122AA3D8C577341618B682D4FE5F9997FF63F048F62FC2538C9424D465
+IMAGE|_mid|spec_227_0|8036352|4096|87|4|1|089E8310DE0E3F9F512EAF131105FB3BFE0386B63B569BB7CC735D6AB81CB28C
+IMAGE|_mid|cinture|8040448|45056|72|256|7|DE510190993793467CA7B9D184D5204F9D1944FE030FC6D4A4DF6DD778FCD37F
+IMAGE|_mid|lightglass_int|8085504|45056|72|256|7|37FDB2BA7CD326D92F3B015B29E4537B1FCEBBF12F7018B240255C31BB6E2EF3
+IMAGE|_mid|stitch_steer|8130560|24576|78|128|6|CEEF8604A42D3F1FB34CECA8FC5A383A22E072AB854312147C9C78BF9F4DF549
+IMAGE|_mid|stitch_steer_n|8155136|24576|77|128|6|8621AE0BC096AB1745D779A6785FCF5C1A373454B9417595E1B222D28602BCA1
+IMAGE|_mid|stitches|8179712|352256|78|512|8|C00FF0606E6FA44EA94D32981821A70AFA3ECE5754CD4F1913F54D03D0503675
+IMAGE|_mid|stitches_n|8531968|352256|77|512|8|F2E2BAA5DBB2958917E83C1603265FC0A33C497A6197A99A4CC648F70404434C
+IMAGE|_mid|baisefx|8884224|1400832|78|1024|9|C5FA6827013C634A97FEF077734A748934A89C05B63AD00E529C968404BFFA61
+IMAGE|_mid|baisefx_n|10285056|1400832|77|1024|9|47CCA9174FBE983EE0FE476B6CDC676DA82F4156DB0F7D6EA857E7DC3AD84799
+IMAGE|_mid|fxpfx|11685888|1400832|78|1024|9|988A3A05A7AFA745A87F5C8B4B8588BC5F324C892EA438BBD796D246754B19CE
+IMAGE|_mid|fxpfx_n|13086720|1400832|77|1024|9|D4DFCC0F8B4C984E8E37BB5A3123E2817C78F3508D8F75ABD7AA2CEEAD0FB6A0
+IMAGE|_mid|car_bmw_f90_2017_engine_d2|14487552|700416|72|1024|9|E56BF19F11E24F1E2F8E5B079365C47CECEA66941B92AD18B419D660CE1B9F8E
+IMAGE|_mid|car_bmw_f90_2017_engine_dn|15187968|1400832|77|1024|9|830AABA3C520D8EAB13D4AAF2616695A81AE923490F7C656219E2CC58E019424
+IMAGE|_mid|car_bmw_f90_2017_engine_d|16588800|1400832|78|1024|9|137908DA65B0861FEA1C1583B6394190D277C486EB75AB97DB16AA74169E6F3A
+IMAGE|_mid|car_bmw_f90_2017_engine_dnn|17989632|1400832|77|1024|9|0EEFBFA151CD3BA966211716D3CB7A15453DC6851D28B33A76852A889621955D
+IMAGE|_mid|nodamage|19390464|700416|72|1024|9|88C67900065B6903614D30F40C4D9971B37BF548B5C86EBF4DE5DCF96D73008A
+IMAGE|_mid|iphone_x_black_07|20090880|700416|72|1024|9|26C350127700B79B077C3C54F50D67C994AA7A4AA5921392516B1139B3F53A9E
+IMAGE|_mid|flat_12_12_12|20791296|4096|91|4|1|1F129F800970D206D76C58DAB1D2E4E23965CF06D68F935C85CB3DD50AFA4689
+IMAGE|_mid|bw_windowlight3|20795392|24576|78|128|6|42163B0BBA3E2721E072B18FB7351B588DC66AC719D832C17D3EE14592EFA770
+IMAGE|_mid|stacks_diffuse_no_ao|20819968|700416|72|1024|9|260D91D2C10F2292D43B8FAA1FC71D5B93CC74D589EAD61E32B277BEC2C9A478
+IMAGE|_mid|vehicle_generic_mesh2|21520384|4096|72|64|5|ADA36AFCABB327B1DD86D7D906FDDDAB3485672BD01605E634B9EC969802F71F
+IMAGE|_mid|vehicle_generic_mesh2n|21524480|8192|77|64|5|838E1C61D7A75093ADFF213742436842F0F59EB3519020F1F93203B48C4441F6
+  code 2c: 14 donor points alike, 00-00-00-2C 00-80-80-3F uv 0.003 0.995
+IMAGE|_mid|red_lightpls|21532672|12288|72|128|6|503162ECA7F1BC38003F77AE6FC01C767DF4650A6BEC1111DCC43027D22867C0
+  code 2c: 14 donor points alike, 00-00-00-2C 00-80-80-3F uv 0.003 0.995
+IMAGE|_mid|vehiclelights128|21544960|700416|72|1024|9|66346C73D548EA078F3BA07AE6DC50E850A52AFEB3B6B0D8395566EDFD705FC0
+IMAGE|_mid|revers|22245376|45056|72|256|7|DD4BE728EBB884666C5B8CC85A6F076BD3677F2430E787D616B0248D21375ECD
+IMAGE|_mid|compettition|22290432|700416|72|1024|9|0415323929A3B72F713A7D4631683C859C59FFDBBC56A36299CFEE5644CFFA08
+IMAGE|_mid|compettition_n|22990848|1400832|77|1024|9|E552EE6366A76764A65EEE9F6E7ECB0F3F83A8390322498B803FDD996B92E793
+IMAGE|_mid|bmw logo|24391680|700416|72|1024|9|FA59AF4958EFBB629DADF986B065F5729B50AD4A5378CC7099B531B64A16142D
+IMAGE|_mid|bmw logo_nrm|25092096|4096|87|4|1|CE25B1CC2924F37C3A0BCB1DE29DC0DFB7C60537956CF28AE70B178B276D63C8
+IMAGE|_mid|light logo|25096192|1400832|78|1024|9|0CF5BA726233718853636AAB8B188835759AF74F408220D458C2506F08582313
+IMAGE|_mid|light logo_n|26497024|1400832|77|1024|9|4DE194FABBA7ADD1F757A526E03B19BAF9329CB9FA0E39C5D2DB88A842EE102C
+IMAGE|_mid|lights04|27897856|4096|72|64|5|E6479B8604B4ACFD8F7269569B96F39A600C066BD65657A8DE365FE2EBA27829
+IMAGE|_mid|zxd|27901952|4096|72|64|5|65173E7B4016C85806AE4AEE8BA482B475E9079D7E9BC8727CB1B9B64840A277
+IMAGE|_mid|ygd|27906048|45056|72|256|7|CA6089E2EAA8D2339D0B1702E9B2CB615F8277D2E159560F680C7F6440EDD1AC
+IMAGE|_mid|wdddd|27951104|176128|72|512|8|BCBEB76D62477D5E6333235C47B8A991017556A32A63F21709FB60DFC360B964
+  pane window_lr sheet 0: 67-0D-FF-FF FF-FF-00-00 39-00-00-03 uv 0.446 0.127
+  pane window_lr sheet 1: 67-0D-FF-FF FF-FF-00-01 39-00-00-03 uv 0.446 0.127
+  pane window_quarter_lr sheet 0: 68-0D-FF-FF FF-FF-00-00 42-00-00-03 uv 0.552 0.142
+  pane window_quarter_lr sheet 1: 68-0D-FF-FF FF-FF-00-01 42-00-00-03 uv 0.552 0.142
+  pane window_rr sheet 0: 6B-0D-FF-FF FF-FF-00-00 3E-00-00-03 uv 0.446 0.127
+  pane window_rr sheet 1: 6B-0D-FF-FF FF-FF-00-01 3E-00-00-03 uv 0.446 0.127
+  pane window_quarter_rr sheet 0: 6C-0D-FF-FF FF-FF-00-00 42-00-00-03 uv 0.552 0.142
+  pane window_quarter_rr sheet 1: 6C-0D-FF-FF FF-FF-00-01 42-00-00-03 uv 0.552 0.142
+  pane windscreen_r sheet 0: 61-0D-FF-FF FF-FF-00-00 34-FE-00-02 uv -384.000 0.003
+  pane windscreen_r sheet 1: 61-0D-FF-FF FF-FF-00-01 34-FE-00-02 uv -384.000 0.003
+  pane window_lf sheet 0: 65-0D-FF-FF FF-FF-00-00 36-00-00-01 uv 0.602 0.128
+  pane window_lf sheet 1: 65-0D-FF-FF FF-FF-00-01 36-00-00-01 uv 0.602 0.128
+  pane window_rf sheet 0: 69-0D-FF-FF FF-FF-00-00 3E-00-00-01 uv 0.602 0.128
+  pane window_rf sheet 1: 69-0D-FF-FF FF-FF-00-01 3E-00-00-01 uv 0.602 0.128
+  pane windscreen sheet 0: 5D-0D-FF-FF FF-FF-00-00 36-FE-FF-00 uv 0.478 0.109
+  pane windscreen sheet 1: 5D-0D-FF-FF FF-FF-00-01 36-FE-FF-00 uv 0.478 0.109
+  lamp headlight_hi_l_glass: 103 points take their light from 31
+  lamp headlight_hi_r_glass: 103 points take their light from 31
+  lamp headlight_l_glass: 122 points take their light from 31
+  lamp headlight_r_glass: 122 points take their light from 31
+  lamp taillight_l_glass: 223 points take their light from 200
+  lamp taillight_m1_glass: 85 points take their light from 70
+  lamp taillight_m2_glass: 85 points take their light from 70
+  lamp taillight_r_glass: 223 points take their light from 187
+  lamp brakelight_l_glass: 66 points take their light from 262
+  lamp brakelight_m_glass: 10 points take their light from 10
+  lamp brakelight_r_glass: 66 points take their light from 251
+  lamp drlight_lf_glass: 412 points take their light from 275
+  lamp drlight_rf_glass: 412 points take their light from 275
+  lamp indicator_lf_glass: 31 points take their light from 33
+  lamp indicator_lm_glass: 28 points take their light from 13
+  lamp indicator_lr_glass: 72 points take their light from 40
+  lamp indicator_rf_glass: 31 points take their light from 33
+  lamp indicator_rm_glass: 28 points take their light from 15
+  lamp indicator_rr_glass: 72 points take their light from 40
+  lamp platelight_glass: 12 points take their light from 4
+  lamp platelight_glass1: 12 points take their light from 4
+  lamp headlightcase_lf_glass: 171 points take their light from 157
+  lamp headlightcase_rf_glass: 171 points take their light from 157
+  lamp headlightcase_lf_glass rear: 336 points take their light from 157
+  lamp headlightcase_rf_glass rear: 336 points take their light from 157
+  code 2e: 4 donor points alike, 00-00-00-2E 00-80-80-3F uv 0.003 0.995
+  pane window_lr sheet 0: 67-FF-FE-FF FF-FF-00-00 34-00-00-03 uv 0.420 0.121
+  pane window_lr sheet 1: 67-FF-FE-FF FF-FF-00-01 34-00-00-03 uv 0.417 0.121
+  pane window_quarter_lr sheet 0: 68-FF-FE-FF FF-FF-00-00 37-00-00-03 uv 0.513 0.131
+  pane window_quarter_lr sheet 1: 68-FF-FE-FF FF-FF-00-01 37-00-00-03 uv 0.513 0.131
+  pane window_rr sheet 0: 6B-FF-FE-FF FF-FF-00-00 34-00-00-03 uv 0.417 0.121
+  pane window_rr sheet 1: 6B-FF-FE-FF FF-FF-00-01 34-00-00-03 uv 0.421 0.121
+  pane window_quarter_rr sheet 0: 6C-FF-FE-FF FF-FF-00-00 35-00-00-03 uv 0.519 0.132
+  pane window_quarter_rr sheet 1: 6C-FF-FE-FF FF-FF-00-01 35-00-00-03 uv 0.519 0.132
+  pane windscreen_r sheet 0: 61-FF-FE-FF FF-FF-00-00 34-FE-00-02 uv 0.477 0.509
+  pane windscreen_r sheet 1: 61-FF-FE-FF FF-FF-00-01 34-FE-00-02 uv 0.477 0.509
+  pane window_lf sheet 0: 65-FF-FE-FF FF-FF-00-00 33-00-00-01 uv 0.622 0.127
+  pane window_lf sheet 1: 65-FF-FE-FF FF-FF-00-01 33-00-00-01 uv 0.596 0.125
+  pane window_rf sheet 0: 69-FF-FE-FF FF-FF-00-00 38-00-00-01 uv 0.627 0.128
+  pane window_rf sheet 1: 69-FF-FE-FF FF-FF-00-01 35-00-00-01 uv 0.598 0.125
+  pane windscreen sheet 0: 5E-FF-FE-FF FF-FF-00-00 3C-FE-FF-00 uv 0.475 0.110
+  pane windscreen sheet 1: 5D-FF-FE-FF FF-FF-00-01 3C-FE-FF-00 uv 0.475 0.110
+  lamp headlight_hi_l_glass: 103 points take their light from 7
+  lamp headlight_hi_r_glass: 102 points take their light from 7
+  lamp headlight_l_glass: 120 points take their light from 7
+  lamp headlight_r_glass: 121 points take their light from 7
+  lamp taillight_l_glass: 223 points take their light from 63
+  lamp taillight_m1_glass: 85 points take their light from 14
+  lamp taillight_m2_glass: 85 points take their light from 14
+  lamp taillight_r_glass: 223 points take their light from 71
+  lamp brakelight_l_glass: 66 points take their light from 45
+  lamp brakelight_m_glass: 10 points take their light from 10
+  lamp brakelight_r_glass: 66 points take their light from 43
+  lamp drlight_lf_glass: 412 points take their light from 107
+  lamp drlight_rf_glass: 412 points take their light from 108
+  lamp indicator_lf_glass: 31 points take their light from 16
+  lamp indicator_lm_glass: 28 points take their light from 13
+  lamp indicator_lr_glass: none of its own on this level
+  lamp indicator_rf_glass: 31 points take their light from 16
+  lamp indicator_rm_glass: 28 points take their light from 15
+  lamp indicator_rr_glass: none of its own on this level
+  lamp platelight_glass: 12 points take their light from 4
+  lamp platelight_glass1: 12 points take their light from 4
+  141577 points, 62 pictures, 35.8 MB
+building the far model...
+  pane window_lr sheet 0: 67-0D-FF-FF FF-FF-00-00 20-00-00-03 uv 0.485 0.120
+  pane window_lr sheet 1: 67-0D-FF-FF FF-FF-00-01 20-00-00-03 uv 0.485 0.120
+  pane window_quarter_lr sheet 0: 68-0D-FF-FF FF-FF-00-00 20-00-00-03 uv 0.565 0.136
+  pane window_quarter_lr sheet 1: 68-0D-FF-FF FF-FF-00-01 20-00-00-03 uv 0.565 0.136
+  pane window_rr sheet 0: 6B-0D-FF-FF FF-FF-00-00 1A-00-00-03 uv 0.484 0.120
+  pane window_rr sheet 1: 6B-0D-FF-FF FF-FF-00-01 1A-00-00-03 uv 0.484 0.120
+  pane window_quarter_rr sheet 0: 6C-0D-FF-FF FF-FF-00-00 1A-00-00-03 uv 0.566 0.136
+  pane window_quarter_rr sheet 1: 6C-0D-FF-FF FF-FF-00-01 1A-00-00-03 uv 0.566 0.136
+  pane windscreen_r sheet 0: 62-0D-FF-FF FF-FF-00-00 24-FF-00-02 uv 45.034 -3.787
+  pane windscreen_r sheet 1: 61-0D-FF-FF FF-FF-00-01 24-FF-00-02 uv 45.034 -3.787
+  pane window_lf sheet 0: 65-0D-FF-FF FF-FF-00-00 20-00-00-01 uv 0.615 0.126
+  pane window_lf sheet 1: 65-0D-FF-FF FF-FF-00-01 20-00-00-01 uv 0.615 0.126
+  pane window_rf sheet 0: 69-0D-FF-FF FF-FF-00-00 20-80-00-01 uv 0.615 0.126
+  pane window_rf sheet 1: 69-0D-FF-FF FF-FF-00-01 20-80-00-01 uv 0.615 0.126
+  pane windscreen sheet 0: 5D-0D-FF-FF FF-FF-00-00 20-FF-FF-00 uv 0.464 0.097
+  pane windscreen sheet 1: 5D-0D-FF-FF FF-FF-00-01 20-FF-FF-00 uv 0.464 0.097
+  lamp brakelight_l_glass: 21 points take their light from 18
+  lamp brakelight_m_glass: none of its own on this level
+  lamp brakelight_r_glass: 21 points take their light from 18
+  lamp headlight_hi_l_glass: 15 points take their light from 9
+  lamp headlight_hi_r_glass: 16 points take their light from 9
+  lamp headlight_l_glass: none of its own on this level
+  lamp headlight_r_glass: none of its own on this level
+  lamp indicator_lf_glass: 11 points take their light from 20
+  lamp indicator_lm_glass: none of its own on this level
+  lamp indicator_lr_glass: none of its own on this level
+  lamp indicator_rf_glass: 11 points take their light from 20
+  lamp indicator_rm_glass: none of its own on this level
+  lamp indicator_rr_glass: none of its own on this level
+  lamp platelight_glass: none of its own on this level
+  lamp platelight_glass1: none of its own on this level
+  lamp taillight_l_glass: 45 points take their light from 18
+  lamp taillight_m1_glass: 18 points take their light from 8
+  lamp taillight_m2_glass: 18 points take their light from 8
+  lamp taillight_r_glass: 45 points take their light from 18
+  4853 points, 0 pictures, 1.1 MB
+made jugular_hi virt 720896 total 68485120
+made jugular_mid virt 851968 total 37552128
+made jugular virt 786432 total 1114112

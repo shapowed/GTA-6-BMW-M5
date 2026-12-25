@@ -1,0 +1,49 @@
+{
+ "own": {
+  "mods/stream/m5_jugular/jugular.zft": {
+   "file": "stream/jugular.zft",
+   "sha256": "b7e61fb3069533c91570c0825f032d5571c0a849a09838a7ef1d07983e1fccb7"
+  },
+  "mods/stream/m5_jugular/jugular_hi.zft": {
+   "file": "stream/jugular_hi.zft",
+   "sha256": "c370cdd72d3e8f3f346b93a3447eebbd3daf255ee01337bb4be25aac9dbf27b9"
+  },
+  "mods/stream/m5_jugular/jugular_mid.zft": {
+   "file": "stream/jugular_mid.zft",
+   "sha256": "4162315f9fe6730cecfabe239aaf0d038859bd62e410e491fd2c089ab909a159"
+  },
+  "mods/stream/m5_jugular/vehicles_cars_sport.zmt": {
+   "file": "stream/vehicles_cars_sport.zmt",
+   "sha256": "13e47a0b7ffe9c776158e82d4997bb4220c2687b233952d5e1b23f27ab87caaa"
+  },
+  "mods/stream/m5_jugular/rim_highend_006.zdr": {
+   "file": "rims/out/rim_highend_006.zdr",
+   "sha256": "80f612438a870e99b2f49a4c617e0ffb8ca284bcf4d0b7b8bc5997a3c9c825e2"
+  },
+  "mods/stream/m5_jugular/rim_highend_006_mid.zdr": {
+   "file": "rims/out/rim_highend_006_mid.zdr",
+   "sha256": "0f274c2f8c39aa45dd6007715fbe7758b287395897b407ee16a4e8b7e3b9b5f1"
+  },
+  "mods/stream/m5_jugular/rim_highend_006_hi.zdr": {
+   "file": "rims/out/rim_highend_006_hi.zdr",
+   "sha256": "e710388bc713051884b9282b656ba1617e69a40e44dbd99216f299cd2242c090"
+  }
+ },
+ "shared": {
+  "cars/M2-F87-Cypher/car/a934010.bin": {
+   "file": "rims/out/a934010.bin",
+   "sha256": "c0ae9a8c64577c41e7c51f3236ff00b448caa2553cb6c1ce7fa1294d0adb6f7f",
+   "m2": "805293e112b2675e2fdeac6cad84b5f455282db0d9ac78862ce02bbcdebcd9b0"
+  },
+  "cars/M2-F87-Cypher/car/9ae6010.bin": {
+   "file": "rims/out/9ae6010.bin",
+   "sha256": "79ad92a17e6cb031cfec143b32486239f7f99939ced0710e6e8d5ccf6aeba7ca",
+   "m2": "ace9b300dd9ac1eeef6133ad00e632e69a618c2cc4fb7f825d4602eca45b0d49"
+  },
+  "mods/textures/M2-F87-Cypher/967355e5d465dca1.dgtex": {
+   "file": "rims/tex/967355e5d465dca1.dgtex",
+   "sha256": "b3000069c1f8f104a0ccbd54798763e4ce124c7c20b47fb29c36421ce8dd836a",
+   "m2": "55b633b87198144d0561dc34e3721b6346dd8bb4ace0d38ef9d05062a032935c"
+  }
+ }
+}

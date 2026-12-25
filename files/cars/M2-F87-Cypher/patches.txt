@@ -1,0 +1,3 @@
+# BMW M2 F87: black M2 rims by default on the Cypher only, game version 1.0.2.1
+packs.rpf	0xa934010	26083328	car\a934010.bin
+packs.rpf	0x9ae6010	16252928	car\9ae6010.bin

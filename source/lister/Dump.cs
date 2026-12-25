@@ -1,0 +1,7 @@
+using System; using System.IO; using System.Linq; using System.Collections.Generic;
+namespace LckCarMaker { static class DumpIt { static int Main(string[] a) { System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+ var m = OwnModel.Open(a[0], l => l[0]); Scene s = m.Read(false, x => { }); using (var bw = new BinaryWriter(File.Create(a[1] + ".bin"))) using (var tw = new StreamWriter(a[1] + ".txt")) for (int g = 0; g < s.Near.Count; g++) { Piece p = s.Near[g]; float[] b = Scene.Box(new[] { p });
+  tw.WriteLine(string.Join("\t", new[] { g.ToString(), p.Part, p.M.Role.ToString(), p.M.Shader, p.M.Dif == null ? "?" + p.M.Missing : p.M.Dif.Name, p.Lamp ?? "", (p.T.Length / 3).ToString(), string.Join(" ", b.Select(v => v.ToString("0.00")).ToArray()), p.UV == null ? "nouv" : "uv", string.Join(" ", p.M.Color.Select(v => v.ToString("0.00")).ToArray()), p.M.Bump == null ? "" : p.M.Bump.Name }));
+  foreach (int i in p.T) { bw.Write((float)g); for (int k = 0; k < 3; k++) bw.Write(p.P[3 * i + k]); for (int k = 0; k < 3; k++) bw.Write(p.N[3 * i + k]); bw.Write(p.UV == null ? 0f : p.UV[2 * i]); bw.Write(p.UV == null ? 0f : p.UV[2 * i + 1]); } }
+ foreach (var pic in s.Near.Select(p => p.M.Dif).Where(p => p != null).Distinct()) { try { Directory.CreateDirectory(a[1] + "_tex"); File.WriteAllBytes(Path.Combine(a[1] + "_tex", pic.Name + "." + pic.W + "x" + pic.H + "." + pic.Format + ".raw"), pic.Levels[0]); } catch (Exception e) { Console.WriteLine(pic.Name + " " + e.Message); } }
+ return 0; } } }

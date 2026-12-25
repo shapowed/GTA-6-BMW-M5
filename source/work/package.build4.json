@@ -1,0 +1,109 @@
+{
+ "own": {
+  "mods/stream/m5_jugular/jugular.zft": {
+   "file": "stream/jugular.zft",
+   "sha256": "347d08d7356b776aeec9a5e56a4cb898eb446e232b04980b073910466f75d7a4"
+  },
+  "mods/stream/m5_jugular/jugular_hi.zft": {
+   "file": "stream/jugular_hi.zft",
+   "sha256": "4b5c12dabccf1e4f04926aea765de1759bed14fe0a926579edf31ec7e907966e"
+  },
+  "mods/stream/m5_jugular/jugular_mid.zft": {
+   "file": "stream/jugular_mid.zft",
+   "sha256": "114ace9fa42811210271bf9afb5dceeba13c66e89bd95edec7297c98ca9c2dc8"
+  },
+  "mods/stream/m5_jugular/vehicles_cars_sport.zmt": {
+   "file": "stream/vehicles_cars_sport.zmt",
+   "sha256": "af6b79bf36f6b758eeb4ea2246ed3291563558f08e22d8bfc13902ba4c60b0a6"
+  },
+  "mods/stream/m5_jugular/rim_highend_006.zdr": {
+   "file": "rims/out/rim_highend_006.zdr",
+   "sha256": "09586b0ddfca0f047f1244481235f73cbeda9fdbe04498fad49d7d8dcd86724c"
+  },
+  "mods/stream/m5_jugular/rim_highend_006_mid.zdr": {
+   "file": "rims/out/rim_highend_006_mid.zdr",
+   "sha256": "a22c9c1a23227f8329058db58debccf417698927176effe2d13a10cbe71be20d"
+  },
+  "mods/stream/m5_jugular/rim_highend_006_hi.zdr": {
+   "file": "rims/out/rim_highend_006_hi.zdr",
+   "sha256": "8e61efc089f7839032017f12e5b56b88203dea167d41b13feeca6e8d352dd5ab"
+  },
+  "mods/stream/m5_jugular/rim_highend_029.zdr": {
+   "file": "rims/out/rim_highend_029.zdr",
+   "sha256": "dd6c4456b112ef0aa7122bec36c00d9078fd071d3c44f1bc299202f591f460dc"
+  },
+  "mods/stream/m5_jugular/rim_highend_029_mid.zdr": {
+   "file": "rims/out/rim_highend_029_mid.zdr",
+   "sha256": "a5e39b967f1114716879a5c7a348d72df5ec79c56928852ff07aece168ed35bf"
+  },
+  "mods/stream/m5_jugular/rim_highend_029_hi.zdr": {
+   "file": "rims/out/rim_highend_029_hi.zdr",
+   "sha256": "4613fd2467288e3d808d372e797bde9a35ea0b4c728015cc86bb75481b23feb2"
+  },
+  "mods/stream/m5_jugular/rim_highend_037.zdr": {
+   "file": "rims/out/rim_highend_037.zdr",
+   "sha256": "76e26e39c2e6fc3d0ebf7614f0d96fdab5200ef9eed50ff084b9898231f8c354"
+  },
+  "mods/stream/m5_jugular/rim_highend_037_mid.zdr": {
+   "file": "rims/out/rim_highend_037_mid.zdr",
+   "sha256": "c0b3e936225ec20b12cc5b57c09a81767ded1bfd23b4765e3013074e001c8ede"
+  },
+  "mods/stream/m5_jugular/rim_highend_037_hi.zdr": {
+   "file": "rims/out/rim_highend_037_hi.zdr",
+   "sha256": "72434927264c5d4653fd6438cdb0a409d0881d9b73b8b8d5e344165917417f3b"
+  },
+  "mods/stream/m5_jugular/rim_highend_045.zdr": {
+   "file": "rims/out/rim_highend_045.zdr",
+   "sha256": "b107a0a75ddae4eb5721eea0e8f57863b69b65c3f10aa3011a866a0947862bbd"
+  },
+  "mods/stream/m5_jugular/rim_highend_045_mid.zdr": {
+   "file": "rims/out/rim_highend_045_mid.zdr",
+   "sha256": "3ab6291f2713e493f9b3a73a830e76111e23609aa6b0053edee093c3361baaad"
+  },
+  "mods/stream/m5_jugular/rim_highend_045_hi.zdr": {
+   "file": "rims/out/rim_highend_045_hi.zdr",
+   "sha256": "49f8a015713988bd0b15fbecd40062895510fe7afac39be07fbc07278ed59318"
+  },
+  "mods/stream/m5_jugular/rim_highend_044.zdr": {
+   "file": "rims/out/rim_highend_044.zdr",
+   "sha256": "1b9a725875d81fc50c3396e6745932176300a15161ad398762267f5a436713ba"
+  },
+  "mods/stream/m5_jugular/rim_highend_044_mid.zdr": {
+   "file": "rims/out/rim_highend_044_mid.zdr",
+   "sha256": "eee7c6ae69d078a9f8f92908ef81e3ccf61ba2f4a7a8839e48e53336def4ab91"
+  },
+  "mods/stream/m5_jugular/rim_highend_044_hi.zdr": {
+   "file": "rims/out/rim_highend_044_hi.zdr",
+   "sha256": "5b87865f90b9dd8979c14ec34686169e99d2fa24c0e4befbdfd5daccb06979d9"
+  },
+  "mods/stream/m5_jugular/rim_highend_036.zdr": {
+   "file": "rims/out/rim_highend_036.zdr",
+   "sha256": "3cec8764239a8654f664373cbd3a5cea07d56c0d84c5221b4edce292e71b7476"
+  },
+  "mods/stream/m5_jugular/rim_highend_036_mid.zdr": {
+   "file": "rims/out/rim_highend_036_mid.zdr",
+   "sha256": "392a31b8f14aa6c9d447b27fda738e5ced386dd261bf2cc59e1a4f47c0b92871"
+  },
+  "mods/stream/m5_jugular/rim_highend_036_hi.zdr": {
+   "file": "rims/out/rim_highend_036_hi.zdr",
+   "sha256": "34db597e7587a2d2be71a78edab3f2c30b269324bcdc9970bb272fff05fedb07"
+  }
+ },
+ "shared": {
+  "cars/M2-F87-Cypher/car/a934010.bin": {
+   "file": "rims/out/a934010.bin",
+   "sha256": "8e49931fb8f62b7866c323efeb5b0934ac16ca4106d6437fdd532c258c4baf29",
+   "m2": "805293e112b2675e2fdeac6cad84b5f455282db0d9ac78862ce02bbcdebcd9b0"
+  },
+  "cars/M2-F87-Cypher/car/9ae6010.bin": {
+   "file": "rims/out/9ae6010.bin",
+   "sha256": "79ad92a17e6cb031cfec143b32486239f7f99939ced0710e6e8d5ccf6aeba7ca",
+   "m2": "ace9b300dd9ac1eeef6133ad00e632e69a618c2cc4fb7f825d4602eca45b0d49"
+  },
+  "mods/textures/M2-F87-Cypher/967355e5d465dca1.dgtex": {
+   "file": "rims/tex/967355e5d465dca1.dgtex",
+   "sha256": "cc1928a58f0f40c13e5e568f741336280faa0b7a175d1b3946ef86690339163d",
+   "m2": "55b633b87198144d0561dc34e3721b6346dd8bb4ace0d38ef9d05062a032935c"
+  }
+ }
+}

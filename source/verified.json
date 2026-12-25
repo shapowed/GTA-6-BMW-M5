@@ -1,0 +1,14 @@
+{
+ "jugular_hi": {
+  "sha256": "c370cdd72d3e8f3f346b93a3447eebbd3daf255ee01337bb4be25aac9dbf27b9",
+  "bytes": 68485136
+ },
+ "jugular_mid": {
+  "sha256": "4162315f9fe6730cecfabe239aaf0d038859bd62e410e491fd2c089ab909a159",
+  "bytes": 37552144
+ },
+ "jugular": {
+  "sha256": "b7e61fb3069533c91570c0825f032d5571c0a849a09838a7ef1d07983e1fccb7",
+  "bytes": 1114128
+ }
+}

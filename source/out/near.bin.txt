@@ -1,0 +1,350 @@
+0	bodyshell	Paint	0	m5c_sign_1	3620
+1	boot	Paint	0	m5c_sign_1	2142
+2	wing_lf	Paint	0	m5c_sign_1	1382
+3	wing_rf	Paint	0	m5c_sign_1	1460
+4	bonnet	Paint	0	m5c_sign_1	441
+5	bonnet	Paint	0	m5c_sign_1	1121
+6	bumper_f	Paint	0	m5c_sign_1	3856
+7	bumper_r	Paint	0	m5c_sign_1	2160
+8	door_dside_f	Paint	0	m5c_sign_1	957
+9	door_pside_f	Paint	0	m5c_sign_1	81
+10	door_pside_f	Paint	0	m5c_sign_1	875
+11	door_dside_r	Paint	0	m5c_sign_1	869
+12	door_pside_r	Paint	0	m5c_sign_1	869
+13	bodyshell	Paint	0	vehicle_paint1 vehicle_generic_smallspecmap	4736
+14	boot	Paint	0	vehicle_paint1 vehicle_generic_smallspecmap	198
+15	bonnet	Paint	0	vehicle_paint1 vehicle_generic_smallspecmap	1095
+16	bonnet	Paint	0	vehicle_paint1 vehicle_generic_smallspecmap	1725
+17	door_dside_f	Paint	0	vehicle_paint1 vehicle_generic_smallspecmap	551
+18	door_pside_f	Paint	0	vehicle_paint1 vehicle_generic_smallspecmap	552
+19	door_dside_r	Paint	0	vehicle_paint1 vehicle_generic_smallspecmap	527
+20	door_pside_r	Paint	0	vehicle_paint1 vehicle_generic_smallspecmap	527
+21	chassis	Solid	9	carbon	1071
+22	door_dside_f	Solid	9	carbon	196
+23	door_pside_f	Solid	9	carbon	196
+24	door_dside_r	Solid	9	carbon	196
+25	door_pside_r	Solid	9	carbon	196
+26	bonnet	Solid	9	carbon	10
+27	bonnet	Solid	9	carbon	90
+28	bodyshell	Solid	9	carbon	76
+29	bodyshell	Solid	9	carbon	176
+30	bodyshell	Solid	9	carbon	300
+31	bodyshell	Solid	9	bottom	3956
+32	bodyshell	Solid	9	bottom	14029
+33	bodyshell	Solid	9	bottom	2731
+34	bumper_f	Solid	9	bottom	954
+35	bodyshell	Solid	45	vehicle_mesh black	104
+36	bodyshell	Solid	9	vehicle_mesh black	232
+37	chassis	Solid	45	bw00a	537
+38	bodyshell	Solid	45	bw00a	242
+39	bodyshell	Solid	45	bw00a	1304
+40	boot	Solid	9	bw00a	2662
+41	wing_lf	Solid	9	bw00a	570
+42	wing_rf	Solid	9	bw00a	570
+43	bumper_r	Solid	9	bw00a	608
+44	bodyshell	Solid	45	bw00a	13
+45	bodyshell	Solid	9	bw00a	125
+46	steeringwheel	Solid	45	bw00a	756
+47	door_dside_f	Solid	45	bw00a	64
+48	door_dside_f	Solid	9	bw00a	65
+49	door_pside_f	Solid	45	bw00a	65
+50	door_pside_f	Solid	9	bw00a	65
+51	chassis	Solid	45	bw00a	5900
+52	chassis	Solid	45	bw00a	640
+53	bodyshell	Solid	45	bw00a	2511
+54	bodyshell	Solid	9	bw00a	2385
+55	bodyshell	Solid	45	bw00a	1042
+56	bodyshell	Solid	9	bw00a	21
+57	bodyshell	Solid	45	bw00a	1276
+58	bodyshell	Solid	9	bw00a	10
+59	boot	Solid	9	bw00a	228
+60	wing_lf	Solid	9	bw00a	1373
+61	wing_rf	Solid	9	bw00a	1380
+62	bumper_r	Solid	9	bw00a	836
+63	bodyshell	Solid	45	bw00a	17
+64	bodyshell	Solid	9	bw00a	167
+65	door_dside_f	Solid	45	bw00a	1054
+66	door_dside_f	Solid	9	bw00a	674
+67	door_pside_f	Solid	45	bw00a	228
+68	door_pside_f	Solid	9	bw00a	328
+69	door_pside_f	Solid	45	bw00a	826
+70	door_pside_f	Solid	9	bw00a	346
+71	door_dside_r	Solid	45	bw00a	913
+72	door_dside_r	Solid	9	bw00a	633
+73	door_pside_r	Solid	45	bw00a	913
+74	door_pside_r	Solid	9	bw00a	601
+75	bodyshell	Solid	45	vehicle_mesh black	368
+76	bodyshell	Solid	9	vehicle_mesh black	2832
+77	bodyshell	Solid	45	vehicle_mesh black	398
+78	wing_lf	Solid	9	vehicle_mesh black	185
+79	wing_lf	Solid	9	vehicle_mesh black	479
+80	wing_rf	Solid	9	vehicle_mesh black	668
+81	bumper_f	Solid	9	vehicle_mesh black	827
+82	door_dside_f	Solid	9	vehicle_mesh black	38
+83	door_pside_f	Solid	9	vehicle_mesh black	38
+84	chassis	Solid	45	vehicle_mesh black	20
+85	bodyshell	Solid	9	vehicle_mesh black	327
+86	chassis	Solid	45	bw033b2	4256
+87	bodyshell	Solid	45	bw033b2	88
+88	bodyshell	Solid	45	bw033b2	580
+89	bonnet	Solid	45	bw033b2	234
+90	bonnet	Solid	9	bw033b2	60
+91	bodyshell	Solid	9	bw033b2	288
+92	door_dside_f	Solid	45	bw033b2	85
+93	door_dside_f	Solid	45	bw033b2	70
+94	door_pside_f	Solid	45	bw033b2	155
+95	door_pside_f	Solid	9	bw033b2	1
+96	door_dside_r	Solid	45	bw033b2	147
+97	door_pside_r	Solid	45	bw033b2	147
+98	chassis	Solid	0	red_b	186
+99	bodyshell	Solid	0	red_b	70
+100	steeringwheel	Solid	0	red_b	278
+101	chassis	Solid	45	vehicle_mesh black	4685
+102	bodyshell	Solid	45	vehicle_mesh black	144
+103	bodyshell	Solid	9	vehicle_mesh black	204
+104	door_dside_f	Solid	45	vehicle_mesh black	92
+105	door_dside_f	Solid	45	vehicle_mesh black	880
+106	door_pside_f	Solid	45	vehicle_mesh black	972
+107	door_dside_r	Solid	45	vehicle_mesh black	248
+108	door_pside_r	Solid	45	vehicle_mesh black	248
+109	bodyshell	Solid	45	vehicle_mesh black	330
+110	bodyshell	Solid	9	vehicle_mesh black	62
+111	boot	Solid	9	vehicle_mesh black	700
+112	bonnet	Solid	45	vehicle_mesh black	64
+113	bonnet	Solid	9	vehicle_mesh black	860
+114	bumper_f	Solid	9	vehicle_mesh black	3332
+115	bumper_f	Solid	9	vehicle_mesh black	1972
+116	bumper_r	Solid	9	vehicle_mesh black	3075
+117	bumper_r	Solid	9	vehicle_mesh black	887
+118	door_dside_f	Solid	45	vehicle_mesh black	25
+119	door_dside_f	Solid	9	vehicle_mesh black	1662
+120	door_pside_f	Solid	45	vehicle_mesh black	25
+121	door_pside_f	Solid	9	vehicle_mesh black	712
+122	door_pside_f	Solid	9	vehicle_mesh black	940
+123	door_dside_r	Solid	9	vehicle_mesh black	40
+124	door_pside_r	Solid	9	vehicle_mesh black	40
+125	boot	Solid	9	vehicle_mesh black	1605
+126	wing_lf	Solid	9	vehicle_mesh black	401
+127	wing_rf	Solid	9	vehicle_mesh black	401
+128	bumper_f	Solid	9	vehicle_mesh black	104
+129	chassis	Solid	45	vehicle_mesh black	2668
+130	boot	Solid	45	vehicle_mesh black	2
+131	bonnet	Solid	45	vehicle_mesh black	934
+132	bonnet	Solid	9	vehicle_mesh black	2
+133	bonnet	Solid	45	vehicle_mesh black	142
+134	bodyshell	Solid	9	vehicle_mesh black	38
+135	bodyshell	Solid	0	grey	418
+136	steeringwheel	Solid	0	grey	1553
+137	chassis	Solid	45	bw00a	146
+138	bodyshell	Solid	45	bw00a	60
+139	steeringwheel	Solid	45	bw00a	1235
+140	chassis	Cutout	0	anjian	3958
+141	bodyshell	Cutout	0	anjian	20
+142	steeringwheel	Cutout	0	anjian	26
+143	door_dside_f	Cutout	0	anjian	664
+144	door_pside_f	Cutout	0	anjian	664
+145	door_dside_r	Cutout	0	anjian	15
+146	door_dside_r	Cutout	0	anjian	27
+147	door_pside_r	Cutout	0	anjian	42
+148	chassis	Solid	0	white01	68
+149	chassis	Solid	0	dash	60
+150	chassis	Solid	0	display	32
+151	chassis	Solid	0	buttons	34
+152	bodyshell	Solid	0	buttons	12
+153	bodyshell	Solid	0	buttons	4
+154	steeringwheel	Solid	0	buttons	34
+155	bodyshell	Solid	0	car_bmw_f90_2017_badge_d	12
+156	bodyshell	Solid	0	car_bmw_f90_2017_badge_d	32
+157	boot	Solid	0	car_bmw_f90_2017_badge_d	12
+158	bumper_f	Solid	0	car_bmw_f90_2017_badge_d	175
+159	bodyshell	Solid	0	car_bmw_f90_2017_badge_d	198
+160	bodyshell	Cutout	0	car_bmw_f90_2017_badge_d	4
+161	bumper_r	Cutout	0	car_bmw_f90_2017_badge_d	12
+162	steeringwheel	Cutout	0	car_bmw_f90_2017_badge_d	4
+163	steeringwheel	Solid	0	bmw logo	160
+164	bodyshell	Solid	10	satin	510
+165	bodyshell	Solid	10	satin	442
+166	bodyshell	Cutout	0	light logo	18
+167	chassis	Solid	0	speakers_s	604
+168	bodyshell	Solid	0	speakers_s	208
+169	door_dside_f	Solid	0	speakers_s	97
+170	door_dside_f	Solid	0	speakers_s	28
+171	door_pside_f	Solid	0	speakers_s	97
+172	door_pside_f	Solid	0	speakers_s	28
+173	door_dside_r	Solid	0	speakers_s	47
+174	door_pside_r	Solid	0	speakers_s	47
+175	chassis	Solid	46	leather1	3188
+176	bodyshell	Solid	46	leather1	2438
+177	bodyshell	Solid	46	leather1	244
+178	bodyshell	Solid	46	leather1	1884
+179	bodyshell	Solid	46	leather1	168
+180	bodyshell	Solid	46	leather1	560
+181	steeringwheel	Solid	46	leather1	3912
+182	door_dside_f	Solid	46	leather1	5
+183	door_dside_f	Solid	46	leather1	28
+184	door_dside_f	Solid	46	leather1	598
+185	door_dside_f	Solid	46	leather1	193
+186	door_pside_f	Solid	46	leather1	603
+187	door_pside_f	Solid	46	leather1	221
+188	door_dside_r	Solid	46	leather1	643
+189	door_dside_r	Solid	46	leather1	180
+190	door_pside_r	Solid	46	leather1	643
+191	door_pside_r	Solid	46	leather1	180
+192	chassis	Solid	46	leather_paintable	5194
+193	bodyshell	Solid	46	leather_paintable	24
+194	bodyshell	Solid	46	leather_paintable	598
+195	bodyshell	Solid	46	leather_paintable	4774
+196	door_dside_f	Solid	46	leather_paintable	188
+197	door_dside_f	Solid	46	leather_paintable	42
+198	door_dside_f	Solid	46	leather_paintable	980
+199	door_dside_f	Solid	46	leather_paintable	12
+200	door_pside_f	Solid	46	leather_paintable	1168
+201	door_pside_f	Solid	46	leather_paintable	54
+202	door_dside_r	Solid	46	leather_paintable	1072
+203	door_dside_r	Solid	46	leather_paintable	58
+204	door_pside_r	Solid	46	leather_paintable	1071
+205	door_pside_r	Solid	46	leather_paintable	59
+206	bumper_r	Solid	0	car_bmw_f90_2017_light_seta_d	42
+207	bodyshell	Solid	0	car_bmw_f90_2017_light_seta_d	1894
+208	boot	Solid	0	car_bmw_f90_2017_light_seta_d	1042
+209	bodyshell	Solid	44	carpet	226
+210	bodyshell	Solid	44	carpet	234
+211	boot	Solid	44	carpet	74
+212	bodyshell	Solid	44	carpet	164
+213	bodyshell	Solid	44	carpet	68
+214	bodyshell	Solid	44	cinture	144
+215	bodyshell	Solid	44	cinture	408
+216	chassis	Solid	0	lightglass_int	68
+217	steeringwheel	Cutout	0	stitch_steer	314
+218	bodyshell	Solid	46	leather_perf	320
+219	bodyshell	Solid	46	leather_perf	372
+220	bodyshell	Cutout	0	stitches	752
+221	chassis	Cutout	0	baisefx	244
+222	steeringwheel	Cutout	0	baisefx	6
+223	door_dside_f	Cutout	0	baisefx	53
+224	door_pside_f	Cutout	0	baisefx	51
+225	door_dside_r	Cutout	0	baisefx	57
+226	door_pside_r	Cutout	0	baisefx	57
+227	chassis	Cutout	0	baisefx	503
+228	door_dside_f	Cutout	0	baisefx	52
+229	door_pside_f	Cutout	0	baisefx	52
+230	door_dside_r	Cutout	0	baisefx	40
+231	door_pside_r	Cutout	0	baisefx	40
+232	steeringwheel	Cutout	0	fxpfx	168
+233	bodyshell	Solid	9	car_bmw_f90_2017_engine_d2	1
+234	bodyshell	Solid	9	car_bmw_f90_2017_engine_d2	4567
+235	bodyshell	Solid	9	car_bmw_f90_2017_engine_d2	114
+236	bodyshell	Solid	9	car_bmw_f90_2017_engine_d2	1547
+237	bodyshell	Cutout	0	car_bmw_f90_2017_engine_d	136
+238	boot	Solid	0	nodamage	498
+239	wing_lf	Solid	0	nodamage	18
+240	wing_rf	Solid	0	nodamage	18
+241	bonnet	Solid	0	nodamage	486
+242	boot	Solid	0	bmw logo	140
+243	bonnet	Solid	0	bmw logo	156
+244	chassis	Solid	0	iphone_x_black_07	532
+245	chassis	Solid	0	spec black	1640
+246	chassis	Solid	0	iphone_x_black_07	528
+247	chassis	Solid	0	bw180a	96
+248	chassis	Solid	0	iphone_x_black_07	24
+249	chassis	Solid	0	bw_windowlight3	144
+250	chassis	Solid	0	stacks_diffuse_no_ao	704
+251	bodyshell	Solid	9	vehicle_mesh black	3154
+252	bumper_f	Solid	9	vehicle_mesh black	300
+253	bumper_f	Solid	9	vehicle_mesh black	2102
+254	bumper_f	Solid	9	vehicle_mesh black	2077
+255	bumper_f	Solid	9	vehicle_mesh black	2032
+256	bumper_f	Solid	9	vehicle_mesh black	2018
+257	bumper_f	Solid	9	vehicle_mesh black	635
+258	bodyshell	Solid	9	vehicle_mesh black	2402
+259	bodyshell	Solid	0	vehicle_generic_mesh2	120
+260	bodyshell	Solid	44	carpet	1087
+261	bodyshell	Solid	44	carpet	2522
+262	bodyshell	Solid	44	vehicle_detail2 black	350
+263	bodyshell	Solid	44	vehicle_detail2 black	7618
+264	bodyshell	Solid	44	vehicle_detail2 black	685
+265	bodyshell	Solid	44	vehicle_detail2 black	6469
+266	bodyshell	Solid	44	vehicle_detail2 black	2487
+267	bodyshell	Solid	44	vehicle_detail2 black	3705
+268	chassis	Solid	0	grey	10
+269	bodyshell	Solid	9	bw00a	17
+270	bodyshell	Solid	0	red_lightpls	192
+271	boot	Solid	0	red_lightpls	126
+272	chassis	Solid	44	danaizi	75
+273	door_dside_f	Solid	44	danaizi	30
+274	door_pside_f	Solid	44	danaizi	30
+275	door_dside_r	Solid	44	danaizi	30
+276	door_pside_r	Solid	44	danaizi	30
+277	bodyshell	Solid	0	vehicle_generic_mesh2	250
+278	bodyshell	Solid	0	white02	2600
+279	bodyshell	Lamp	0	lights04	296
+280	bodyshell	Lamp	0	lights04	380
+281	bodyshell	Lamp	0	lights04	296
+282	bodyshell	Lamp	0	lights04	380
+283	indicator_lf	Lamp	0	zxd	29
+284	indicator_rf	Lamp	0	zxd	29
+285	boot	Solid	0	vehiclelights128	32
+286	headlight_l	Lamp	0	vehiclelights128	70
+287	headlight_l	Lamp	0	vehiclelights128	70
+288	headlight_r	Lamp	0	vehiclelights128	70
+289	headlight_r	Lamp	0	vehiclelights128	70
+290	extralight_2	Lamp	0	ygd	80
+291	extralight_2	Lamp	0	ygd	59
+292	extralight_1	Lamp	0	ygd	80
+293	extralight_1	Lamp	0	ygd	59
+294	boot	Lamp	0	wdddd	121
+295	boot	Lamp	0	wdddd	121
+296	taillight_l	Lamp	0	wdddd	359
+297	taillight_r	Lamp	0	wdddd	359
+298	brakelight_l	Lamp	0	car_bmw_f90_2017_light_seta_d	76
+299	brakelight_r	Lamp	0	car_bmw_f90_2017_light_seta_d	76
+300	brakelight_m	Lamp	0	car_bmw_f90_2017_light_seta_d	8
+301	boot	Solid	0	car_bmw_f90_2017_light_seta_d	13
+302	boot	Solid	0	car_bmw_f90_2017_light_seta_d	13
+303	indicator_lr	Lamp	0	car_bmw_f90_2017_light_seta_d	87
+304	indicator_rr	Lamp	0	car_bmw_f90_2017_light_seta_d	87
+305	boot	Solid	0	revers	10
+306	boot	Solid	0	revers	10
+307	door_dside_f	Lamp	0	car_bmw_f90_2017_light_seta_d	26
+308	door_pside_f	Lamp	0	car_bmw_f90_2017_light_seta_d	26
+309	boot	Lamp	0	car_bmw_f90_2017_light_seta_d	10
+310	boot	Lamp	0	car_bmw_f90_2017_light_seta_d	10
+311	bodyshell	Cutout	0	car_bmw_f90_2017_badge_d	4
+312	bodyshell	Solid	9	vehicle_vehglass black	452
+313	door_dside_r	Solid	9	vehicle_vehglass black	40
+314	door_pside_r	Solid	9	vehicle_vehglass black	40
+315	door_dside_f	Solid	9	vehicle_vehglass black	251
+316	door_pside_f	Solid	9	vehicle_vehglass black	261
+317	door_dside_r	Solid	9	vehicle_vehglass black	367
+318	door_pside_r	Solid	9	vehicle_vehglass black	393
+319	boot	Solid	0	compettition	28
+320	bodyshell	Solid	9	vehicle_mesh black	246
+321	boot	Solid	9	bw00a	448
+322	boot	Solid	9	bw033b2	1928
+323	bumper_f	Solid	9	bw033b2	638
+324	bumper_f	Solid	9	bw033b2	1290
+325	window_lr	Glass	0	bmwssglogo	34
+326	window_quarter_lr	Glass	0	bmwssglogo	30
+327	window_rr	Glass	0	bmwssglogo	34
+328	window_quarter_rr	Glass	0	bmwssglogo	30
+329	windscreen_r	Glass	0	bmwssglogo	118
+330	window_lf	Glass	0	bmwqsglogo	39
+331	window_rf	Glass	0	bmwqsglogo	39
+332	windscreen	Glass	0	bmwqsglogo	126
+333	bodyshell	Glass	0	bw_window2	279
+334	bodyshell	Glass	0	bw_window2	279
+335	boot	Glass	0	bw_window2	364
+336	bodyshell	Glass	0	bw_window2	818
+337	boot	Solid	9	vehicle_mesh black	14
+338	boot	Solid	0	bmw logo	89
+339	boot	Solid	0	bmw logo	89
+340	boot	Solid	0	bmw logo	221
+341	boot	Solid	9	vehicle_mesh black	256
+342	boot	Solid	9	vehicle_mesh black	158
+343	bonnet	Solid	0	bmw logo	251
+344	bonnet	Solid	9	vehicle_mesh black	384
+345	bonnet	Solid	0	bmw logo	94
+346	bonnet	Solid	9	vehicle_mesh black	170
+347	bonnet	Solid	0	bmw logo	94
+348	chassis	Solid	9	bw00a	7605
+349	chassis	Solid	9	bw00a	7601
