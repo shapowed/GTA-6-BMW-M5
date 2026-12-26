@@ -26,6 +26,13 @@ The installer only reads your game files and never changes them. A few tables be
 - Not perfect yet: reversing lights stay dark, the dials are a fixed picture, the front edge of the rear doors swings slightly inward, and shop parts are still shaped for the Jugular.
 - For a V8 sound, see [Redline](https://github.com/ywsav/redline-suite) by ywsav (separate mod).
 
+## Changes
+**1.1.0**
+- Tail lights, brake lights and the other lamps now light up properly
+- The BMW wheel caps stay on with every ready-made setup
+
+Updating from 1.0.0: run **INSTALL.cmd** from the new download. If you also have my M2, update both.
+
 ## Made with AI
 Directed and checked in the game by shapowed. The conversion work, installer and scripts were made with Claude (Anthropic).
 
