@@ -1,5 +1,5 @@
 # Puts the car into the VODKA folder. Game files are only read, never changed.
-# The tables that belong to the game are not in this download: they are read from your own game and only our changes are added.
+# Tables and shop parts that belong to the game are not in this download: they are read from your own game and only our changes are added.
 param([string]$Vodka,[string]$Game,[switch]$Remove,[switch]$Quiet,[switch]$Test)
 $ErrorActionPreference='Stop'
 $here=$PSScriptRoot; $files=Join-Path (Split-Path $here) 'files'
@@ -27,23 +27,35 @@ if(-not $Test -and (Get-Process | Where-Object {$_.ProcessName -match '^(vodka|l
 $store=Join-Path $Vodka "car-backups\$($car.id)"; $list=Join-Path $store 'installed.json'
 $otherHere=$car.other.folder -and (Test-Path (Join-Path $Vodka $car.other.folder))
 $shared=@($car.other.shared)
+function Test-Ours($f){$f -like 'cars/M2-F87-Cypher/*' -or $f -like 'mods/textures/M2-F87-Cypher/*'}   # only the two BMWs put files there, so there is never something older to bring back
+function Read-Game($archive,$pieces){
+  $ms=New-Object IO.MemoryStream; $f=[IO.File]::Open((Join-Path $Game $archive),'Open','Read','ReadWrite')
+  try{ foreach($p in $pieces){
+    $b=New-Object byte[] ([int]$p[1]); [void]$f.Seek([long]$p[0],'Begin'); $n=0; while($n -lt $b.Length){$r=$f.Read($b,$n,$b.Length-$n); if($r -le 0){break}; $n+=$r}
+    if($p[2]){try{$z=New-Object IO.Compression.DeflateStream((New-Object IO.MemoryStream($b,2,($b.Length-2))),[IO.Compression.CompressionMode]::Decompress); $z.CopyTo($ms); $z.Dispose()}catch{$ms.SetLength(0);break}}else{$ms.Write($b,0,$b.Length)}
+  }} finally{$f.Dispose()}
+  ,$ms.ToArray()
+}
 
 if($Remove){
   if(-not (Test-Path $list)){Stop-Here "$($car.name) was not installed with this installer here."}
   foreach($x in (Get-Content $list -Raw | ConvertFrom-Json)){
     $t=Join-Path $Vodka $x.file; $b=Join-Path $store "before\$($x.file)"
     if((Get-Sha $t) -ne $x.sha -and (Test-Path $t)){Write-Host "left alone, it was changed since: $($x.file)"; continue}
+    if((Test-Ours $x.file) -and (Test-Path $b)){Remove-Item -LiteralPath $b}
+    if($otherHere -and $shared -contains $x.file){continue}   # the other BMW still needs it
     if(Test-Path $b){New-Item -ItemType Directory -Force (Split-Path $t) | Out-Null; Move-Item -LiteralPath $b $t -Force}
-    elseif($otherHere -and $shared -contains $x.file){}   # the other BMW still needs it
     elseif(Test-Path $t){Remove-Item -LiteralPath $t}
     $d=Split-Path $t; while($d.Length -gt $Vodka.Length+5 -and (Test-Path $d) -and -not (Get-ChildItem $d -Force)){Remove-Item $d; $d=Split-Path $d}
   }
-  Remove-Item $list; Write-Host "$($car.name) is removed." -ForegroundColor Green; exit 0
+  Remove-Item $list; Write-Host "$($car.name) is removed." -ForegroundColor Green
+  if($otherHere){Write-Host "You still have the $($car.other.name): run its INSTALL.cmd once more, so the $($car.donor) gets its own rims and exhausts back." -ForegroundColor Yellow}
+  exit 0
 }
 
 # 2. what has to be there
 if(-not (Test-Path (Join-Path $Vodka 'vise_core.dll'))){Stop-Here 'VISE is not installed in that folder. Get it from https://github.com/letilav0/VISE and run this again.'}
-$names=@($car.files | Where-Object {$_.file -like 'mods/stream/*'} | ForEach-Object {Split-Path $_.file -Leaf})+@($car.tables | Where-Object {$_.file -like 'mods/stream/*'} | ForEach-Object {Split-Path $_.file -Leaf})
+$names=@($car.files | Where-Object {$_.file -like 'mods/stream/*'} | ForEach-Object {Split-Path $_.file -Leaf})+@($car.tables | Where-Object {$_.file -like 'mods/stream/*'} | ForEach-Object {Split-Path $_.file -Leaf})+@($car.parts | ForEach-Object {Split-Path $_.file -Leaf})
 $own=(Join-Path $Vodka $car.folder)
 $clash=@(Get-ChildItem (Join-Path $Vodka 'mods\stream') -Recurse -File -ErrorAction SilentlyContinue | Where-Object {$names -contains $_.Name -and -not $_.FullName.StartsWith($own+'\')})
 if($clash){Stop-Here ("Another mod already replaces the same car. Take it out first:`n  "+(($clash | ForEach-Object {$_.FullName}) -join "`n  "))}
@@ -68,27 +80,39 @@ try{
     $todo+=[pscustomobject]@{file=$x.file;from=$p;sha=$x.sha}
   }
   foreach($t in $car.tables){
-    $ms=New-Object IO.MemoryStream; $f=[IO.File]::Open((Join-Path $Game $t.archive),'Open','Read','ReadWrite')
-    try{ foreach($p in $t.parts){
-      $b=New-Object byte[] ([int]$p[1]); [void]$f.Seek([long]$p[0],'Begin'); $n=0; while($n -lt $b.Length){$r=$f.Read($b,$n,$b.Length-$n); if($r -le 0){break}; $n+=$r}
-      if($p[2]){try{$z=New-Object IO.Compression.DeflateStream((New-Object IO.MemoryStream($b,2,($b.Length-2))),[IO.Compression.CompressionMode]::Decompress); $z.CopyTo($ms); $z.Dispose()}catch{$ms.SetLength(0);break}}else{$ms.Write($b,0,$b.Length)}
-    }} finally{$f.Dispose()}
-    $d=$ms.ToArray(); $ok=$d.Length -eq $t.size
+    $d=Read-Game $t.archive $t.parts; $ok=$d.Length -eq $t.size; $want=if($otherHere -and $t.shaBoth){$t.shaBoth}else{$t.sha}; $all=@($t.changes)+@(if($otherHere -and $t.extra){$t.extra})
     # every place we change must still hold what the game put there
-    if($ok){foreach($c in $t.changes){$new=[Convert]::FromBase64String($c[2]); $old=New-Object byte[] $new.Length; [Array]::Copy($d,[int]$c[0],$old,0,$new.Length); if(-not (Get-BytesSha $old).StartsWith($c[1])){$ok=$false;break}; [Array]::Copy($new,0,$d,[int]$c[0],$new.Length)}}
+    if($ok){foreach($c in $all){$new=[Convert]::FromBase64String($c[2]); $old=New-Object byte[] $new.Length; [Array]::Copy($d,[int]$c[0],$old,0,$new.Length); if(-not (Get-BytesSha $old).StartsWith($c[1])){$ok=$false;break}; [Array]::Copy($new,0,$d,[int]$c[0],$new.Length)}}
+    if($ok -and (Get-BytesSha $d) -ne $want){$ok=$false}
     if(-not $ok){if($t.needed){Stop-Here "Your game is another version than this mod was made for ($($car.gameVersion)). Nothing was changed."}; Write-Host "Note: $($t.without)" -ForegroundColor Yellow; continue}
     $p=Join-Path $tmp ([IO.Path]::GetRandomFileName()); [IO.File]::WriteAllBytes($p,$d); $todo+=[pscustomobject]@{file=$t.file;from=$p;sha=(Get-BytesSha $d)}
+  }
+  # shop parts: the game's own part, changed to fit this car
+  if($car.parts){
+    Write-Host "Building $($car.parts.Count) shop parts from your game..."
+    if(-not ('CarParts' -as [type])){Add-Type -TypeDefinition 'using System;using System.IO;using System.IO.Compression;public static class CarParts{public static byte[] Build(byte[] s,byte[] b){if(b.Length<6||b[0]!=67||b[1]!=80||b[2]!=68||b[3]!=49)throw new Exception("damaged part");var m=new MemoryStream();using(var z=new DeflateStream(new MemoryStream(b,6,b.Length-6),CompressionMode.Decompress))z.CopyTo(m);var r=m.ToArray();int n=BitConverter.ToInt32(r,0),k=BitConverter.ToInt32(r,4);var o=new byte[n];for(int i=0;i<k;i++)Buffer.BlockCopy(s,BitConverter.ToInt32(r,12+12*i),o,BitConverter.ToInt32(r,8+12*i),BitConverter.ToInt32(r,16+12*i));int q=8+12*k;for(int i=0;i<n;i++)o[i]=(byte)(o[i]+r[q+i]);return o;}}'}
+    foreach($x in $car.parts){
+      $s=Read-Game $x.archive $x.parts; if(-not (Get-BytesSha $s).StartsWith($x.old)){Stop-Here "Your game is another version than this mod was made for ($($car.gameVersion)). Nothing was changed."}
+      $q=Join-Path $here "parts\$($x.patch)"; if(-not (Test-Path -LiteralPath $q)){Stop-Here "A file of this download is missing: $($x.patch). Download it again."}
+      $d=[CarParts]::Build($s,[IO.File]::ReadAllBytes($q)); if((Get-BytesSha $d) -ne $x.sha){Stop-Here "A file of this download is damaged: $($x.patch). Download it again."}
+      $p=Join-Path $tmp ([IO.Path]::GetRandomFileName()); [IO.File]::WriteAllBytes($p,$d); $todo+=[pscustomobject]@{file=$x.file;from=$p;sha=$x.sha}
+    }
   }
   # 5. copy, keeping whatever was there
   $done=@()
   foreach($x in $todo){
     $t=Join-Path $Vodka $x.file; $was=Get-Sha $t
     if($was -ne $x.sha){
-      if($was -and $otherHere -and -not $car.other.replace -and $shared -contains $x.file){continue}   # the M5's version already covers this car
-      $b=Join-Path $store "before\$($x.file)"; if($was -and -not (Test-Path $list) -and -not (Test-Path $b)){New-Item -ItemType Directory -Force (Split-Path $b) | Out-Null; Copy-Item -LiteralPath $t $b}
+      $b=Join-Path $store "before\$($x.file)"; if($was -and -not (Test-Ours $x.file) -and -not (Test-Path $list) -and -not (Test-Path $b)){New-Item -ItemType Directory -Force (Split-Path $b) | Out-Null; Copy-Item -LiteralPath $t $b}
       New-Item -ItemType Directory -Force (Split-Path $t) | Out-Null; Copy-Item -LiteralPath $x.from "$t.new" -Force; if((Get-Sha "$t.new") -ne $x.sha){Stop-Here "Copying failed: $($x.file)"}; Move-Item -LiteralPath "$t.new" $t -Force
     }
     $done+=[pscustomobject]@{file=$x.file;sha=$x.sha}
+  }
+  # tables shared with the other BMW: its own list has to know the new ones
+  $olist=if($otherHere -and $car.other.id){Join-Path $Vodka "car-backups\$($car.other.id)\installed.json"}
+  if($olist -and (Test-Path $olist)){
+    $o=@(Get-Content $olist -Raw | ConvertFrom-Json | ForEach-Object {$_}); foreach($x in $o){$n=$done | Where-Object {$_.file -eq $x.file} | Select-Object -First 1; if($n -and $shared -contains $x.file){$x.sha=$n.sha}}
+    ConvertTo-Json @($o) | Set-Content $olist -Encoding ASCII
   }
   New-Item -ItemType Directory -Force $store | Out-Null; ConvertTo-Json @($done) | Set-Content $list -Encoding ASCII
 } finally{Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue}
