@@ -108,6 +108,11 @@ try{
     }
     $done+=[pscustomobject]@{file=$x.file;sha=$x.sha}
   }
+  # files an older version of this mod had and this one does not
+  if(Test-Path $list){foreach($x in (Get-Content $list -Raw | ConvertFrom-Json | ForEach-Object {$_})){
+    if(@($done.file) -contains $x.file -or $shared -contains $x.file){continue}
+    $t=Join-Path $Vodka $x.file; if((Get-Sha $t) -eq $x.sha){Remove-Item -LiteralPath $t; Write-Host "removed, no longer needed: $($x.file)"}
+  }}
   # tables shared with the other BMW: its own list has to know the new ones
   $olist=if($otherHere -and $car.other.id){Join-Path $Vodka "car-backups\$($car.other.id)\installed.json"}
   if($olist -and (Test-Path $olist)){
