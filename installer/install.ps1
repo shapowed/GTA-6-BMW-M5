@@ -11,7 +11,7 @@ function Get-BytesSha([byte[]]$b){$s=[Security.Cryptography.SHA256]::Create(); (
 function Select-Folder($t){if($Quiet){return ''}; Add-Type -AssemblyName System.Windows.Forms; $d=New-Object Windows.Forms.FolderBrowserDialog; $d.Description=$t; if($d.ShowDialog() -eq 'OK'){$d.SelectedPath}else{''}}
 
 # 1. the VODKA or Darner folder
-$places=@($env:VISE_GAME_DIR,$env:DARNER_GAME_DIR); foreach($d in (Get-PSDrive -PSProvider FileSystem).Root){foreach($s in 'Games\Grand Theft Auto VI','Grand Theft Auto VI','XboxGames\Grand Theft Auto VI','GTA VI','Games\GTA VI','GTA6','Games\GTA6'){$places+="$d$s\game";$places+="$d$s\Content";$places+="$d$s"}}
+$places=@($env:VISE_GAME_DIR,$env:DARNER_GAME_DIR); foreach($d in (Get-PSDrive -PSProvider FileSystem).Root){foreach($s in 'Games\Grand Theft Auto VI','Grand Theft Auto VI','XboxGames\Grand Theft Auto VI','GTA VI','Games\GTA VI','GTA6','Games\GTA6','Darner','Games\Darner'){$places+="$d$s\game";$places+="$d$s\Content";$places+="$d$s"}}
 $places=@($places | Where-Object {$_} | Select-Object -Unique)
 function Test-Darner($p){$p -and (Split-Path $p -Leaf) -ne 'native' -and (Test-Path (Join-Path $p 'darner.exe'))}
 if(-not $Vodka){
@@ -23,7 +23,7 @@ if(-not $Vodka){
     $n=Read-Host 'Type the number'; if($n -match '^\d+$' -and [int]$n -ge 1 -and [int]$n -le $found.Count){$Vodka=$found[[int]$n-1]}
   } else {$Vodka=Select-Folder 'Choose your VODKA folder (the one with "mods" in it) or your Darner folder (the one with darner.exe in it)'}
 }
-# Darner: VISE lies beside darner.exe (Classic mode) or in its folder "native" (Native mode), and the car goes where VISE is
+# Darner: VISE lies beside darner.exe or in its folder "native" (that one wins), and the car goes where VISE is
 $darner=''
 if($Vodka -and (Split-Path $Vodka -Leaf) -eq 'native' -and (Test-Darner (Split-Path $Vodka))){$Vodka=Split-Path $Vodka}
 if(Test-Darner $Vodka){
@@ -142,12 +142,5 @@ $start=Join-Path $Vodka 'Start with mods.cmd'
 if((Test-Path (Join-Path $Vodka 'vodka-continued-launcher.exe'))){
   if(-not (Test-Path $start)){"@echo off`r`nset `"VISE_GAME_DIR=$Game`"`r`ncd /d `"%~dp0`"`r`nstart `"`" `"%~dp0vodka-continued-launcher.exe`"" | Set-Content $start -Encoding Default}
   Write-Host ''; Write-Host "IMPORTANT: from now on start the game with `"Start with mods.cmd`" in $Vodka" -ForegroundColor Yellow
-}
-if($darner -and $Vodka -eq $darner){
-  $ini=Join-Path $env:LOCALAPPDATA 'darner\data\7952987A\settings.ini'
-  if($env:DARNER_ENGINE -ne 'classic' -and -not ((Test-Path $ini) -and (Select-String -LiteralPath $ini -Pattern '^\s*engine\s*=\s*"?classic' -Quiet))){
-    Write-Host ''; Write-Host 'IMPORTANT: your VISE lies beside darner.exe, and Darner starts it there only in Classic mode.' -ForegroundColor Yellow
-    Write-Host 'In the game press F1 > Tools > "Start the game as" > Classic, then restart. For Native mode see the README.' -ForegroundColor Yellow
-  }
 }
 Write-Host ''; Write-Host "Done. The $($car.donor) in your game is now the $($car.name)." -ForegroundColor Green
