@@ -143,4 +143,9 @@ if((Test-Path (Join-Path $Vodka 'vodka-continued-launcher.exe'))){
   if(-not (Test-Path $start)){"@echo off`r`nset `"VISE_GAME_DIR=$Game`"`r`ncd /d `"%~dp0`"`r`nstart `"`" `"%~dp0vodka-continued-launcher.exe`"" | Set-Content $start -Encoding Default}
   Write-Host ''; Write-Host "IMPORTANT: from now on start the game with `"Start with mods.cmd`" in $Vodka" -ForegroundColor Yellow
 }
+if($darner -and -not (Test-Path (Join-Path $darner 'game_scarlett_master.exe'))){   # Darner in a folder of its own: VISE needs the game's place too
+  $start=Join-Path $darner 'Start Darner with mods.cmd'
+  if(-not (Test-Path $start)){"@echo off`r`nset `"DARNER_GAME_DIR=$Game`"`r`nset `"VISE_GAME_DIR=$Game`"`r`ncd /d `"%~dp0`"`r`nstart `"`" `"%~dp0darner.exe`"" | Set-Content $start -Encoding Default}
+  Write-Host ''; Write-Host "From now on, start the game with 'Start Darner with mods.cmd' in the Darner folder." -ForegroundColor Yellow
+}
 Write-Host ''; Write-Host "Done. The $($car.donor) in your game is now the $($car.name)." -ForegroundColor Green

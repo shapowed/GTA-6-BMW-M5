@@ -8,7 +8,7 @@ Replaces the Ocelot Jugular with a 2019 BMW M5 Competition: the maker's full det
 ## What you need
 - Your own copy of GTA VI, version 1.0.2.1, story mode
 - VODKA, [VODKA Continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) or [Darner](https://radicle.network/nodes/oak.radicle.garden/rad%3Az3ULDktgDAGeQZNxJa1e6gfoNzFzt)
-- [VISE](https://github.com/letilav0/VISE) 1.0.1 or newer, installed for the one you use (Darner: 1.1.0 or newer)
+- [VISE](https://github.com/letilav0/VISE) 1.0.1 or newer, installed for the one you use (Darner: 1.2.0 or newer)
 
 ## Install
 1. Click the green **Code** button above, then **Download ZIP**, and unzip it.
@@ -21,9 +21,10 @@ To take the car out again, double-click **UNINSTALL.cmd**.
 The installer only reads your game files and never changes them. Some tables and all shop parts belong to the game, so they are not in this download: the installer reads them from your own game and adds only our changes. Anything it replaces in the mod folder is backed up first.
 
 ## Darner
-**New and not yet tried in the game on Darner.** It passed tests outside the game. If something is wrong, please open an issue and attach `mods\VODKA-CarPacks.log`.
+**New.** Tried once in the game so far, with Darner v2026.12.27.01 and VISE 1.2.0: the M5 loads and looks right; the M2 has only been tested outside the game. If something is wrong, please open an issue and attach `mods\VODKA-CarPacks.log`.
 
 - You need Darner v2026.12.25.01 or newer. The installer puts the car where your VISE is (beside `darner.exe`, or in Darner's folder `native`).
+- Is Darner in a folder of its own, not in the game folder? Then start it with **Start Darner with mods.cmd**, which the installer makes there. Otherwise the logos and wheel caps are missing.
 - If you move VISE to the other place, run **UNINSTALL.cmd** first and **INSTALL.cmd** again afterwards.
 - The first start with the car takes about 10 seconds longer, and the game may load a little slower than without it.
 
@@ -43,7 +44,7 @@ The installer only reads your game files and never changes them. Some tables and
 
 ## Changes
 **1.3.0**
-- Works with Darner too (new, not yet tried in the game there)
+- Works with Darner too (new)
 - The small light dots now move to the M5's lamps on an unmodified game too. Before, the installer skipped them with a note about "another mod"
 
 **1.2.1**
