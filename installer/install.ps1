@@ -51,6 +51,7 @@ function Read-Game($archive,$pieces){
   ,$ms.ToArray()
 }
 
+$vt=Join-Path $Vodka 'plugins\vise-textures.asi'; $vtOld=Join-Path $Vodka 'car-backups\vise-textures\vise-textures.asi'
 if($Remove){
   if(-not (Test-Path $list)){Stop-Here "$($car.name) was not installed with this installer here."}
   foreach($x in (Get-Content $list -Raw | ConvertFrom-Json)){
@@ -64,6 +65,10 @@ if($Remove){
     $d=Split-Path $t; while($d.Length -gt $Vodka.Length+5 -and (Test-Path $d) -and -not (Get-ChildItem $d -Force)){Remove-Item $d; $d=Split-Path $d}
   }
   $log=Join-Path $Vodka 'mods\VODKA-CarPacks.log'; if((Test-Path $log) -and -not (Test-Path (Join-Path $Vodka 'mods\VODKA-CarPacks.dll'))){Remove-Item $log}
+  if(-not $otherHere -and (Test-Path $vtOld)){   # VISE's own texture plugin back, unless a newer VISE has put its own there
+    if((Get-Sha $vt) -eq $car.darner.sha){Move-Item -LiteralPath $vtOld $vt -Force}else{Remove-Item -LiteralPath $vtOld}
+    $d=Split-Path $vtOld; while($d.Length -gt $Vodka.Length+5 -and -not (Get-ChildItem $d -Force)){Remove-Item $d; $d=Split-Path $d}
+  }
   Remove-Item $list; Write-Host "$($car.name) is removed." -ForegroundColor Green
   if($otherHere){Write-Host "You still have the $($car.other.name): run its INSTALL.cmd once more, so the $($car.donor) gets its own rims and exhausts back." -ForegroundColor Yellow}
   exit 0
@@ -136,6 +141,18 @@ try{
   }
   New-Item -ItemType Directory -Force $store | Out-Null; ConvertTo-Json @($done) | Set-Content $list -Encoding ASCII
 } finally{Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue}
+
+# Darner: VISE 1.2.0's texture plugin does not know it, and the logos and wheel caps stay away. Ours is the same one with that added
+if($darner -and (Test-Path $vt)){
+  $was=Get-Sha $vt; $new=Join-Path $files $car.darner.file
+  if($was -eq $car.darner.for){
+    if((Get-Sha $new) -ne $car.darner.sha){Stop-Here "A file of this download is missing or damaged: $($car.darner.file). Download it again."}
+    New-Item -ItemType Directory -Force (Split-Path $vtOld) | Out-Null; Copy-Item -LiteralPath $vt $vtOld -Force; Copy-Item -LiteralPath $new "$vt.new" -Force; Move-Item -LiteralPath "$vt.new" $vt -Force
+    Write-Host "VISE's texture plugin replaced by one that knows Darner (UNINSTALL.cmd puts the original back)"
+  } elseif($was -ne $car.darner.sha -and -not [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($vt)).Contains('darner_native') -and -not [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($vt),1,([IO.FileInfo]$vt).Length-1).Contains('darner_native')){
+    Write-Host "Note: this download's fix for the logos in Darner is made for VISE 1.2.0, and you have another version. The car works, but logos and wheel caps may be missing." -ForegroundColor Yellow
+  }
+}
 
 # 6. VODKA Continued must be told where the game is, or VISE leaves the logos and wheel caps out
 $start=Join-Path $Vodka 'Start with mods.cmd'

@@ -4,6 +4,7 @@
   Changes: converted from GTA V to GTA VI on the Jugular's skeleton; lights, plate and wheel fit reworked; white letters on the logo.
 - **VODKA-CarPacks** by weedude12, GPL-3.0-or-later: https://github.com/weedude12/vodka-carpacks. Changed by shapowed on 2026-12-27 so that it also works in Darner; source, changes and licence in `source/VODKA-CarPacks`. Pack format from VIda LARP by Zelbrad: https://github.com/Zelbrad/VIda-R34
 - **libdeflate** by Eric Biggers and contributors, MIT, one small change, built into the loader: https://github.com/ebiggers/libdeflate (licence in `source/VODKA-CarPacks/libdeflate/COPYING`)
+- **VISE's texture plugin** by letilav0, MIT, changed by shapowed for Darner (only used there): changes and licence in `source/vise-textures`
 - **Darner**: https://radicle.network/nodes/oak.radicle.garden/rad%3Az3ULDktgDAGeQZNxJa1e6gfoNzFzt (nothing from it is in this download)
 - **VISE** by letilav0, MIT: https://github.com/letilav0/VISE
 - **VODKA** by skuza and contributors, and **VODKA Continued** by ClemEsBot1: https://git.gtahub.st/ClemEsBot1/vodka-continued

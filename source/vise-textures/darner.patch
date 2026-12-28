@@ -1,0 +1,330 @@
+diff -ru a/plugins/vise-textures/src/pool_file_view.hpp b/plugins/vise-textures/src/pool_file_view.hpp
+--- a/plugins/vise-textures/src/pool_file_view.hpp
++++ b/plugins/vise-textures/src/pool_file_view.hpp
+@@ -3,6 +3,7 @@
+ #include "planner.hpp"
+ 
+ #include <algorithm>
++#include <atomic>
+ #include <cstdint>
+ #include <cstring>
+ #include <span>
+@@ -23,18 +24,35 @@
+ //   - the records: the replaced textures' point to their new data
+ //   - the end: the new data follows the stock file
+ //
+-// Adding textures needs a longer directory, which has no room in such a file.
++// Adding textures needs a longer directory. The game reads its head, its records and its
++// keys, each from right behind the one before, and nothing behind them. So with added
++// textures the whole directory is shown, over the bytes that follow the stock one, but
++// only to a read that starts within the directory.
+ class PoolFileView {
+ public:
+     // Empty on success, otherwise why the plan cannot be shown as a file.
+     static std::string make(PoolPlan plan, PoolFileView& out) {
+-        if (plan.added != 0u) {
+-            return "it adds textures";
+-        }
+         if (plan.new_chunks.size() < 3u || plan.new_chunks.size() > 0xFFFFFFFFu ||
+             plan.etpf > plan.file_size || plan.records.size() > plan.file_size - plan.etpf) {
+             return "its plan does not fit the file";
+         }
++        if (plan.added != 0u) {
++            const std::size_t n = plan.textures;
++            const std::uint64_t bytes = 16u + static_cast<std::uint64_t>(n) * 24u;
++            // It has to end within the table's first chunk, which is the stock directory's.
++            const std::uint64_t first = ((plan.new_chunks[1] >> 30u) & 0x3FFFFFu) * 4096u;
++            if (plan.records.size() != n * 16u || plan.keys.size() != n || bytes > first ||
++                bytes > plan.file_size - plan.etpf) {
++                return "it adds textures, and there is no room for a longer directory";
++            }
++            std::vector<std::uint8_t> directory(static_cast<std::size_t>(bytes));
++            std::memcpy(directory.data(), plan.header.data(), 16u);
++            std::memcpy(directory.data() + 16u, plan.records.data(), n * 16u);
++            std::memcpy(directory.data() + 16u + n * 16u, plan.keys.data(), n * 8u);
++            out.directory_ = std::move(directory);
++        } else {
++            out.directory_.clear();
++        }
+         std::vector<std::uint8_t> start(16u + plan.new_chunks.size() * 8u + plan.after_chunks.size());
+         const auto count = static_cast<std::uint32_t>(plan.new_chunks.size());
+         const std::uint64_t size_word = (plan.size_word & ~0x00FFFFFFFFFFFFFFull) | plan.new_virtual_size;
+@@ -59,7 +77,7 @@
+             return false;
+         }
+         return at < plan_.etpf || bytes > stock_size() - (std::min)(at, stock_size()) ||
+-               overlaps(at, bytes, records_at(), plan_.records.size());
++               overlaps(at, bytes, records_at(), plan_.records.size()) || in_directory(at);
+     }
+ 
+     // Puts the changed bytes over the stock ones in `out`, which starts at `at`. The
+@@ -70,7 +88,14 @@
+             return 0u;
+         }
+         const std::uint64_t bytes = (std::min<std::uint64_t>)(out.size(), size() - at);
+-        put(at, out.first(static_cast<std::size_t>(bytes)), records_at(), plan_.records);
++        if (in_directory(at)) {
++            put(at, out.first(static_cast<std::size_t>(bytes)), plan_.etpf, directory_);
++            if (at + bytes >= plan_.etpf + directory_.size()) {
++                keys_read_.store(true, std::memory_order_release);
++            }
++        } else if (directory_.empty()) {
++            put(at, out.first(static_cast<std::size_t>(bytes)), records_at(), plan_.records);
++        }
+         put(at, out.first(static_cast<std::size_t>(bytes)), stock_size(), plan_.region);
+         if (at < plan_.etpf) {
+             put(at, out.first(static_cast<std::size_t>(bytes)), 0u, start_);
+@@ -82,7 +107,14 @@
+         return overlaps(at, bytes, stock_size(), plan_.region.size());
+     }
+ 
++    // Whether the last of the added keys has been read.
++    [[nodiscard]] bool keys_read() const noexcept { return keys_read_.load(std::memory_order_acquire); }
++
+ private:
++    [[nodiscard]] bool in_directory(std::uint64_t at) const noexcept {
++        return at >= plan_.etpf && at - plan_.etpf < directory_.size();
++    }
++
+     [[nodiscard]] std::uint64_t records_at() const noexcept { return plan_.etpf + 16u; }
+ 
+     static bool overlaps(std::uint64_t a, std::uint64_t a_bytes, std::uint64_t b,
+@@ -103,6 +135,8 @@
+ 
+     PoolPlan plan_;
+     std::vector<std::uint8_t> start_;
++    std::vector<std::uint8_t> directory_;  // empty if no texture is added
++    mutable std::atomic<bool> keys_read_{false};
+ };
+ 
+ }  // namespace vise_textures
+diff -ru a/plugins/vise-textures/src/runner_files.cpp b/plugins/vise-textures/src/runner_files.cpp
+--- a/plugins/vise-textures/src/runner_files.cpp
++++ b/plugins/vise-textures/src/runner_files.cpp
+@@ -282,7 +282,15 @@
+ }  // namespace
+ 
+ HMODULE find_runner() noexcept {
+-    return GetModuleHandleW(L"hustler_game.dll");
++    if (const HMODULE runner = GetModuleHandleW(L"hustler_game.dll")) {
++        return runner;
++    }
++    return GetModuleHandleW(L"darner_native.dll");
++}
++
++bool can_add() noexcept {
++    // Tried with this one only.
++    return GetModuleHandleW(L"hustler_game.dll") == nullptr && GetModuleHandleW(L"darner_native.dll") != nullptr;
+ }
+ 
+ std::string install(HMODULE runner, ViewOf view_of, Log log) {
+diff -ru a/plugins/vise-textures/src/runner_files.hpp b/plugins/vise-textures/src/runner_files.hpp
+--- a/plugins/vise-textures/src/runner_files.hpp
++++ b/plugins/vise-textures/src/runner_files.hpp
+@@ -34,6 +34,9 @@
+ // Gives the runner its imports back, and waits briefly for threads inside.
+ void remove() noexcept;
+ 
++// Whether a longer directory reaches the game with this runner, so that textures can be added.
++[[nodiscard]] bool can_add() noexcept;
++
+ // Whether the imports are back and no thread of the runner is in here, so that no view
+ // is in use any more. A thread that is still reading makes this false.
+ [[nodiscard]] bool idle() noexcept;
+diff -ru a/plugins/vise-textures/src/runtime.cpp b/plugins/vise-textures/src/runtime.cpp
+--- a/plugins/vise-textures/src/runtime.cpp
++++ b/plugins/vise-textures/src/runtime.cpp
+@@ -106,6 +106,7 @@
+ // plans are shown to it as files, and DirectStorage is left alone. g_pools is empty then.
+ struct FilePool {
+     PoolFileView view;
++    std::vector<BaseMipSet> base_sets;
+     std::atomic<bool> opened{false};
+ };
+ // The lock is for the list. A view that was found in it is kept by drop_file_pools().
+@@ -1003,7 +1004,8 @@
+             const PoolPlan& plan = pool->view.plan();
+             if (path_matches_pool(normal, plan.rel, plan.in_pack)) {
+                 if (!pool->opened.exchange(true)) {
+-                    log_line("the runner opened " + plan.rel + format("; it sees %u replaced texture(s)", plan.replaced));
++                    log_line("the runner opened " + plan.rel + format("; it sees %u replaced texture(s)", plan.replaced) +
++                             (plan.added != 0u ? format(" and %u added", plan.added) : std::string()));
+                 }
+                 return &pool->view;
+             }
+@@ -1020,6 +1022,18 @@
+     }
+ }
+ 
++// The added textures of a plan, in as few sets as the game takes. They look into the plan's keys.
++std::vector<BaseMipSet> base_sets_of(const PoolPlan& plan) {
++    std::vector<BaseMipSet> sets;
++    auto keys = plan.added_keys();
++    while (!keys.empty()) {
++        const auto size = std::min(keys.size(), BaseMipSet::max_keys);
++        sets.push_back(BaseMipSet{keys.first(size)});
++        keys = keys.subspan(size);
++    }
++    return sets;
++}
++
+ void drop_file_pools() {
+     const std::unique_lock lock(g_file_pools_mx);
+     if (!g_file_pools.empty() && !runner_files::idle()) {
+@@ -1509,7 +1523,7 @@
+     }
+ 
+     const bool by_files = g_by_files.load(std::memory_order_acquire);
+-    if (by_files) {
++    if (by_files && !runner_files::can_add()) {
+         const std::size_t adding = std::erase_if(
+             valid, [](const NamedDgtex& file) { return file.item.action == DgtexAction::Add; });
+         if (adding != 0u) {
+@@ -1536,6 +1550,7 @@
+                 log_line(rel + ": NOT changing this pool: " + why);
+                 continue;
+             }
++            pool->base_sets = base_sets_of(pool->view.plan());
+             const std::unique_lock lock(g_file_pools_mx);
+             g_file_pools.push_back(std::move(pool));
+         }
+@@ -1547,12 +1562,7 @@
+     for (PoolPlan& plan : plans) {
+         auto state = std::make_unique<PoolState>();
+         state->plan = std::move(plan);
+-        auto keys = state->plan.added_keys();
+-        while (!keys.empty()) {
+-            const auto size = std::min(keys.size(), BaseMipSet::max_keys);
+-            state->base_sets.push_back(BaseMipSet{keys.first(size)});
+-            keys = keys.subspan(size);
+-        }
++        state->base_sets = base_sets_of(state->plan);
+         g_pools.push_back(std::move(state));
+     }
+     // Replay any .ttpf opens that arrived before staging completed (including any whose
+@@ -1812,8 +1822,51 @@
+     }
+ }
+ 
++// Asks for the base mips of one pool's added textures. False: no more of this, for good.
++bool request_base_mips(std::vector<BaseMipSet>& base_sets, const PoolPlan& plan) {
++    for (auto& set : base_sets) {
++        if (set.resident) {
++            continue;
++        }
++        if (!g_sets.find && !bind_sets()) {
++            g_set_fault = true;
++            log_line("texture-set entry points differ; cannot request added base mips");
++            return false;
++        }
++        const bool pending = set.requested();
++        if (!pending) {
++            if (!can_request(set.keys.size())) {
++                continue;
++            }
++            g_set_owner = game_word(kSetPool);
++        }
++        if (!seh_update_set(set, false)) {
++            g_set_fault = true;
++            log_line("texture-set call faulted; stopping base mip requests for " + plan.rel);
++            return false;
++        }
++        if (set.resident || (!pending && set.requested())) {
++            log_line(format("base mips %s for %zu added texture(s) in %s",
++                            set.resident ? "loaded" : "requested", set.keys.size(), plan.rel.c_str()));
++        }
++    }
++    return true;
++}
++
++// Every pool's sets, whichever way it reaches the game.
++template <typename Fn>
++void for_each_base_sets(Fn&& fn) {
++    for (auto& pool : g_pools) {
++        fn(pool->base_sets, pool->plan);
++    }
++    const std::shared_lock lock(g_file_pools_mx);
++    for (auto& pool : g_file_pools) {
++        fn(pool->base_sets, pool->view.plan());
++    }
++}
++
+ void tick() {
+-    if (g_stop.load(std::memory_order_acquire) || !g_ready.is_open() || g_set_fault || g_pools.empty()) {
++    if (g_stop.load(std::memory_order_acquire) || !g_ready.is_open() || g_set_fault) {
+         return;
+     }
+     const auto now = GetTickCount64();
+@@ -1824,11 +1877,11 @@
+     // The manager destroys its pools at 0x3E43250. Handles are indices
+     // into that instance and cannot be polled or released in another one.
+     if (g_set_owner && game_word(kSetPool) != g_set_owner) {
+-        for (auto& pool : g_pools) {
+-            for (auto& set : pool->base_sets) {
++        for_each_base_sets([](std::vector<BaseMipSet>& sets, const PoolPlan&) {
++            for (auto& set : sets) {
+                 set = BaseMipSet{set.keys};
+             }
+-        }
++        });
+         g_set_owner = 0;
+     }
+     for (auto& pool : g_pools) {
+@@ -1836,31 +1889,14 @@
+             !pool->keys_served.load(std::memory_order_acquire)) {
+             continue;
+         }
+-        for (auto& set : pool->base_sets) {
+-            if (set.resident) {
+-                continue;
+-            }
+-            if (!g_sets.find && !bind_sets()) {
+-                g_set_fault = true;
+-                log_line("texture-set entry points differ; cannot request added base mips");
+-                return;
+-            }
+-            const bool pending = set.requested();
+-            if (!pending) {
+-                if (!can_request(set.keys.size())) {
+-                    continue;
+-                }
+-                g_set_owner = game_word(kSetPool);
+-            }
+-            if (!seh_update_set(set, false)) {
+-                g_set_fault = true;
+-                log_line("texture-set call faulted; stopping base mip requests for " + pool->plan.rel);
+-                return;
+-            }
+-            if (set.resident || (!pending && set.requested())) {
+-                log_line(format("base mips %s for %zu added texture(s) in %s",
+-                                set.resident ? "loaded" : "requested", set.keys.size(), pool->plan.rel.c_str()));
+-            }
++        if (!request_base_mips(pool->base_sets, pool->plan)) {
++            return;
++        }
++    }
++    const std::shared_lock lock(g_file_pools_mx);
++    for (auto& pool : g_file_pools) {
++        if (pool->view.keys_read() && !request_base_mips(pool->base_sets, pool->view.plan())) {
++            return;
+         }
+     }
+ }
+@@ -1878,13 +1914,13 @@
+     } catch (...) {
+     }
+     if (g_set_owner && game_word(kSetPool) == g_set_owner) {
+-        for (auto& pool : g_pools) {
+-            for (auto& set : pool->base_sets) {
++        for_each_base_sets([](std::vector<BaseMipSet>& sets, const PoolPlan& plan) {
++            for (auto& set : sets) {
+                 if (set.requested() && !seh_update_set(set, true)) {
+-                    log_line("could not release base mips for " + pool->plan.rel);
++                    log_line("could not release base mips for " + plan.rel);
+                 }
+             }
+-        }
++        });
+         g_set_owner = 0;
+     }
+     runner_files::remove();
