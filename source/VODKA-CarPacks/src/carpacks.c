@@ -20,6 +20,13 @@
  * Matching, as VIda: a read at that offset producing that many bytes (a plain
  * read's source size, a compressed read's destination size) of a file whose
  * name ends with the manifest's archive suffix.
+ *
+ * Changed 2026-12-27 by shapowed for Darner (1.1.0):
+ *  - Darner's classic mode has VODKA's DirectStorage under another image name
+ *    (darner-image-*.dll).
+ *  - Darner's native mode has none: native_reads.c.
+ *  - cars\ is looked for beside the mods folder this DLL is in, then beside
+ *    the exe (in native mode the game's exe lies in a folder of its own).
  */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -30,7 +37,7 @@
 #include <string.h>
 #include <wchar.h>
 
-#define CARPACKS_VERSION "1.0.0"
+#define CARPACKS_VERSION "1.1.0"
 
 /* ---- VODKA's DirectStorage emulation (crates/larp-hle/src/modules/dstorage.rs) ---- */
 
@@ -191,14 +198,22 @@ static void load_manifests(void) {
     wchar_t *slash;
     WIN32_FIND_DATAW fd;
     HANDLE find;
-    GetModuleFileNameW(NULL, exe, MAX_PATH);
+    /* <folder>\cars, for this DLL in <folder>\mods; else beside the exe. */
+    GetModuleFileNameW(g_self, exe, MAX_PATH);
     slash = wcsrchr(exe, L'\\');
     if (slash) *slash = 0;
-    swprintf_s(cars, MAX_PATH, L"%s\\cars", exe);
+    slash = wcsrchr(exe, L'\\');
+    if (slash) *slash = 0;
+    if (swprintf_s(cars, MAX_PATH, L"%s\\cars", exe) < 0 || GetFileAttributesW(cars) == INVALID_FILE_ATTRIBUTES) {
+        GetModuleFileNameW(NULL, exe, MAX_PATH);
+        slash = wcsrchr(exe, L'\\');
+        if (slash) *slash = 0;
+        swprintf_s(cars, MAX_PATH, L"%s\\cars", exe);
+    }
     swprintf_s(pattern, MAX_PATH, L"%s\\*", cars);
     find = FindFirstFileW(pattern, &fd);
     if (find == INVALID_HANDLE_VALUE) {
-        say("no cars folder beside the exe (%ls); nothing to do", cars);
+        say("no cars folder (%ls); nothing to do", cars);
         return;
     }
     do {
@@ -386,7 +401,7 @@ static HMODULE find_game_image(void) {
     char name[MAX_PATH];
     if (!EnumProcessModules(GetCurrentProcess(), mods, sizeof mods, &needed)) return NULL;
     for (i = 0; i < needed / sizeof(HMODULE) && i < 1024; i++) {
-        if (GetModuleBaseNameA(GetCurrentProcess(), mods[i], name, sizeof name) && _strnicmp(name, "larp-image-", 11) == 0)
+        if (GetModuleBaseNameA(GetCurrentProcess(), mods[i], name, sizeof name) && (_strnicmp(name, "larp-image-", 11) == 0 || _strnicmp(name, "darner-image-", 13) == 0))
             return mods[i];
     }
     return NULL;
@@ -448,6 +463,8 @@ static int patch_slot(void **slot, void *value) {
     return 1;
 }
 
+#include "native_reads.c"
+
 static DWORD WINAPI install(void);
 
 static DWORD WINAPI worker(LPVOID unused) {
@@ -477,7 +494,7 @@ static DWORD WINAPI install(void) {
         if (!image) Sleep(10);
     }
     if (!image) {
-        say("the game image (larp-image-*.dll) never appeared; is this VODKA?");
+        say("the game image (larp-image-*.dll or darner-image-*.dll) never appeared; is this VODKA or Darner?");
         return 1;
     }
     slot = factory_slot(image);
@@ -537,6 +554,14 @@ BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID reserved) {
         if (slash) wcscpy_s(slash, MAX_PATH - (slash - g_log_path), L".log");
         DeleteFileW(g_log_path);
         say("VODKA-CarPacks " CARPACKS_VERSION);
+        if (GetModuleHandleW(L"darner_native.dll")) {
+            __try {
+                native_start();
+            } __except (EXCEPTION_EXECUTE_HANDLER) {
+                say("Darner native: a bad access (0x%08lx) while starting; car packs are off", GetExceptionCode());
+            }
+            return TRUE;
+        }
         t = CreateThread(NULL, 0, worker, NULL, 0, NULL);
         if (t) CloseHandle(t);
     }
