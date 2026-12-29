@@ -142,15 +142,15 @@ try{
   New-Item -ItemType Directory -Force $store | Out-Null; ConvertTo-Json @($done) | Set-Content $list -Encoding ASCII
 } finally{Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue}
 
-# Darner: VISE 1.2.0's texture plugin does not know it, and the logos and wheel caps stay away. Ours is the same one with that added
+# Darner: VISE 1.2.0's texture plugin does not know it, so the logos and wheel caps stay away, and with 1.2.1's the game hangs on a black screen. Ours is 1.2.0's, made to work with both
 if($darner -and (Test-Path $vt)){
   $was=Get-Sha $vt; $new=Join-Path $files $car.darner.file
-  if($was -eq $car.darner.for){
+  if($car.darner.for -contains $was){
     if((Get-Sha $new) -ne $car.darner.sha){Stop-Here "A file of this download is missing or damaged: $($car.darner.file). Download it again."}
     New-Item -ItemType Directory -Force (Split-Path $vtOld) | Out-Null; Copy-Item -LiteralPath $vt $vtOld -Force; Copy-Item -LiteralPath $new "$vt.new" -Force; Move-Item -LiteralPath "$vt.new" $vt -Force
-    Write-Host "VISE's texture plugin replaced by one that knows Darner (UNINSTALL.cmd puts the original back)"
+    Write-Host "VISE's texture plugin replaced by one that works with Darner (UNINSTALL.cmd puts the original back)"
   } elseif($was -ne $car.darner.sha -and -not [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($vt)).Contains('darner_native') -and -not [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($vt),1,([IO.FileInfo]$vt).Length-1).Contains('darner_native')){
-    Write-Host "Note: this download's fix for the logos in Darner is made for VISE 1.2.0, and you have another version. The car works, but logos and wheel caps may be missing." -ForegroundColor Yellow
+    Write-Host "Note: this download's fix for the logos in Darner is made for VISE 1.2.0 and 1.2.1, and you have another version. The car works, but logos and wheel caps may be missing." -ForegroundColor Yellow
   }
 }
 

@@ -21,11 +21,12 @@ To take the car out again, double-click **UNINSTALL.cmd**.
 The installer only reads your game files and never changes them. Some tables and all shop parts belong to the game, so they are not in this download: the installer reads them from your own game and adds only our changes. Anything it replaces in the mod folder is backed up first.
 
 ## Darner
-**New.** Tried in the game with Darner v2026.12.27.01 and VISE 1.2.0. This exact download has only been tested outside the game. If something is wrong, please open an issue and attach `mods\VODKA-CarPacks.log`.
+**New.** Tried in the game with Darner v2026.12.28.01 and VISE 1.2.0 and 1.2.1. If something is wrong, please open an issue and attach `mods\VODKA-CarPacks.log`.
 
 - You need Darner v2026.12.25.01 or newer. The installer puts the car where your VISE is (beside `darner.exe`, or in Darner's folder `native`).
 - Is Darner in a folder of its own, not in the game folder? Then start it with **Start Darner with mods.cmd**, which the installer makes there. Otherwise the logos and wheel caps are missing.
-- VISE 1.2.0 doesn't load custom textures in Darner, so logos and wheel caps would be missing. The installer therefore replaces its texture plugin with a changed one, only in Darner, and **UNINSTALL.cmd** puts the original back. After updating or repairing VISE, run **INSTALL.cmd** again.
+- In Darner, VISE 1.2.0 leaves out the logos and wheel caps, and with VISE 1.2.1 the game hangs on a black screen as soon as any texture mod is installed. The installer therefore replaces VISE's texture plugin with a changed one, only in Darner, and **UNINSTALL.cmd** puts the original back.
+- **Black screen after updating or repairing VISE?** Close the game and run **INSTALL.cmd** again.
 - If you move VISE to the other place, run **UNINSTALL.cmd** first and **INSTALL.cmd** again afterwards.
 - The first start with the car takes about 10 seconds longer, and the game may load a little slower than without it.
 

@@ -202,7 +202,37 @@ diff -ru a/plugins/vise-textures/src/runtime.cpp b/plugins/vise-textures/src/run
          g_pools.push_back(std::move(state));
      }
      // Replay any .ttpf opens that arrived before staging completed (including any whose
-@@ -1812,8 +1822,51 @@
+@@ -1675,7 +1685,29 @@
+     }
+ }
+ 
++// VISE 1.2.1's xinput1_4.dll has a hook of its own in Darner that holds every pool until the
++// plugin tells it to go on. This plugin hooks the files itself, so it lets go at once. The
++// layout is that of VISE 1.2.1's native_file_bridge.hpp; other versions have no such export.
++void release_proxy_bridge(const std::filesystem::path& base_dir) {
++    struct Bridge {
++        bool (*bind)(void*, void*) noexcept;
++        void (*remove)() noexcept;
++        bool (*idle)() noexcept;
++    };
++    // By its whole path: Windows' own xinput1_4.dll is there too, and the name alone finds that one.
++    const HMODULE proxy = GetModuleHandleW((base_dir / L"xinput1_4.dll").c_str());
++    const FARPROC found = proxy != nullptr ? GetProcAddress(proxy, "vise_native_file_bridge") : nullptr;
++    if (found == nullptr) {
++        return;
++    }
++    const auto get = reinterpret_cast<const Bridge* (*)() noexcept>(reinterpret_cast<void*>(found));
++    if (const Bridge* const bridge = get(); bridge != nullptr && bridge->bind != nullptr) {
++        (void)bridge->bind(nullptr, nullptr);
++    }
++}
++
+ void start(const std::filesystem::path& base_dir, const TargetImage& target, bool before_game) {
++    release_proxy_bridge(base_dir);
+     const bool stopped = g_stop.load(std::memory_order_acquire);
+     if (before_game && stopped) {
+         return;  // VISE restarted, the game is running already: the plain start() does it
+@@ -1812,8 +1844,51 @@
      }
  }
  
@@ -255,7 +285,7 @@ diff -ru a/plugins/vise-textures/src/runtime.cpp b/plugins/vise-textures/src/run
          return;
      }
      const auto now = GetTickCount64();
-@@ -1824,11 +1877,11 @@
+@@ -1824,11 +1899,11 @@
      // The manager destroys its pools at 0x3E43250. Handles are indices
      // into that instance and cannot be polled or released in another one.
      if (g_set_owner && game_word(kSetPool) != g_set_owner) {
@@ -270,7 +300,7 @@ diff -ru a/plugins/vise-textures/src/runtime.cpp b/plugins/vise-textures/src/run
          g_set_owner = 0;
      }
      for (auto& pool : g_pools) {
-@@ -1836,31 +1889,14 @@
+@@ -1836,31 +1911,14 @@
              !pool->keys_served.load(std::memory_order_acquire)) {
              continue;
          }
@@ -310,7 +340,7 @@ diff -ru a/plugins/vise-textures/src/runtime.cpp b/plugins/vise-textures/src/run
          }
      }
  }
-@@ -1878,13 +1914,13 @@
+@@ -1878,13 +1936,13 @@
      } catch (...) {
      }
      if (g_set_owner && game_word(kSetPool) == g_set_owner) {
