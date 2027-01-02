@@ -12,6 +12,13 @@
  * that place. pack_zlib.c makes such streams; what is made is kept beside the
  * replacement as <file>.packed and made anew when the replacement changes.
  *
+ * Since 1.2.0 (2027-01-02) also for the native modes that come from Darner's
+ * (Tequila, Vodka Continued, Suspect, Clancy). Those do not look for such a
+ * mod: their reads may end later, and may take in a part of a piece or several
+ * pieces. So: NtReadFile is also replaced in the native module's own imports, a
+ * read that is still under way is waited for before the caller gets it back,
+ * and whatever part of a listed piece lies in a read is replaced.
+ *
  * This file is GPL-3.0-or-later, as the rest of VODKA-CarPacks.
  */
 
@@ -40,6 +47,8 @@ typedef struct Packed {
     uint32_t size;
     volatile LONG checked; /* 1: the game's own stream there unpacks to the size the manifest says; -1: it does not */
     volatile LONG said;
+    uint32_t room;         /* how long the game's own stream is */
+    SRWLOCK lock;
 } Packed;
 static Packed *g_packed; /* one for each of g_entries */
 static volatile LONG g_next_to_pack;
@@ -163,57 +172,122 @@ static DWORD WINAPI packer(LPVOID unused) {
 
 /* ---- the reads ---- */
 
+#define ROOM_MAX (64u << 20)
+static uint64_t g_reach; /* the largest piece listed: how far before a read a piece can begin and still lie in it */
+
+/* Looks once at the game's own piece, through a handle of our own: is it what the manifest was made for? */
+static int piece_ok(Entry *e, Packed *p, HANDLE file, uint32_t whole_read) {
+    wchar_t path[MAX_PATH * 2];
+    uint32_t room = e->room ? e->room : whole_read;
+    uint8_t *b = NULL;
+    HANDLE f;
+    LONG ok = -1;
+    DWORD n;
+    if (p->checked) return p->checked > 0;
+    if (!room || room > ROOM_MAX) return 0;
+    AcquireSRWLockExclusive(&p->lock);
+    if (!p->checked) {
+        n = GetFinalPathNameByHandleW(file, path, MAX_PATH * 2, FILE_NAME_NORMALIZED);
+        f = n && n < MAX_PATH * 2 ? CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL) : INVALID_HANDLE_VALUE;
+        if (f != INVALID_HANDLE_VALUE) {
+            IoStatus io = {0};
+            LARGE_INTEGER at;
+            at.QuadPart = (LONGLONG)e->offset;
+            b = (uint8_t *)VirtualAlloc(NULL, room, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+            if (b && g_read(f, NULL, NULL, NULL, &io, b, room, &at, NULL) == 0 && io.bytes == room && unpacks_to(b, room, NULL, e->size)) ok = 1;
+            if (b) VirtualFree(b, 0, MEM_RELEASE);
+            CloseHandle(f);
+        }
+        if (ok < 0) say("what the game has in %s at 0x%llx does not unpack to %u bytes (another game version?); left as it is", e->suffix, e->offset, e->size);
+        p->room = room;
+        InterlockedExchange(&p->checked, ok);
+    }
+    ReleaseSRWLockExclusive(&p->lock);
+    return p->checked > 0;
+}
+
+static Entry *first_from(uint64_t offset) {
+    size_t lo = 0, hi = g_count;
+    while (lo < hi) {
+        size_t mid = (lo + hi) / 2;
+        if (g_entries[mid].offset < offset) lo = mid + 1;
+        else hi = mid;
+    }
+    return g_entries + lo;
+}
+
 static void replace_read(HANDLE file, uint8_t *buffer, ULONG length, uint64_t offset, Entry *e) {
     char name[MAX_PATH * 3];
-    if (length < 2 || !handle_name(file, name, sizeof name)) return;
-    for (; e < g_entries + g_count && e->offset == offset; e++) {
+    uint64_t end = offset + length, done_to = 0;
+    int named = 0;
+    for (; e < g_entries + g_count && e->offset < end; e++) {
         Packed *p = &g_packed[e - g_entries];
+        uint64_t from, to;
         LONG n;
-        if (!ends_with(name, e->suffix)) continue;
-        if (p->checked == 0) /* the read is still the game's own bytes: do they unpack to what the manifest says? */
-            InterlockedCompareExchange(&p->checked, unpacks_to(buffer, length, NULL, e->size) ? 1 : -1, 0);
-        if (p->checked < 0) {
+        if (e->room ? e->offset + e->room <= offset : e->offset != offset) continue; /* without a #room: only a read of just this piece */
+        if (done_to && e->offset < done_to) continue;                                 /* listed twice: the first one counts */
+        if (!named) {
+            if (!handle_name(file, name, sizeof name)) return;
+            named = 1;
+        }
+        if (!ends_with(name, e->suffix) || !piece_ok(e, p, file, length)) continue;
+        WaitForSingleObject(p->done, INFINITE);
+        if (!p->bytes) continue;
+        if (p->size > p->room) {
             if (!InterlockedExchange(&p->said, 1))
-                say("what the game has in %s at 0x%llx does not unpack to %u bytes (another game version?); left as it is", e->suffix, offset, e->size);
+                say("%ls takes %u bytes packed, the game has room for %u; left as it is", e->path, p->size, p->room);
             continue;
         }
-        WaitForSingleObject(p->done, INFINITE);
-        if (!p->bytes) return;
-        if (p->size > length) {
-            if (!InterlockedExchange(&p->said, 1))
-                say("%ls takes %u bytes packed, the game has room for %lu; left as it is", e->path, p->size, length);
-            return;
-        }
-        memcpy(buffer, p->bytes, p->size); /* (what stands behind a stream is not looked at) */
+        from = e->offset > offset ? e->offset : offset;
+        to = e->offset + p->size < end ? e->offset + p->size : end;
+        if (from < to) memcpy(buffer + (from - offset), p->bytes + (from - e->offset), (size_t)(to - from)); /* (what stands behind a stream is not looked at) */
+        done_to = e->offset + 1;
         n = InterlockedIncrement(&g_replaced);
         if (n <= 40 || (n & 255) == 0)
-            say("read %ld replaced: %s at 0x%llx, %u bytes in %u of %lu <- %ls", n, e->suffix, offset, e->size, p->size, length, e->path);
-        return;
+            say("read %ld replaced: %s at 0x%llx, %u bytes in %u of %u <- %ls", n, e->suffix, e->offset, e->size, p->size, p->room, e->path);
     }
 }
 
 static LONG NTAPI read_hook(HANDLE file, HANDLE event, void *apc, void *context, IoStatus *io, void *buffer, ULONG length,
                             LARGE_INTEGER *offset, ULONG *key) {
+    uint64_t at = offset ? (uint64_t)offset->QuadPart : 0;
     LONG status = g_read(file, event, apc, context, io, buffer, length, offset, key);
-    /* Only a read that has ended (0), of all that was asked for, from a place that was named. */
-    if (status == 0 && offset && offset->QuadPart > 0 && io && io->bytes == length) {
-        Entry *e = find_offset((uint64_t)offset->QuadPart);
-        if (e) {
-            DWORD error = GetLastError();
-            __try {
-                replace_read(file, (uint8_t *)buffer, length, (uint64_t)offset->QuadPart, e);
-            } __except (EXCEPTION_EXECUTE_HANDLER) {
-                say("a bad access (0x%08lx) in a read at 0x%llx", GetExceptionCode(), offset->QuadPart);
+    Entry *e;
+    if ((status != 0 && status != 0x103) || !offset || (int64_t)at < 0 || !io) return status;
+    /* Almost every read ends here: nothing listed begins in it or shortly before it. */
+    e = first_from(at > g_reach ? at - g_reach : 0);
+    for (; e < g_entries + g_count && e->offset < at + length; e++)
+        if (e->room ? e->offset + e->room > at : e->offset == at) break;
+    if (e < g_entries + g_count && e->offset < at + length) {
+        DWORD error = GetLastError();
+        __try {
+            /* Still under way (0x103): wait here, the caller has not been told yet. Looking at the status takes nothing from whoever waits for the event. */
+            if (status == 0x103 && !apc) {
+                ULONGLONG since = GetTickCount64();
+                while (*(volatile LONG *)&io->status == 0x103 && GetTickCount64() - since < 20000) SwitchToThread();
             }
-            SetLastError(error);
+            if ((status == 0 || !apc) && *(volatile LONG *)&io->status == 0 && io->bytes == length)
+                replace_read(file, (uint8_t *)buffer, length, at, e);
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
+            say("a bad access (0x%08lx) in a read at 0x%llx", GetExceptionCode(), at);
         }
+        SetLastError(error);
     }
     return status;
 }
 
-/* Where kernelbase.dll keeps the address of NtReadFile. */
-static void **read_slot(void) {
-    uint8_t *base = (uint8_t *)GetModuleHandleW(L"kernelbase.dll");
+/* The native modes that are known, by the module the game's code is in. */
+static HMODULE native_module(void) {
+    static const wchar_t *const names[] = {L"darner_native.dll", L"tequila_native.dll", L"hustler_game.dll", L"suspect_native.dll", L"clancy_native.dll"};
+    HMODULE m = NULL;
+    int i;
+    for (i = 0; i < 5 && !m; i++) m = GetModuleHandleW(names[i]);
+    return m;
+}
+
+/* Where a module keeps the address of NtReadFile. */
+static void **read_slot(HMODULE module) {
+    uint8_t *base = (uint8_t *)module;
     IMAGE_NT_HEADERS64 *nt;
     IMAGE_IMPORT_DESCRIPTOR *d;
     if (!base) return NULL;
@@ -234,24 +308,27 @@ static void **read_slot(void) {
     return NULL;
 }
 
-/* Called while Darner loads its mods, before the game opens a file. The hook has to stand when this returns: Darner looks for it once, right after.
+/* Called while the native mode loads its mods, before the game opens a file. The hook has to stand when this returns: Darner looks for it once, right after.
  * (The threads begin when the loading is over; a read that comes before its replacement is packed waits for it.) */
 static void native_start(void) {
-    void **slot;
+    void **slot, **own;
     size_t i;
     int t;
     load_manifests();
     if (!g_count) return;
-    slot = read_slot();
+    slot = read_slot(GetModuleHandleW(L"kernelbase.dll"));
+    own = read_slot(native_module());
     g_packed = (Packed *)calloc(g_count, sizeof *g_packed);
     if (!slot || !g_packed) {
-        say("Darner native: kernelbase's NtReadFile was not found; car packs are off");
+        say("native: kernelbase's NtReadFile was not found; car packs are off");
         return;
     }
     for (i = 0; i < g_count; i++) {
+        if (g_entries[i].room > g_reach) g_reach = g_entries[i].room;
+        InitializeSRWLock(&g_packed[i].lock);
         g_packed[i].done = CreateEventW(NULL, TRUE, FALSE, NULL);
         if (!g_packed[i].done) {
-            say("Darner native: no event could be made; car packs are off");
+            say("native: no event could be made; car packs are off");
             return;
         }
     }
@@ -259,14 +336,15 @@ static void native_start(void) {
         HANDLE h = CreateThread(NULL, 0, packer, NULL, 0, NULL);
         if (h) CloseHandle(h);
         else if (t == 0) {
-            say("Darner native: no thread could be made; car packs are off");
+            say("native: no thread could be made; car packs are off");
             return;
         }
     }
     g_read = (NtReadFileFn)*slot;
     if (!patch_slot(slot, (void *)read_hook)) {
-        say("Darner native: the reads could not be hooked; car packs are off");
+        say("native: the reads could not be hooked; car packs are off");
         return;
     }
-    say("Darner native: the game's reads are hooked; car packs are on, %u reads listed", (unsigned)g_count);
+    if (own && !patch_slot(own, (void *)read_hook)) say("native: the module's own NtReadFile could not be hooked");
+    say("native: the game's reads are hooked; car packs are on, %u reads listed", (unsigned)g_count);
 }

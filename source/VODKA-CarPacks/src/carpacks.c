@@ -27,6 +27,13 @@
  *  - Darner's native mode has none: native_reads.c.
  *  - cars\ is looked for beside the mods folder this DLL is in, then beside
  *    the exe (in native mode the game's exe lies in a folder of its own).
+ *
+ * Changed 2027-01-02 by shapowed (1.2.0):
+ *  - any launcher's game image (*-image-*.dll), and the native modes of
+ *    Tequila, Vodka Continued, Suspect and Clancy beside Darner's.
+ *  - a comment "#room <archive> <offset> <bytes>" in patches.txt says how many
+ *    bytes the game's own packed piece has, for native reads that take in
+ *    only a part of a piece, or several at once.
  */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -37,7 +44,7 @@
 #include <string.h>
 #include <wchar.h>
 
-#define CARPACKS_VERSION "1.1.0"
+#define CARPACKS_VERSION "1.2.0"
 
 /* ---- VODKA's DirectStorage emulation (crates/larp-hle/src/modules/dstorage.rs) ---- */
 
@@ -118,6 +125,7 @@ static void say(const char *fmt, ...) {
 typedef struct Entry {
     uint64_t offset;
     uint32_t size;
+    uint32_t room;          /* the packed bytes the game has there; 0: not said */
     char suffix[128];       /* lower case, backslashes */
     wchar_t path[MAX_PATH]; /* the replacement */
     void *volatile bytes;   /* loaded on first use, kept */
@@ -187,6 +195,18 @@ static int add_line(char *line, const wchar_t *dir) {
     return 1;
 }
 
+/* "#room<TAB>archive<TAB>offset<TAB>bytes": older loaders take it for a comment. */
+static void add_room(char *line, size_t from) {
+    char arc[128];
+    unsigned long long offset;
+    unsigned room;
+    size_t i;
+    if (sscanf_s(line, "#room\t%127[^\t]\t%llx\t%u", arc, (unsigned)sizeof arc, &offset, &room) != 3) return;
+    lower_slashes(arc);
+    for (i = from; i < g_count; i++)
+        if (g_entries[i].offset == offset && strcmp(g_entries[i].suffix, arc) == 0) g_entries[i].room = room;
+}
+
 static int by_offset(const void *a, const void *b) {
     const Entry *x = (const Entry *)a, *y = (const Entry *)b;
     if (x->offset != y->offset) return x->offset < y->offset ? -1 : 1;
@@ -225,7 +245,10 @@ static void load_manifests(void) {
         swprintf_s(dir, MAX_PATH, L"%s\\%s", cars, fd.cFileName);
         swprintf_s(manifest, MAX_PATH, L"%s\\patches.txt", dir);
         if (_wfopen_s(&f, manifest, L"rb") != 0 || !f) continue;
-        while (fgets(line, sizeof line, f)) add_line(line, dir);
+        while (fgets(line, sizeof line, f)) {
+            if (strncmp(line, "#room\t", 6) == 0) add_room(line, before);
+            else add_line(line, dir);
+        }
         fclose(f);
         say("pack %ls: %u reads replaced", fd.cFileName, (unsigned)(g_count - before));
     } while (FindNextFileW(find, &fd));
@@ -360,10 +383,16 @@ static void *bytes_of(Entry *e) {
 
 /* ---- the hook ---- */
 
-static EnqueueFn g_enqueue;
+static EnqueueFn volatile g_enqueue; /* what had the slot before us: the launcher's own, or another mod's */
+static EnqueueFn g_own;              /* the launcher's own, once known */
 static volatile LONG g_replaced;
+static __declspec(thread) int t_inside;
 
 static void __stdcall enqueue_hook(void *queue, const Request *r) {
+    if (t_inside && g_own) { /* another mod's hook below us hands on to us again: end the circle here */
+        g_own(queue, r);
+        return;
+    }
     if (r && r->source && (r->options & ~(OPT_ZLIB | OPT_BCPACK)) == 0) {
         uint32_t size = (r->options & (OPT_ZLIB | OPT_BCPACK)) ? r->destination_size : r->source_size;
         Entry *e = size && size <= r->destination_size ? find_offset(r->offset) : NULL;
@@ -386,26 +415,16 @@ static void __stdcall enqueue_hook(void *queue, const Request *r) {
             n = InterlockedIncrement(&g_replaced);
             if (n <= 40 || (n & 255) == 0)
                 say("read %ld replaced: %s at 0x%llx, %u bytes <- %ls", n, e->suffix, r->offset, size, e->path);
-            g_enqueue(queue, &m);
+            (g_own ? g_own : g_enqueue)(queue, &m); /* ours already: no other mod has to look at it */
             return;
         }
     }
+    t_inside++;
     g_enqueue(queue, r);
+    t_inside--;
 }
 
 /* ---- finding VODKA's queue method table ---- */
-
-static HMODULE find_game_image(void) {
-    HMODULE mods[1024];
-    DWORD needed = 0, i;
-    char name[MAX_PATH];
-    if (!EnumProcessModules(GetCurrentProcess(), mods, sizeof mods, &needed)) return NULL;
-    for (i = 0; i < needed / sizeof(HMODULE) && i < 1024; i++) {
-        if (GetModuleBaseNameA(GetCurrentProcess(), mods[i], name, sizeof name) && (_strnicmp(name, "larp-image-", 11) == 0 || _strnicmp(name, "darner-image-", 13) == 0))
-            return mods[i];
-    }
-    return NULL;
-}
 
 /* The game's import slot for DStorageGetFactory. VODKA points the image's
  * import directory at the descriptors' terminator and binds the slots
@@ -446,6 +465,18 @@ static void **factory_slot(HMODULE image) {
     return NULL;
 }
 
+static HMODULE find_game_image(void) {
+    HMODULE mods[1024];
+    DWORD needed = 0, i;
+    char name[MAX_PATH];
+    if (!EnumProcessModules(GetCurrentProcess(), mods, sizeof mods, &needed)) return NULL;
+    for (i = 0; i < needed / sizeof(HMODULE) && i < 1024; i++) {
+        if (GetModuleBaseNameA(GetCurrentProcess(), mods[i], name, sizeof name) && strstr(_strlwr(name), "-image-") && factory_slot(mods[i]))
+            return mods[i];
+    }
+    return NULL;
+}
+
 /* Committed, executable memory that is not the game image's. */
 static int is_code_outside(const uint8_t *at, const uint8_t *lo, const uint8_t *hi) {
     MEMORY_BASIC_INFORMATION mbi;
@@ -461,6 +492,65 @@ static int patch_slot(void **slot, void *value) {
     InterlockedExchangePointer(slot, value);
     VirtualProtect(slot, sizeof(void *), old, &old);
     return 1;
+}
+
+/* The launcher's own function in a slot of its method table, whatever a mod has
+ * put there since: as the program's file has it. NULL if that cannot be told. */
+static EnqueueFn own_of(void **slot) {
+    HMODULE mod = NULL;
+    wchar_t path[MAX_PATH * 2];
+    uint8_t head[4096];
+    IMAGE_NT_HEADERS64 *nt;
+    IMAGE_SECTION_HEADER *s;
+    HANDLE f;
+    DWORD got = 0, n, rva, i;
+    uint64_t value = 0, to = 0;
+    LARGE_INTEGER at;
+    int found = 0;
+    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (const wchar_t *)slot, &mod)) return NULL;
+    n = GetModuleFileNameW(mod, path, MAX_PATH * 2);
+    if (!n || n >= MAX_PATH * 2) return NULL;
+    f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL);
+    if (f == INVALID_HANDLE_VALUE) return NULL;
+    rva = (DWORD)((uint8_t *)slot - (uint8_t *)mod);
+    if (ReadFile(f, head, sizeof head, &got, NULL) && got == sizeof head && ((IMAGE_DOS_HEADER *)head)->e_magic == IMAGE_DOS_SIGNATURE &&
+        ((IMAGE_DOS_HEADER *)head)->e_lfanew > 0 && ((IMAGE_DOS_HEADER *)head)->e_lfanew < 2048) {
+        nt = (IMAGE_NT_HEADERS64 *)(head + ((IMAGE_DOS_HEADER *)head)->e_lfanew);
+        s = IMAGE_FIRST_SECTION(nt);
+        if (nt->Signature == IMAGE_NT_SIGNATURE && nt->OptionalHeader.Magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC) {
+            for (i = 0; i < nt->FileHeader.NumberOfSections && (uint8_t *)(s + i + 1) <= head + sizeof head; i++) {
+                if (rva < s[i].VirtualAddress || rva - s[i].VirtualAddress + 8 > s[i].SizeOfRawData) continue;
+                at.QuadPart = (LONGLONG)s[i].PointerToRawData + (rva - s[i].VirtualAddress);
+                if (SetFilePointerEx(f, at, NULL, FILE_BEGIN) && ReadFile(f, &value, 8, &got, NULL) && got == 8) to = value - nt->OptionalHeader.ImageBase;
+                break;
+            }
+            for (i = 0; to && i < nt->FileHeader.NumberOfSections && (uint8_t *)(s + i + 1) <= head + sizeof head; i++)
+                if ((s[i].Characteristics & IMAGE_SCN_MEM_EXECUTE) && to >= s[i].VirtualAddress && to < (uint64_t)s[i].VirtualAddress + s[i].Misc.VirtualSize) found = 1;
+        }
+    }
+    CloseHandle(f);
+    return found ? (EnqueueFn)((uint8_t *)mod + to) : NULL;
+}
+
+/* VISE's texture plugin takes the same slot, and takes it again whenever the
+ * game makes a queue; it hands on to the launcher's own function, so no request
+ * came here any more (seen in Tequila 1.1.0 with VISE 1.3.0). So the slot is
+ * watched, and a hook that was put over ours goes below it. */
+static void stay_on_top(void **slot) {
+    unsigned i, again = 0;
+    if (!g_own) {
+        say("the launcher's own EnqueueRequest could not be told; if another mod takes it, car packs are off");
+        return;
+    }
+    for (i = 0;; i++) {
+        void *now = *(void *volatile *)slot;
+        if (now != (void *)enqueue_hook) {
+            g_enqueue = (EnqueueFn)now;
+            if (!patch_slot(slot, (void *)enqueue_hook)) return;
+            if (++again <= 3) say("another mod had taken EnqueueRequest; car packs are before it again");
+        }
+        Sleep(i < 6000 ? 2 : i < 9000 ? 100 : 1000); /* the first 12 s or more, the next 5 minutes, then on */
+    }
 }
 
 #include "native_reads.c"
@@ -494,7 +584,7 @@ static DWORD WINAPI install(void) {
         if (!image) Sleep(10);
     }
     if (!image) {
-        say("the game image (larp-image-*.dll or darner-image-*.dll) never appeared; is this VODKA or Darner?");
+        say("the game image (*-image-*.dll) never appeared, and this is no native mode that is known; car packs are off");
         return 1;
     }
     slot = factory_slot(image);
@@ -530,6 +620,7 @@ static DWORD WINAPI install(void) {
     }
     table = *(void ****)queue;
     g_enqueue = (EnqueueFn)table[QUEUE_SLOT_ENQUEUE];
+    g_own = own_of((void **)&table[QUEUE_SLOT_ENQUEUE]);
     if (!patch_slot((void **)&table[QUEUE_SLOT_ENQUEUE], (void *)enqueue_hook)) {
         say("the queue method table could not be written; car packs are off");
         g_enqueue = NULL;
@@ -538,6 +629,7 @@ static DWORD WINAPI install(void) {
     }
     ((QueueFn)table[QUEUE_SLOT_CLOSE])(queue);
     ((QueueFn)table[QUEUE_SLOT_RELEASE])(queue);
+    if (g_enqueue) stay_on_top((void **)&table[QUEUE_SLOT_ENQUEUE]);
     return 0;
 }
 
@@ -554,11 +646,11 @@ BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID reserved) {
         if (slash) wcscpy_s(slash, MAX_PATH - (slash - g_log_path), L".log");
         DeleteFileW(g_log_path);
         say("VODKA-CarPacks " CARPACKS_VERSION);
-        if (GetModuleHandleW(L"darner_native.dll")) {
+        if (native_module()) {
             __try {
                 native_start();
             } __except (EXCEPTION_EXECUTE_HANDLER) {
-                say("Darner native: a bad access (0x%08lx) while starting; car packs are off", GetExceptionCode());
+                say("native: a bad access (0x%08lx) while starting; car packs are off", GetExceptionCode());
             }
             return TRUE;
         }

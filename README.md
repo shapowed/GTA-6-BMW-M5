@@ -7,28 +7,28 @@ Replaces the Ocelot Jugular with a 2019 BMW M5 Competition: the maker's full det
 
 ## What you need
 - Your own copy of GTA VI, version 1.0.2.1, story mode
-- VODKA, [VODKA Continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) or [Darner](https://radicle.network/nodes/oak.radicle.garden/rad%3Az3ULDktgDAGeQZNxJa1e6gfoNzFzt)
-- [VISE](https://github.com/letilav0/VISE) 1.0.1 or newer, installed for the one you use (Darner: 1.2.0 or newer)
+- A launcher that runs VISE: VODKA, [VODKA Continued](https://git.gtahub.st/ClemEsBot1/vodka-continued), Tequila, [Darner](https://git.gtahub.st/TrustNo1/Darner) or another one
+- [VISE](https://github.com/letilav0/VISE), installed for your launcher. Best the newest one (1.0.1 at least, 1.2.0 for Darner)
 
 ## Install
 1. Click the green **Code** button above, then **Download ZIP**, and unzip it.
 2. Close the game and the launcher.
-3. Double-click **INSTALL.cmd**. If it can't find your VODKA, Darner or game folder, it asks you to pick it.
-4. **VODKA Continued only:** from now on, start with **Start with mods.cmd** in the VODKA folder. Otherwise the logos and wheel caps are missing.
+3. Double-click **INSTALL.cmd**. It finds your launcher and your game by itself. If you have several launchers, it asks which one.
+4. Only if the installer says so at the end: start with the **Start with mods.cmd** it made. Otherwise start the game as always.
 
 To take the car out again, double-click **UNINSTALL.cmd**.
 
 The installer only reads your game files and never changes them. Some tables and all shop parts belong to the game, so they are not in this download: the installer reads them from your own game and adds only our changes. Anything it replaces in the mod folder is backed up first.
 
-## Darner
-**New.** Tried in the game with Darner v2026.12.28.01 and VISE 1.2.0 and 1.2.1. If something is wrong, please open an issue and attach `mods\VODKA-CarPacks.log`.
+## If something does not fit
+The installer no longer stops because your game is "another version". It looks for what it needs by content, also when your game files are packed differently, and leaves out only what it can't use:
+- **Wheel list changed by another mod:** the car comes with the old car's wheels and parts. Change them in a mod shop.
+- **Some shop parts are different:** those keep the old car's shape.
+- **Light table is different:** the small light dots stay where the old car had them.
 
-- You need Darner v2026.12.25.01 or newer. The installer puts the car where your VISE is (beside `darner.exe`, or in Darner's folder `native`).
-- Is Darner in a folder of its own, not in the game folder? Then start it with **Start Darner with mods.cmd**, which the installer makes there. Otherwise the logos and wheel caps are missing.
-- In Darner, VISE 1.2.0 leaves out the logos and wheel caps, and with VISE 1.2.1 the game hangs on a black screen as soon as any texture mod is installed. The installer therefore replaces VISE's texture plugin with a changed one, only in Darner, and **UNINSTALL.cmd** puts the original back.
-- **Black screen after updating or repairing VISE?** Close the game and run **INSTALL.cmd** again.
-- If you move VISE to the other place, run **UNINSTALL.cmd** first and **INSTALL.cmd** again afterwards.
-- The first start with the car takes about 10 seconds longer, and the game may load a little slower than without it.
+Something wrong? Open an issue and attach **install-report.txt** (the installer writes it next to INSTALL.cmd, without your Windows user name) and `mods\VODKA-CarPacks.log`.
+
+**Darner with VISE 1.2.0 or 1.2.1:** the installer replaces VISE's texture plugin there, or the logos are missing (1.2.0) or the screen stays black (1.2.1). **UNINSTALL.cmd** puts it back. After repairing VISE, run **INSTALL.cmd** again. Newer VISE versions do not need this.
 
 ## Good to know
 - Every Jugular in the game becomes the M5.
@@ -45,6 +45,14 @@ The installer only reads your game files and never changes them. Some tables and
 - What you pick in a shop stays. Take a part off and the standard one comes back.
 
 ## Changes
+**1.3.1**
+- No more "Your game is another version than this mod was made for" on a game that is 1.0.2.1
+- Installs for any launcher with VISE, Tequila included, and finds the launcher and the game by itself
+- Tried in the game with Tequila 1.1.0 and 2.0.0 (VISE 1.3.0)
+- The BMW wheels and lamps no longer go missing when VISE's texture plugin takes over the loader's place
+- Works together with mods that change the same game files, where possible; what does not fit is left out with a note
+- New file install-report.txt for questions
+
 **1.3.0**
 - Works with Darner too (new)
 - The small light dots now move to the M5's lamps on an unmodified game too. Before, the installer skipped them with a note about "another mod"
